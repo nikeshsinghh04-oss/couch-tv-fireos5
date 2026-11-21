@@ -48,6 +48,19 @@ object Fo5 {
         }.getOrNull()
     }
 
+    /**
+     * The app's own task whose top screen is [topClass]. RecentTaskInfo.topActivity is Android 6+;
+     * on 5.1 read the top screen from getRunningTasks (still allowed for the app's own tasks) and
+     * match the task by id.
+     */
+    fun appTaskWithTop(am: ActivityManager, topClass: String): ActivityManager.AppTask? {
+        if (Build.VERSION.SDK_INT >= 23) return am.appTasks.firstOrNull { it.taskInfo.topActivity?.className == topClass }
+        @Suppress("DEPRECATION")
+        val ids = am.getRunningTasks(20).filter { it.topActivity?.className == topClass }.map { it.id }.toSet()
+        if (ids.isEmpty()) return null
+        return am.appTasks.firstOrNull { it.taskInfo.id in ids }
+    }
+
     /** AudioManager.isStreamMute is public from Android 6; on 5.1 it exists as a hidden method. */
     fun isStreamMute(a: AudioManager, stream: Int): Boolean {
         if (Build.VERSION.SDK_INT >= 23) return a.isStreamMute(stream)

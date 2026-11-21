@@ -86,6 +86,12 @@ for pat, repl, what in checks:
     if sub_all(pat, repl, kts, what) == 0:
         sys.exit(f"apply.py: '{what}' found nothing; upstream moved, update the patch")
 
+# 3b. Finding the home's task: RecentTaskInfo.topActivity is Android 6+.
+edit("FireHome.kt", sub(
+    r"\b([A-Za-z_.]+\.fo5Service\(android\.app\.ActivityManager::class\.java\))\.appTasks\.firstOrNull \{\s*"
+    r"it\.taskInfo\.topActivity\?\.className == HomeActivity::class\.java\.name\s*\}",
+    r"Fo5.appTaskWithTop(\1, HomeActivity::class.java.name)"), "home task lookup without topActivity")
+
 # 4. WebView errors: the (request, WebResourceError) overload is Android 6+, so on 5.1 a server
 #    that is still starting left a blank page forever. Add the old overload with the same retry.
 edit("HomeActivity.kt", sub(
