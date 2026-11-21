@@ -124,6 +124,11 @@ edit("WatchService.kt", sub(r"val want = FireHome\.replacePatchWall \|\| isHisen
 #    (upstream APKs need Android 6 and would never install here).
 edit("UpdateRules.kt", sub(r'const val REPO = "Seagey/couch-tv"', f'const val REPO = "{FORK}"'), "update check -> fork")
 
+# 8. Upstream's test for the update instructions expects upstream's repo; it now names the fork.
+t = UP / "on-tv/android/app/src/test/java/dev/couchtv/ontv/UpdateRulesTest.kt"
+if t.exists():
+    edit(t, sub(r"github\.com/Seagey/couch-tv/releases", f"github.com/{FORK}/releases"), "update test -> fork")
+
 print("couch-tv-fireos5: applied")
 for line in log:
     print("  " + line)
