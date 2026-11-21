@@ -92,6 +92,12 @@ edit("FireHome.kt", sub(
     r"it\.taskInfo\.topActivity\?\.className == HomeActivity::class\.java\.name\s*\}",
     r"Fo5.appTaskWithTop(\1, HomeActivity::class.java.name)"), "home task lookup without topActivity")
 
+# 3c. Soft fixes for upstream code that is unguarded even for Android 6/7 (skipped once upstream fixes it).
+#     AdaptiveIconDrawable is Android 8: an unguarded `is` check on it can throw on older TVs.
+sub_all(r"\b(\w+) !is android\.graphics\.drawable\.AdaptiveIconDrawable\b(?!\))",
+        r"(android.os.Build.VERSION.SDK_INT < 26 || \1 !is android.graphics.drawable.AdaptiveIconDrawable)",
+        kts, "guard AdaptiveIconDrawable check (Android 8+)")
+
 # 4. WebView errors: the (request, WebResourceError) overload is Android 6+, so on 5.1 a server
 #    that is still starting left a blank page forever. Add the old overload with the same retry.
 edit("HomeActivity.kt", sub(
