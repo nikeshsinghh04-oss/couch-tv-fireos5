@@ -128,6 +128,10 @@ edit("UpdateRules.kt", sub(r'const val REPO = "Seagey/couch-tv"', f'const val RE
 t = UP / "on-tv/android/app/src/test/java/dev/couchtv/ontv/UpdateRulesTest.kt"
 if t.exists():
     edit(t, sub(r"github\.com/Seagey/couch-tv/releases", f"github.com/{FORK}/releases"), "update test -> fork")
+# Setup screen instructions name the download page too (soft: skipped if upstream rewords them).
+sub_all(r"github\.com/Seagey/couch-tv/releases", f"github.com/{FORK}/releases",
+        [SRC / "SetupWords.kt", UP / "on-tv/android/app/src/test/java/dev/couchtv/ontv/SetupWordsTest.kt"],
+        "setup instructions -> fork")
 
 print("couch-tv-fireos5: applied")
 for line in log:
