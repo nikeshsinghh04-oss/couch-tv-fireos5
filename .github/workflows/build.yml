@@ -1,0 +1,119 @@
+name: Build couch-tv for Fire OS 5
+
+# Pulls the latest upstream couch-tv, applies the Fire OS 5 port (fireos5/apply.py), proves with
+# Android lint that nothing newer than Android 5.1 is left un-guarded, builds the on-TV app with
+# the Fire TV home watch, and publishes it as a release. Runs on every push, by hand, and every
+# Sunday so upstream improvements arrive on their own. If upstream changes in a way the patch
+# does not expect, the run fails and the previous release stays the latest.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      upstream_ref:
+        description: "couch-tv branch, tag or commit to build"
+        default: main
+  schedule:
+    - cron: "17 22 * * 6"   # Sundays 03:47 India time
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      UPSTREAM_REF: ${{ github.event.inputs.upstream_ref || 'main' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch upstream couch-tv
+        run: |
+          git clone --filter=blob:none https://github.com/Seagey/couch-tv upstream
+          git -C upstream checkout --quiet "$UPSTREAM_REF"
+          echo "UP_SHA=$(git -C upstream rev-parse --short HEAD)" >> "$GITHUB_ENV"
+          V=$(grep -oE 'versionName = "[^"]+"' upstream/on-tv/android/app/build.gradle.kts | cut -d'"' -f2)
+          echo "UP_VER=$V" >> "$GITHUB_ENV"
+          echo "Upstream $V at $(git -C upstream rev-parse --short HEAD)"
+
+      - name: Apply the Fire OS 5 port
+        run: python3 fireos5/apply.py upstream "${{ github.repository }}"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Android platform 34
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0" > /dev/null
+
+      - name: Phone remote (web app the TV serves to your phone)
+        working-directory: upstream/remote
+        run: npm ci --no-audit --no-fund --loglevel=error && npm run build --silent
+
+      - name: Signing key
+        env:
+          FO5_KEYSTORE: ${{ secrets.FO5_KEYSTORE }}
+        run: |
+          if [ -z "$FO5_KEYSTORE" ]; then echo "::error::FO5_KEYSTORE secret missing"; exit 1; fi
+          printf '%s' "$FO5_KEYSTORE" | base64 -d > "$RUNNER_TEMP/fo5.keystore"
+          echo "COUCHTV_KEYSTORE=$RUNNER_TEMP/fo5.keystore" >> "$GITHUB_ENV"
+
+      - name: Android 5.1 API check (lint NewApi)
+        run: upstream/tv-home/android/gradlew -p upstream/on-tv/android --no-daemon lintDebug
+
+      - name: Upstream unit tests
+        run: upstream/tv-home/android/gradlew -p upstream/on-tv/android --no-daemon -q testDebugUnitTest
+
+      - name: Build the Fire TV APK
+        run: |
+          upstream/tv-home/android/gradlew -p upstream/on-tv/android --no-daemon -q assembleWatch
+          mkdir -p dist
+          cp upstream/on-tv/android/app/build/outputs/apk/watch/app-watch.apk dist/couch-tv-ontv-watch.apk
+
+      - name: Verify the APK targets Fire OS 5
+        run: |
+          AAPT="$ANDROID_HOME/build-tools/34.0.0/aapt"
+          "$AAPT" dump badging dist/couch-tv-ontv-watch.apk | grep -E "^package:|sdkVersion|native-code" | tee badging.txt
+          grep -q "sdkVersion:'22'" badging.txt || { echo "::error::minSdk is not 22"; exit 1; }
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs dist/couch-tv-ontv-watch.apk | grep -i "SHA-256" | tee signer.txt
+          sha256sum dist/couch-tv-ontv-watch.apk | tee apk.sha256
+
+      - name: Release
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v${UP_VER}"
+          {
+            echo "couch-tv **${UP_VER}** (upstream \`${UP_SHA}\`) ported to **Fire OS 5** (Android 5.1, Fire TV Stick 2nd gen)."
+            echo
+            echo "Install from a computer: \`bash fireos5/install.sh install <apk>\` (see README)."
+            echo
+            echo '```'; cat badging.txt signer.txt apk.sha256; echo '```'
+          } > notes.md
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" dist/couch-tv-ontv-watch.apk --clobber
+            gh release edit "$TAG" --notes-file notes.md
+          else
+            gh release create "$TAG" dist/couch-tv-ontv-watch.apk --title "couch-tv ${UP_VER} for Fire OS 5" --notes-file notes.md
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-reports
+          path: |
+            dist/*.apk
+            upstream/on-tv/android/app/build/reports/lint-results-debug.*
+          if-no-files-found: ignore

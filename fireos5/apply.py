@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""
+couch-tv-fireos5 patcher: turns an upstream Seagey/couch-tv checkout into an on-TV app that
+installs and runs on Fire OS 5 (Android 5.1, API 22: Fire TV Stick 2nd gen and friends).
+
+    python3 fireos5/apply.py <couch-tv checkout> <owner/repo of this fork>
+
+Every patch checks that it found what it expects. If upstream changes a spot, this fails loudly
+instead of building something half-ported, and the last good release stays in place.
+Android lint (NewApi, as an error) then proves nothing above API 22 is left un-guarded.
+"""
+import pathlib
+import re
+import shutil
+import sys
+
+if len(sys.argv) != 3:
+    sys.exit(__doc__)
+UP = pathlib.Path(sys.argv[1]).resolve()
+FORK = sys.argv[2]
+HERE = pathlib.Path(__file__).resolve().parent
+APP = UP / "on-tv/android/app"
+SRC = APP / "src/main/java/dev/couchtv/ontv"
+log = []
+
+
+def edit(path, fn, what):
+    p = SRC / path if not str(path).startswith("/") else pathlib.Path(path)
+    before = p.read_text()
+    after = fn(before)
+    if after == before:
+        sys.exit(f"apply.py: '{what}' changed nothing in {p.relative_to(UP)}; upstream moved, update the patch")
+    p.write_text(after)
+    log.append(f"{p.relative_to(UP)}: {what}")
+
+
+def sub(pattern, repl, count_min=1):
+    def fn(text):
+        new, n = re.subn(pattern, repl, text)
+        if n < count_min:
+            return text
+        return new
+    return fn
+
+
+def sub_all(pattern, repl, files, what):
+    total = 0
+    for f in files:
+        t = f.read_text()
+        new, n = re.subn(pattern, repl, t)
+        if n:
+            f.write_text(new)
+            total += n
+            log.append(f"{f.relative_to(UP)}: {what} x{n}")
+    return total
+
+
+kts = sorted(SRC.glob("*.kt"))
+
+# 1. Gradle: minSdk 22, and lint fails the build on any call newer than the TV.
+edit(APP / "build.gradle.kts", sub(r"minSdk = 23\b.*", "minSdk = 22          // couch-tv-fireos5: Android 5.1 (Fire OS 5)"), "minSdk 23 -> 22")
+edit(APP / "build.gradle.kts", sub(r"(\n    compileOptions \{)",
+     "\n    // couch-tv-fireos5: any API newer than Fire OS 5 that is not version-guarded fails the build\n"
+     "    lint { checkOnly += setOf(\"NewApi\"); abortOnError = true; checkReleaseBuilds = false }\\1"),
+     "lint NewApi as error")
+
+# 2. The compatibility layer and the current root certificates.
+shutil.copy(HERE / "Fo5Compat.kt", SRC / "Fo5Compat.kt")
+roots = APP / "src/main/assets/fo5-roots"
+roots.mkdir(parents=True, exist_ok=True)
+for pem in sorted((HERE / "certs").glob("*.pem")):
+    shutil.copy(pem, roots / pem.name)
+log.append(f"added Fo5Compat.kt and {len(list(roots.glob('*.pem')))} root certificates")
+
+# 3. Mechanical API swaps across the app (each must hit at least once).
+checks = [
+    (r"\.checkSelfPermission\(", ".fo5CheckSelfPermission(", "checkSelfPermission -> fo5CheckSelfPermission"),
+    (r"(?:android\.provider\.)?Settings\.canDrawOverlays\(", "Fo5.canDrawOverlays(", "Settings.canDrawOverlays -> Fo5"),
+    (r"\bgetSystemService\(((?:[A-Za-z0-9_]+\.)*[A-Za-z0-9_]+)::class\.java\)", r"fo5Service(\1::class.java)",
+     "getSystemService(Class) -> fo5Service"),
+    (r"\b([A-Za-z_][A-Za-z0-9_]*)\.getLinkProperties\(\1\.activeNetwork\)", r"Fo5.activeLinkProperties(\1)",
+     "activeNetwork -> Fo5.activeLinkProperties"),
+    (r"\b([A-Za-z_][A-Za-z0-9_]*)\.isStreamMute\(", r"Fo5.isStreamMute(\1, ", "isStreamMute -> Fo5"),
+]
+for pat, repl, what in checks:
+    if sub_all(pat, repl, kts, what) == 0:
+        sys.exit(f"apply.py: '{what}' found nothing; upstream moved, update the patch")
+
+# 4. WebView errors: the (request, WebResourceError) overload is Android 6+, so on 5.1 a server
+#    that is still starting left a blank page forever. Add the old overload with the same retry.
+edit("HomeActivity.kt", sub(
+    r"(\n(\s*)override fun onReceivedError\(view: WebView, req: WebResourceRequest, err: WebResourceError\) \{)",
+    r'\n\2// couch-tv-fireos5: Android 5.1 only calls this older form (main frame errors only)\n'
+    r'\2@Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")\n'
+    r'\2override fun onReceivedError(view: WebView, code: Int, desc: String?, failingUrl: String?) {\n'
+    r'\2    if (android.os.Build.VERSION.SDK_INT < 23) { ready = false; view.loadUrl("about:blank"); main.postDelayed({ load() }, 700) }\n'
+    r'\2}\1'), "legacy WebView onReceivedError")
+
+# 5. Current root certificates, right after Conscrypt is installed.
+edit("App.kt", sub(
+    r"(\n(\s*)runCatching \{ Security\.insertProviderAt\(org\.conscrypt\.Conscrypt\.newProvider\(\), 1\) \})",
+    r"\1\n\2runCatching { Fo5.installTrust(this) }   // couch-tv-fireos5"), "install current root certificates")
+
+# 6. Home button on Fire OS 5: catch the Home key itself (as on Hisense), so couch-tv opens
+#    directly instead of after a flash of Amazon's home. The window watcher stays as fallback.
+edit("WatchService.kt", sub(r"private fun catchesHome\(\) = isHisense && ",
+                            "private fun catchesHome() = (isHisense || Fo5.isFireOs5) && "), "catch Home key on Fire OS 5")
+edit("WatchService.kt", sub(r"val want = FireHome\.replacePatchWall \|\| isHisense\b",
+                            "val want = FireHome.replacePatchWall || isHisense || Fo5.isFireOs5"), "key filter on Fire OS 5")
+
+# 7. The in-app "Update couch-tv" check looks at this fork's releases, not upstream's
+#    (upstream APKs need Android 6 and would never install here).
+edit("UpdateRules.kt", sub(r'const val REPO = "Seagey/couch-tv"', f'const val REPO = "{FORK}"'), "update check -> fork")
+
+print("couch-tv-fireos5: applied")
+for line in log:
+    print("  " + line)
