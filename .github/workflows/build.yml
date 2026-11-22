@@ -9,6 +9,10 @@ name: Build couch-tv for Fire OS 5
 on:
   push:
     branches: [main]
+    paths-ignore:   # test-only and docs changes do not rebuild or re-release
+      - "fireos5/emu-*.sh"
+      - ".github/workflows/test.yml"
+      - "README.md"
   workflow_dispatch:
     inputs:
       upstream_ref:
