@@ -110,12 +110,12 @@ installed_ver() { Sh "dumpsys package $1" | grep -o 'versionName=[^ ]*' | head -
 
 do_report() {
   step "Report (read-only)"
-  local wv; wv=$(Sh 'dumpsys package com.amazon.webview.chromium | grep -m1 versionName; dumpsys package com.android.webview | grep -m1 versionName' | tr -s ' ' | tr '\n' ' ')
+  local wv; wv=$(Sh 'dumpsys package com.amazon.webview.chromium | grep versionName; dumpsys package com.android.webview | grep versionName' | tr -s ' ' | tr '\n' ' ')
   {
     echo "Device: $MODEL | API $SDK | $FOS"
     echo "WebView: ${wv:-unknown}"
-    Sh 'cat /proc/meminfo | head -3'
-    Sh 'df /data | tail -1'
+    Sh 'cat /proc/meminfo' | sed -n '1,3p'
+    Sh 'df /data' | sed -n '$p'
     echo "couch-tv installed: $(installed_ver $PKG)"
     echo "Home takeover: alias_enabled=$(Sh "dumpsys package $PKG" | grep -A20 enabledComponents | grep -c HomeAlias) a11y=$(Sh 'settings get secure enabled_accessibility_services')"
     echo "Animations: $(for k in $ANIMS; do printf '%s ' "$(Sh "settings get global $k")"; done)"
@@ -135,17 +135,24 @@ backup_once() {
   ok "Saved to $STATE"
 }
 
+alias_on() { Sh "dumpsys package $PKG" | grep -A20 enabledComponents | grep -q HomeAlias; }
+
 home_takeover() {
   step "Home button takeover"
   Sh "pm grant $PKG android.permission.WRITE_SECURE_SETTINGS" >/dev/null
   Sh "appops set $PKG SYSTEM_ALERT_WINDOW allow" >/dev/null
   Sh "appops set $PKG GET_USAGE_STATS allow" >/dev/null
-  Sh "pm enable $ALIAS" >/dev/null
-  local cur new; cur=$(Sh 'settings get secure enabled_accessibility_services')
-  case "$cur" in ""|null) new=$SVC;; *"$SVC"*) new=$cur;; *) new="$cur:$SVC";; esac
-  Sh "settings put secure enabled_accessibility_services $new" >/dev/null
-  Sh 'settings put secure accessibility_enabled 1' >/dev/null
-  ok "Grants done; watcher: $(Sh 'settings get secure enabled_accessibility_services')"
+  # Fire OS 5.2.9.x refuses component changes and accessibility settings from the computer (and the
+  # accessibility list even from apps), so turn home mode on the way couch-tv itself does: its own
+  # "Use as home screen" button. couch-tv then watches app-usage events for Amazon's home.
+  if alias_on; then ok "Home mode is already on."; return; fi
+  Sh "am start -n $PKG/.SetupActivity" >/dev/null; sleep 6
+  Sh 'input keyevent KEYCODE_DPAD_RIGHT' >/dev/null; sleep 1
+  Sh 'input keyevent KEYCODE_DPAD_RIGHT' >/dev/null; sleep 1
+  Sh 'input keyevent KEYCODE_DPAD_CENTER' >/dev/null; sleep 4
+  if alias_on; then ok "Home mode on (pressed \"Use as home screen\" on the TV)."
+  else warn '>>> On the TV: select "Use as home screen" once, then press Home. <<<'; fi
+  Sh 'input keyevent KEYCODE_BACK' >/dev/null
 }
 
 do_install() {
@@ -158,8 +165,8 @@ do_install() {
   local k; for k in $ANIMS; do Sh "settings put global $k 0.5" >/dev/null; done
   Sh 'am kill-all' >/dev/null; ok "Animations halved; background cache cleared."
   step "Open couch-tv"
-  Sh "am start -n $PKG/.SetupActivity" >/dev/null
-  warn '>>> On the TV: press "Use as home screen" (turn it off and on if it is already on), then press Home. <<<'
+  Sh 'input keyevent KEYCODE_HOME' >/dev/null; sleep 5
+  echo "front: $(Sh 'dumpsys window | grep mCurrentFocus')" | tee -a "$LOG"
   do_report
 }
 
@@ -197,7 +204,7 @@ do_undo() {
   rest=$(printf '%s' "$cur" | tr ':' '\n' | grep -v -x -e "$SVC" -e null -e '' | paste -sd: -)
   if [ -n "$rest" ]; then Sh "settings put secure enabled_accessibility_services $rest" >/dev/null
   else Sh 'settings delete secure enabled_accessibility_services' >/dev/null; Sh "settings put secure accessibility_enabled $(state_get a11y_on | grep -x 1 || echo 0)" >/dev/null; fi
-  Sh "pm disable $ALIAS" >/dev/null 2>&1
+  Sh "pm disable $ALIAS" >/dev/null 2>&1   # refused on Fire OS 5.2.9.x; uninstall below removes it
   if [ $UNINSTALL = 1 ] || [ -z "$(state_get had_pkg)" ]; then log "Uninstall couch-tv: $(A uninstall $PKG)"; fi
   Sh 'input keyevent KEYCODE_HOME' >/dev/null
   rm -f "$STATE"
@@ -227,7 +234,7 @@ do_auto() {
     shot after-reboot
     Sh 'input keyevent KEYCODE_HOME' >/dev/null; sleep 4; shot after-home
     tvlog after-install
-    echo "front: $(Sh 'dumpsys window windows | grep -E "mCurrentFocus|mFocusedApp" | head -2')" | tee -a "$LOG"
+    echo "front: $(Sh 'dumpsys window | grep mCurrentFocus')" | tee -a "$LOG"
   }
   do_assist
 }
@@ -245,7 +252,7 @@ do_assist() {
     f=$(ls "$WORK"/to-tv/*.cmd 2>/dev/null | head -1)
     if [ -z "$f" ]; then sleep 1; idle=$((idle+1)); continue; fi
     idle=0; name=$(basename "$f" .cmd); out="$WORK/from-tv/$name.out"; : > "$out"
-    while IFS= read -r line || [ -n "$line" ]; do
+    while IFS= read -r -u 3 line || [ -n "$line" ]; do
       [ -z "$line" ] && continue
       verb=${line%% *}; rest=${line#"$verb"}; rest=${rest# }
       printf '%s[%s] TV <- %s%s\n' "$c_cyan" "$(date +%H:%M:%S)" "$line" "$c_off"
@@ -260,8 +267,8 @@ do_assist() {
         sleep)    sleep "$(printf '%s' "$rest" | tr -cd '0-9')";;
         *)        echo "refused: $verb (allowed: shell shot log clearlog install reboot sleep)" >> "$out";;
       esac
-      "$ADB" connect "$TARGET" >/dev/null 2>&1
-    done < "$f"
+      "$ADB" connect "$TARGET" >/dev/null 2>&1 < /dev/null
+    done 3< "$f"
     echo "### done" >> "$out"; mv "$f" "$WORK/from-tv/$name.cmd.done"
   done
   log "Assist mode ended (idle for an hour)."

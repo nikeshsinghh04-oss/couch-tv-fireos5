@@ -18,6 +18,7 @@ expect, the build fails and the last good release stays.
 | WebView error retry only on the Android 6 callback | Old callback added, so a slow start no longer leaves a blank home |
 | Android 5.1 lacks today's root certificates (Let's Encrypt, Google, Amazon): weather, posters and HTTPS fail | 18 current roots added for the app's own connections |
 | In-app "Update" points at upstream (APKs that can't install here) | Points at this repo's releases |
+| Fire OS 5.2.9.x blocks the accessibility watcher, so after a reboot Amazon's home stayed up until Home was pressed | At start couch-tv looks back once and takes over if Amazon's home is what is in front |
 
 ## Install / update / undo (from a Mac on the same Wi-Fi)
 

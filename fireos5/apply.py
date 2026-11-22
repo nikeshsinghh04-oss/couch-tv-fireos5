@@ -117,6 +117,21 @@ edit("HomeActivity.kt", sub(
     r'\2override fun shouldOverrideUrlLoading(view: WebView, url: String) = android.os.Build.VERSION.SDK_INT < 24 && !url.startsWith(\3)\1'),
     "legacy shouldOverrideUrlLoading (home page only)")
 
+# 4c. Boot on TVs where accessibility is locked (Fire OS 5.2.9.x refuses enabled_accessibility_services
+#     even with WRITE_SECURE_SETTINGS): the usage-event watcher only sees *future* events, so the Amazon
+#     home that came up during boot stayed in front. Look back once at start: if the last app to come to
+#     the front is Amazon's home, jump (an app opened since then is left alone).
+edit("FireHome.kt", sub(
+    r"(\n(\s*)var since = System\.currentTimeMillis\(\)\n)",
+    r'\1'
+    r'\2// couch-tv-fireos5: at start, take over if the Amazon home is what is in front (boot, no accessibility)\n'
+    r'\2runCatching {\n'
+    r'\2    val ev0 = usm.queryEvents(since - 180_000, since); val e0 = UsageEvents.Event()\n'
+    r'\2    var fPkg: String? = null; var fCls: String? = null\n'
+    r'\2    while (ev0.getNextEvent(e0)) if (e0.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND) { fPkg = e0.packageName; fCls = e0.className }\n'
+    r'\2    if (fPkg != null && isAmazonHome(fPkg, fCls)) { Log.i(TAG, "the Amazon home is in front at start, jumping"); jump() }\n'
+    r'\2}\n'), "take over at boot when only usage events are available")
+
 # 5. Current root certificates, right after Conscrypt is installed.
 edit("App.kt", sub(
     r"(\n(\s*)runCatching \{ Security\.insertProviderAt\(org\.conscrypt\.Conscrypt\.newProvider\(\), 1\) \})",
