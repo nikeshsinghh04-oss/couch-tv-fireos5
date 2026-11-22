@@ -10,6 +10,9 @@
 #    bash install.sh update  [ip] [apk]    install a newer APK over the top (keeps settings)
 #    bash install.sh debloat [ip] [--dry-run]   switch off Amazon telemetry / ads (reversible)
 #    bash install.sh undo    [ip] [--uninstall] put the TV back exactly as it was
+#    bash install.sh auto    [ip] [apk]    report + install + reboot + check, then assist
+#    bash install.sh assist  [ip]          let Claude run TV-only commands (adb to the Fire TV;
+#                                          nothing else on this Mac). Ctrl+C stops it.
 #  No ip = find the Fire TV on your Wi-Fi automatically (ADB debugging must be on).
 # =====================================================================================
 set -u
@@ -20,9 +23,9 @@ for a in "$@"; do case "$a" in
   *.apk) APK="$a";;
   [0-9]*.[0-9]*.[0-9]*.[0-9]*|*:*) TVIP="$a";;
   *) echo "Unknown argument: $a"; exit 1;; esac; done
-case "$MODE" in report|install|update|debloat|undo) ;; *) sed -n '2,14p' "$0"; exit 1;; esac
+case "$MODE" in report|install|update|debloat|undo|auto|assist) ;; *) sed -n '2,17p' "$0"; exit 1;; esac
 
-WORK="${FTVR_HOME:-$HOME/FireTV-Revamp}"; mkdir -p "$WORK"
+WORK="${FTVR_HOME:-$HOME/Downloads/FireTV-Revamp}"; mkdir -p "$WORK"
 LOG="$WORK/log-$(date +%Y%m%d-%H%M%S).txt"; STATE="$WORK/couchtv-state"
 PKG=dev.couchtv.ontv
 SVC=dev.couchtv.ontv/dev.couchtv.ontv.WatchService
@@ -90,7 +93,7 @@ check_device() {
 }
 
 pick_apk() {
-  [ -n "$APK" ] || APK=$(ls -t "$HOME"/Downloads/couch-tv-ontv-watch*.apk 2>/dev/null | head -1)
+  [ -n "$APK" ] || APK=$(ls -t "$WORK"/couch-tv-ontv-watch*.apk "$HOME"/Downloads/couch-tv-ontv-watch*.apk 2>/dev/null | head -1)
   [ -n "$APK" ] && [ -f "$APK" ] || die "No APK. Download couch-tv-ontv-watch.apk (the file Claude sent) to Downloads, or pass its path."
   log "APK: $APK  sha256 $(shasum -a 256 "$APK" 2>/dev/null | cut -d' ' -f1)"
 }
@@ -193,7 +196,70 @@ do_undo() {
   ok "Done: Amazon's home screen is back exactly as before."
 }
 
+shot() { mkdir -p "$WORK/shots"; "$ADB" -s "$TARGET" exec-out screencap -p > "$WORK/shots/$1.png" 2>/dev/null; log "TV screenshot: shots/$1.png"; }
+tvlog() { mkdir -p "$WORK/logs"; A logcat -d -v time > "$WORK/logs/$1.txt"; log "TV log: logs/$1.txt ($(wc -l < "$WORK/logs/$1.txt") lines)"; }
+
+wait_boot() {
+  local i; log "Waiting for the TV to restart..."
+  sleep 20
+  for i in $(seq 1 60); do
+    "$ADB" connect "$TARGET" >/dev/null 2>&1
+    [ "$(A shell 'getprop sys.boot_completed')" = 1 ] && { ok "TV is back up."; sleep 15; return 0; }
+    sleep 3
+  done
+  warn "TV did not come back within 3 minutes."; return 1
+}
+
+do_auto() {
+  do_report
+  A logcat -c >/dev/null
+  do_install
+  step "Restart the TV (proves couch-tv starts by itself)"
+  A reboot >/dev/null; wait_boot && {
+    shot after-reboot
+    Sh 'input keyevent KEYCODE_HOME' >/dev/null; sleep 4; shot after-home
+    tvlog after-install
+    echo "front: $(Sh 'dumpsys window windows | grep -E "mCurrentFocus|mFocusedApp" | head -2')" | tee -a "$LOG"
+  }
+  do_assist
+}
+
+# TV-only command channel. Claude writes files to FireTV-Revamp/to-tv/*.cmd; each line is one of:
+#   shell <command>      run on the TV (adb shell)        shot <name>   TV screenshot
+#   log <name>           TV log dump                      clearlog      clear the TV log
+#   install <file.apk>   install an APK from this folder  reboot        restart the TV
+#   sleep <seconds>
+# Nothing is ever run on this Mac: lines are split into words and passed to adb as arguments.
+do_assist() {
+  step "Assist mode: Claude can now run commands on the Fire TV (only). Ctrl+C to stop."
+  mkdir -p "$WORK/to-tv" "$WORK/from-tv"; local idle=0 f name line verb rest out
+  while [ $idle -lt 3600 ]; do
+    f=$(ls "$WORK"/to-tv/*.cmd 2>/dev/null | head -1)
+    if [ -z "$f" ]; then sleep 1; idle=$((idle+1)); continue; fi
+    idle=0; name=$(basename "$f" .cmd); out="$WORK/from-tv/$name.out"; : > "$out"
+    while IFS= read -r line || [ -n "$line" ]; do
+      [ -z "$line" ] && continue
+      verb=${line%% *}; rest=${line#"$verb"}; rest=${rest# }
+      printf '%s[%s] TV <- %s%s\n' "$c_cyan" "$(date +%H:%M:%S)" "$line" "$c_off"
+      echo "\$ $line" >> "$out"
+      case "$verb" in
+        shell)    "$ADB" -s "$TARGET" shell "$rest" < /dev/null >> "$out" 2>&1;;
+        shot)     shot "$(printf '%s' "$rest" | tr -cd 'A-Za-z0-9_-')" >> "$out";;
+        log)      tvlog "$(printf '%s' "$rest" | tr -cd 'A-Za-z0-9_-')" >> "$out";;
+        clearlog) A logcat -c >> "$out";;
+        install)  local apk="$WORK/$(basename "$rest")"; [ -f "$apk" ] && A install -r "$apk" >> "$out" || echo "no such apk: $rest" >> "$out";;
+        reboot)   A reboot >> "$out"; wait_boot >> "$out";;
+        sleep)    sleep "$(printf '%s' "$rest" | tr -cd '0-9')";;
+        *)        echo "refused: $verb (allowed: shell shot log clearlog install reboot sleep)" >> "$out";;
+      esac
+      "$ADB" connect "$TARGET" >/dev/null 2>&1
+    done < "$f"
+    echo "### done" >> "$out"; mv "$f" "$WORK/from-tv/$name.cmd.done"
+  done
+  log "Assist mode ended (idle for an hour)."
+}
+
 log "couch-tv-fireos5 installer | $MODE | log: $LOG" "$c_cyan"
 ensure_adb; find_tv; connect_tv; check_device
-case "$MODE" in report) do_report;; install) do_install;; update) do_update;; debloat) do_debloat;; undo) do_undo;; esac
+case "$MODE" in report) do_report;; install) do_install;; update) do_update;; debloat) do_debloat;; undo) do_undo;; auto) do_auto;; assist) do_assist;; esac
 log "Finished. Log: $LOG" "$c_cyan"

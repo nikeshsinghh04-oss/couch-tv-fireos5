@@ -31,6 +31,8 @@ bash fireos5/install.sh debloat --dry-run            # optional: list Amazon tel
 bash fireos5/install.sh debloat                      # switch them off (reversible)
 bash fireos5/install.sh update  ~/Downloads/couch-tv-ontv-watch.apk
 bash fireos5/install.sh undo                         # everything back exactly as it was
+bash fireos5/install.sh auto                         # all of the above in one go, reboot test, then assist
+bash fireos5/install.sh assist                       # TV-only command channel for remote fixing (Ctrl+C stops)
 ```
 
 `install` backs up first (animation speeds, accessibility services, the package list), then
