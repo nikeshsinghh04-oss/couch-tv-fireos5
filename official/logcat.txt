@@ -1,0 +1,749 @@
+--------- beginning of system
+11-22 05:57:05.111 W/VoiceInteractionManagerService( 1565): no available voice recognition services found for user 0
+--------- beginning of main
+11-22 05:57:05.139 E/LauncherActivityInfo( 2450): Unable to create badged icon for ActivityInfo{31c198a dev.couchtv.ontv.SetupActivity}
+11-22 05:57:05.144 I/ActivityManager( 1565): Killing 2191:com.android.settings/1000 (adj 15): empty #17
+11-22 05:57:05.261 D/AndroidRuntime( 2706): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+11-22 05:57:05.262 D/AndroidRuntime( 2706): CheckJNI is OFF
+11-22 05:57:05.269 D/ICU     ( 2706): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+11-22 05:57:05.280 E/memtrack( 2706): Couldn't load memtrack module (No such file or directory)
+11-22 05:57:05.280 E/android.os.Debug( 2706): failed to load memtrack module: -2
+11-22 05:57:05.281 I/Radio-JNI( 2706): register_android_hardware_Radio DONE
+11-22 05:57:05.285 D/AndroidRuntime( 2706): Calling main entry com.android.commands.pm.Pm
+11-22 05:57:05.291 I/art     ( 2706): System.exit called, status: 0
+11-22 05:57:05.291 I/AndroidRuntime( 2706): VM exiting with result code 0.
+11-22 05:57:05.370 D/AndroidRuntime( 2716): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+11-22 05:57:05.371 D/AndroidRuntime( 2716): CheckJNI is OFF
+11-22 05:57:05.378 D/ICU     ( 2716): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+11-22 05:57:05.388 E/memtrack( 2716): Couldn't load memtrack module (No such file or directory)
+11-22 05:57:05.388 E/android.os.Debug( 2716): failed to load memtrack module: -2
+11-22 05:57:05.389 I/Radio-JNI( 2716): register_android_hardware_Radio DONE
+11-22 05:57:05.393 D/AndroidRuntime( 2716): Calling main entry com.android.commands.appops.AppOpsCommand
+11-22 05:57:05.397 D/AndroidRuntime( 2716): Shutting down VM
+11-22 05:57:05.679 D/AndroidRuntime( 2725): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+11-22 05:57:05.680 D/AndroidRuntime( 2725): CheckJNI is OFF
+11-22 05:57:05.686 D/ICU     ( 2725): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+11-22 05:57:05.697 E/memtrack( 2725): Couldn't load memtrack module (No such file or directory)
+11-22 05:57:05.698 E/android.os.Debug( 2725): failed to load memtrack module: -2
+11-22 05:57:05.698 I/Radio-JNI( 2725): register_android_hardware_Radio DONE
+11-22 05:57:05.702 D/AndroidRuntime( 2725): Calling main entry com.android.commands.appops.AppOpsCommand
+11-22 05:57:05.706 D/AndroidRuntime( 2725): Shutting down VM
+11-22 05:57:05.989 D/AndroidRuntime( 2734): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+11-22 05:57:05.990 D/AndroidRuntime( 2734): CheckJNI is OFF
+11-22 05:57:05.997 D/ICU     ( 2734): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+11-22 05:57:06.010 E/memtrack( 2734): Couldn't load memtrack module (No such file or directory)
+11-22 05:57:06.010 E/android.os.Debug( 2734): failed to load memtrack module: -2
+11-22 05:57:06.010 I/Radio-JNI( 2734): register_android_hardware_Radio DONE
+11-22 05:57:06.014 D/AndroidRuntime( 2734): Calling main entry com.android.commands.am.Am
+11-22 05:57:06.017 I/ActivityManager( 1565): START u0 {flg=0x10000000 cmp=dev.couchtv.ontv/.SetupActivity} from uid 0 on display 0
+11-22 05:57:06.034 I/ActivityManager( 1565): Start proc 2743:dev.couchtv.ontv/u0a55 for activity dev.couchtv.ontv/.SetupActivity
+11-22 05:57:06.082 D/gralloc_ranchu( 1251): gralloc_alloc: Creating ashmem region of size 8294400
+11-22 05:57:06.110 V/NativeCrypto( 2743): Registering org/conscrypt/NativeCrypto's 288 native methods...
+11-22 05:57:06.121 I/art     ( 2743): Rejecting re-init on previously-failed class java.lang.Class<org.conscrypt.Java7ExtendedSSLSession>
+11-22 05:57:06.121 I/art     ( 2743): Rejecting re-init on previously-failed class java.lang.Class<org.conscrypt.Java7ExtendedSSLSession>
+11-22 05:57:06.122 I/art     ( 2743): Rejecting re-init on previously-failed class java.lang.Class<org.conscrypt.Java8ExtendedSSLSession>
+11-22 05:57:06.122 I/art     ( 2743): Rejecting re-init on previously-failed class java.lang.Class<org.conscrypt.Java8ExtendedSSLSession>
+11-22 05:57:06.199 E/SurfaceFlinger( 1251): ro.sf.lcd_density must be defined as a build property
+11-22 05:57:06.200 D/OpenGLRenderer( 2743): Use EGL_SWAP_BEHAVIOR_PRESERVED: true
+11-22 05:57:06.203 D/EGL_emulation( 2450): eglMakeCurrent: 0x7fb608f17820: ver 3 0 (tinfo 0x7fb6012fab00)
+11-22 05:57:06.207 E/Surface ( 2450): getSlotFromBufferLocked: unknown buffer: 0x7fb608f19b20
+11-22 05:57:06.207 D/        ( 2743): HostConnection::get() New Host Connection established 0x7fb608f79a80, tid 2743
+11-22 05:57:06.259 D/WifiService( 1565): acquireWifiLockLocked: WifiLock{couchtv type=3 binder=android.os.BinderProxy@32845f8}
+11-22 05:57:06.264 E/WifiStateMachine( 1565): Error! unhandled message{ when=-2ms what=131157 target=com.android.internal.util.StateMachine$SmHandler }
+11-22 05:57:06.280 I/couchtv ( 2743): server on port 5400
+11-22 05:57:06.354 D/        ( 2743): HostConnection::get() New Host Connection established 0x7fb60c9704e0, tid 2757
+11-22 05:57:06.355 I/OpenGLRenderer( 2743): Initialized EGL, version 1.4
+11-22 05:57:06.390 D/EGL_emulation( 2743): eglCreateContext: 0x7fb60c9748c0: maj 3 min 0 rcv 3
+11-22 05:57:06.394 D/EGL_emulation( 2743): eglMakeCurrent: 0x7fb60c9748c0: ver 3 0 (tinfo 0x7fb6091ff820)
+11-22 05:57:06.424 E/eglCodecCommon( 2743): glUtilsParamSize: unknow param 0x00008cdf
+11-22 05:57:06.426 E/eglCodecCommon( 2743): glUtilsParamSize: unknow param 0x00008824
+11-22 05:57:06.496 D/EGL_emulation( 2743): eglMakeCurrent: 0x7fb60c9748c0: ver 3 0 (tinfo 0x7fb6091ff820)
+11-22 05:57:07.176 I/Choreographer( 2743): Skipped 39 frames!  The application may be doing too much work on its main thread.
+11-22 05:57:07.178 I/ActivityManager( 1565): Displayed dev.couchtv.ontv/.SetupActivity: +1s155ms
+11-22 05:57:07.179 D/AndroidRuntime( 2734): Shutting down VM
+11-22 05:57:07.889 I/ActivityManager( 1565): Killing 2323:com.android.carrierconfig/u0a3 (adj 15): empty #17
+11-22 05:57:17.172 D/hwcomposer( 1251): hw_composer sent 199 syncs in 60s
+11-22 05:57:17.405 E/SurfaceFlinger( 1251): ro.sf.lcd_density must be defined as a build property
+11-22 05:57:17.406 D/gralloc_ranchu( 1251): gralloc_alloc: Creating ashmem region of size 8294400
+11-22 05:57:17.408 D/        ( 2766): HostConnection::get() New Host Connection established 0x7ff6fc692480, tid 2766
+11-22 05:57:17.582 D/AndroidRuntime( 2771): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+11-22 05:57:17.583 D/AndroidRuntime( 2771): CheckJNI is OFF
+11-22 05:57:17.589 D/ICU     ( 2771): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+11-22 05:57:17.602 E/memtrack( 2771): Couldn't load memtrack module (No such file or directory)
+11-22 05:57:17.602 E/android.os.Debug( 2771): failed to load memtrack module: -2
+11-22 05:57:17.602 I/Radio-JNI( 2771): register_android_hardware_Radio DONE
+11-22 05:57:17.606 D/AndroidRuntime( 2771): Calling main entry com.android.commands.uiautomator.Launcher
+11-22 05:57:18.648 W/AccessibilityNodeInfoDumper( 2771): Fetch time: 2ms
+11-22 05:57:18.648 W/WindowManager( 1565): Attempted to remove non-existing token: android.os.Binder@d3272c2
+11-22 05:57:18.666 D/AndroidRuntime( 2771): Shutting down VM
+11-22 05:57:18.976 D/AndroidRuntime( 2784): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+11-22 05:57:18.977 D/AndroidRuntime( 2784): CheckJNI is OFF
+11-22 05:57:18.983 D/ICU     ( 2784): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+11-22 05:57:18.995 E/memtrack( 2784): Couldn't load memtrack module (No such file or directory)
+11-22 05:57:18.995 E/android.os.Debug( 2784): failed to load memtrack module: -2
+11-22 05:57:18.995 I/Radio-JNI( 2784): register_android_hardware_Radio DONE
+11-22 05:57:18.999 D/AndroidRuntime( 2784): Calling main entry com.android.commands.pm.Pm
+11-22 05:57:19.003 I/ActivityManager( 1565): Force stopping dev.couchtv.ontv appid=10055 user=0: pkg changed
+11-22 05:57:19.003 I/ActivityManager( 1565): Killing 2743:dev.couchtv.ontv/u0a55 (adj 0): stop dev.couchtv.ontv
+11-22 05:57:19.005 W/InputDispatcher( 1565): channel 'eae406a dev.couchtv.ontv/dev.couchtv.ontv.SetupActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+11-22 05:57:19.005 E/InputDispatcher( 1565): channel 'eae406a dev.couchtv.ontv/dev.couchtv.ontv.SetupActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+11-22 05:57:19.005 D/GraphicsStats( 1565): Buffer count: 2
+11-22 05:57:19.005 D/WifiService( 1565): releaseWifiLockLocked: WifiLock{couchtv type=3 binder=android.os.BinderProxy@32845f8}
+11-22 05:57:19.005 E/WifiService( 1565): Multicaster binderDied
+11-22 05:57:19.006 E/WifiStateMachine( 1565): Error! unhandled message{ when=0 what=131156 target=com.android.internal.util.StateMachine$SmHandler }
+11-22 05:57:19.006 I/WindowState( 1565): WIN DEATH: Window{eae406a u0 dev.couchtv.ontv/dev.couchtv.ontv.SetupActivity}
+11-22 05:57:19.006 W/InputDispatcher( 1565): Attempted to unregister already unregistered input channel 'eae406a dev.couchtv.ontv/dev.couchtv.ontv.SetupActivity (server)'
+11-22 05:57:19.007 I/art     ( 2784): System.exit called, status: 0
+11-22 05:57:19.007 I/AndroidRuntime( 2784): VM exiting with result code 0.
+11-22 05:57:19.048 W/ActivityManager( 1565): Scheduling restart of crashed service dev.couchtv.ontv/.BridgeService in 1000ms
+11-22 05:57:19.053 W/ActivityManager( 1565): Force removing ActivityRecord{bf4fc29 u0 dev.couchtv.ontv/.SetupActivity t4}: app died, no saved state
+11-22 05:57:19.056 I/ActivityManager( 1565):   Force stopping service ServiceRecord{7087747 u0 dev.couchtv.ontv/.BridgeService}
+11-22 05:57:19.057 W/ActivityManager( 1565): Spurious death for ProcessRecord{f17df4b 0:dev.couchtv.ontv/u0a55}, curProc for 2743: null
+11-22 05:57:19.062 I/InputReader( 1565): Reconfiguring input devices.  changes=0x00000010
+11-22 05:57:19.112 D/EGL_emulation( 2450): eglMakeCurrent: 0x7fb608f17820: ver 3 0 (tinfo 0x7fb6012fab00)
+11-22 05:57:19.130 W/InputMethodManagerService( 1565): Got RemoteException sending setActive(false) notification to pid 2743 uid 10055
+11-22 05:57:19.141 E/LauncherActivityInfo( 2450): Unable to create badged icon for ActivityInfo{8eafe78 dev.couchtv.ontv.SetupActivity}
+11-22 05:57:19.144 D/AndroidRuntime( 2796): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+11-22 05:57:19.145 D/AndroidRuntime( 2796): CheckJNI is OFF
+11-22 05:57:19.156 D/ICU     ( 2796): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+11-22 05:57:19.194 E/memtrack( 2796): Couldn't load memtrack module (No such file or directory)
+11-22 05:57:19.194 E/android.os.Debug( 2796): failed to load memtrack module: -2
+11-22 05:57:19.197 I/Radio-JNI( 2796): register_android_hardware_Radio DONE
+11-22 05:57:19.212 D/AndroidRuntime( 2796): Calling main entry com.android.commands.settings.SettingsCmd
+11-22 05:57:19.214 D/AndroidRuntime( 2796): Shutting down VM
+11-22 05:57:19.218 E/art     ( 2796): Thread attaching while runtime is shutting down: Binder_1
+11-22 05:57:19.218 I/AndroidRuntime( 2796): NOTE: attach of thread 'Binder_1' failed
+11-22 05:57:19.564 D/AndroidRuntime( 2805): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+11-22 05:57:19.566 D/AndroidRuntime( 2805): CheckJNI is OFF
+11-22 05:57:19.575 D/ICU     ( 2805): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+11-22 05:57:19.604 E/memtrack( 2805): Couldn't load memtrack module (No such file or directory)
+11-22 05:57:19.604 E/android.os.Debug( 2805): failed to load memtrack module: -2
+11-22 05:57:19.604 I/Radio-JNI( 2805): register_android_hardware_Radio DONE
+11-22 05:57:19.617 D/AndroidRuntime( 2805): Calling main entry com.android.commands.settings.SettingsCmd
+11-22 05:57:19.640 I/ActivityManager( 1565): Start proc 2813:dev.couchtv.ontv/u0a55 for service dev.couchtv.ontv/.WatchService
+11-22 05:57:19.640 D/AndroidRuntime( 2805): Shutting down VM
+11-22 05:57:19.669 W/OpenGLRenderer( 2450): Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+11-22 05:57:19.700 V/NativeCrypto( 2813): Registering org/conscrypt/NativeCrypto's 288 native methods...
+11-22 05:57:19.706 I/art     ( 2813): Rejecting re-init on previously-failed class java.lang.Class<org.conscrypt.Java7ExtendedSSLSession>
+11-22 05:57:19.707 I/art     ( 2813): Rejecting re-init on previously-failed class java.lang.Class<org.conscrypt.Java7ExtendedSSLSession>
+11-22 05:57:19.707 I/art     ( 2813): Rejecting re-init on previously-failed class java.lang.Class<org.conscrypt.Java8ExtendedSSLSession>
+11-22 05:57:19.707 I/art     ( 2813): Rejecting re-init on previously-failed class java.lang.Class<org.conscrypt.Java8ExtendedSSLSession>
+11-22 05:57:19.927 D/AndroidRuntime( 2826): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+11-22 05:57:19.928 D/AndroidRuntime( 2826): CheckJNI is OFF
+11-22 05:57:19.934 D/ICU     ( 2826): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+11-22 05:57:19.946 E/memtrack( 2826): Couldn't load memtrack module (No such file or directory)
+11-22 05:57:19.946 E/android.os.Debug( 2826): failed to load memtrack module: -2
+11-22 05:57:19.947 I/Radio-JNI( 2826): register_android_hardware_Radio DONE
+11-22 05:57:19.951 D/AndroidRuntime( 2826): Calling main entry com.android.commands.pm.Pm
+11-22 05:57:19.965 I/art     ( 2826): System.exit called, status: 0
+11-22 05:57:19.965 I/AndroidRuntime( 2826): VM exiting with result code 0.
+11-22 05:57:20.048 D/AndroidRuntime( 2836): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+11-22 05:57:20.049 D/AndroidRuntime( 2836): CheckJNI is OFF
+11-22 05:57:20.055 D/ICU     ( 2836): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+11-22 05:57:20.067 E/memtrack( 2836): Couldn't load memtrack module (No such file or directory)
+11-22 05:57:20.068 E/android.os.Debug( 2836): failed to load memtrack module: -2
+11-22 05:57:20.068 I/Radio-JNI( 2836): register_android_hardware_Radio DONE
+11-22 05:57:20.072 D/AndroidRuntime( 2836): Calling main entry com.android.commands.am.Am
+11-22 05:57:20.075 I/ActivityManager( 1565): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=dev.couchtv.ontv/.HomeAlias} from uid 0 on display 0
+11-22 05:57:20.082 I/WebViewFactory( 2813): Loading com.android.webview version 44.0.2403.119 (code 246011960)
+11-22 05:57:20.088 W/System  ( 2813): ClassLoader referenced unknown path: /system/app/webview/lib/x86_64
+11-22 05:57:20.099 I/LibraryLoader( 2813): Time to load native libraries: 2 ms (timestamps 4470-4472)
+11-22 05:57:20.099 I/LibraryLoader( 2813): Expected native library version number "",actual native library version number ""
+11-22 05:57:20.101 V/WebViewChromiumFactoryProvider( 2813): Binding Chromium to main looper Looper (main, tid 1) {de13a39}
+11-22 05:57:20.102 I/LibraryLoader( 2813): Expected native library version number "",actual native library version number ""
+11-22 05:57:20.103 I/chromium( 2813): [INFO:library_loader_hooks.cc(120)] Chromium logging enabled: level = 0, default verbosity = 0
+11-22 05:57:20.105 I/BrowserStartupController( 2813): Initializing chromium process, singleProcess=true
+11-22 05:57:20.108 E/SysUtils( 2813): ApplicationContext is null in ApplicationStatus
+11-22 05:57:20.116 D/gralloc_ranchu( 1251): gralloc_alloc: Creating ashmem region of size 8294400
+11-22 05:57:20.195 W/chromium( 2813): [WARNING:resource_bundle.cc(285)] locale_file_path.empty()
+11-22 05:57:20.197 E/libEGL  ( 2813): validate_display:255 error 3008 (EGL_BAD_DISPLAY)
+11-22 05:57:20.197 E/libEGL  ( 2813): validate_display:255 error 3008 (EGL_BAD_DISPLAY)
+11-22 05:57:20.198 D/        ( 2813): HostConnection::get() New Host Connection established 0x7fb608f7aa40, tid 2813
+11-22 05:57:20.206 D/EGL_emulation( 2450): eglMakeCurrent: 0x7fb608f17820: ver 3 0 (tinfo 0x7fb6012fab00)
+11-22 05:57:20.208 E/Surface ( 2450): getSlotFromBufferLocked: unknown buffer: 0x7fb608f1a340
+11-22 05:57:20.252 D/EGL_emulation( 2813): eglCreateContext: 0x7fb608f14d00: maj 3 min 0 rcv 3
+11-22 05:57:20.280 D/EGL_emulation( 2813): eglMakeCurrent: 0x7fb608f14d00: ver 3 0 (tinfo 0x7fb60907eb00)
+11-22 05:57:20.284 E/eglCodecCommon( 2813): glUtilsParamSize: unknow param 0x00008cdf
+11-22 05:57:20.287 E/eglCodecCommon( 2813): glUtilsParamSize: unknow param 0x00008824
+11-22 05:57:20.312 W/AudioManagerAndroid( 2813): Requires BLUETOOTH permission
+11-22 05:57:20.343 E/DataReductionProxySettingListener( 2813): No DRP key due to exception:java.lang.ClassNotFoundException: com.android.webview.chromium.Drp
+11-22 05:57:20.644 W/AwContents( 2813): onDetachedFromWindow called when already detached. Ignoring
+11-22 05:57:20.668 E/SELinux ( 1250): avc:  denied  { find } for service=batteryproperties scontext=u:r:untrusted_app:s0:c512,c768 tcontext=u:object_r:healthd_service:s0 tclass=service_manager
+11-22 05:57:20.843 E/SurfaceFlinger( 1251): ro.sf.lcd_density must be defined as a build property
+11-22 05:57:20.850 D/OpenGLRenderer( 2813): Use EGL_SWAP_BEHAVIOR_PRESERVED: true
+11-22 05:57:20.961 D/WifiService( 1565): acquireWifiLockLocked: WifiLock{couchtv type=3 binder=android.os.BinderProxy@a6cf091}
+11-22 05:57:20.963 E/WifiStateMachine( 1565): Error! unhandled message{ when=-3ms what=131157 target=com.android.internal.util.StateMachine$SmHandler }
+11-22 05:57:20.973 I/couchtv ( 2813): server on port 5400
+11-22 05:57:20.979 W/chromium( 2813): [WARNING:data_reduction_proxy_config.cc(423)] SPDY proxy OFF at startup
+11-22 05:57:21.022 I/OpenGLRenderer( 2813): Initialized EGL, version 1.4
+11-22 05:57:21.022 D/        ( 2813): HostConnection::get() New Host Connection established 0x7fb60a893ac0, tid 2871
+11-22 05:57:21.047 D/EGL_emulation( 2813): eglCreateContext: 0x7fb608f193a0: maj 3 min 0 rcv 3
+11-22 05:57:21.072 D/EGL_emulation( 2813): eglMakeCurrent: 0x7fb608f193a0: ver 3 0 (tinfo 0x7fb5fd6dc460)
+11-22 05:57:21.076 E/eglCodecCommon( 2813): glUtilsParamSize: unknow param 0x00008cdf
+11-22 05:57:21.076 E/eglCodecCommon( 2813): glUtilsParamSize: unknow param 0x00008824
+11-22 05:57:21.082 D/EGL_emulation( 2813): eglMakeCurrent: 0x7fb608f193a0: ver 3 0 (tinfo 0x7fb5fd6dc460)
+11-22 05:57:21.091 D/        ( 2813): HostConnection::get() New Host Connection established 0x7fb60c9723a0, tid 2876
+11-22 05:57:21.093 D/EGL_emulation( 2813): eglCreateContext: 0x7fb5fd4bb500: maj 3 min 0 rcv 3
+11-22 05:57:21.093 D/EGL_emulation( 2813): eglMakeCurrent: 0x7fb5fd4bb500: ver 3 0 (tinfo 0x7fb5fd23b980)
+11-22 05:57:21.095 E/eglCodecCommon( 2813): glUtilsParamSize: unknow param 0x00008cdf
+11-22 05:57:21.095 E/eglCodecCommon( 2813): glUtilsParamSize: unknow param 0x00008824
+11-22 05:57:21.178 E/eglCodecCommon( 2813): glUtilsParamSize: unknow param 0x00008073
+11-22 05:57:21.185 I/ActivityManager( 1565): Displayed dev.couchtv.ontv/.HomeAlias: +1s106ms
+11-22 05:57:21.186 D/AndroidRuntime( 2836): Shutting down VM
+11-22 05:57:21.376 D/EGL_emulation( 2813): eglCreateContext: 0x7fb5fd4bd120: maj 3 min 0 rcv 3
+11-22 05:57:21.401 D/EGL_emulation( 2813): eglMakeCurrent: 0x7fb5fd4bd120: ver 3 0 (tinfo 0x7fb5fd23b980)
+11-22 05:57:21.404 E/eglCodecCommon( 2813): glUtilsParamSize: unknow param 0x00008cdf
+11-22 05:57:21.405 E/eglCodecCommon( 2813): glUtilsParamSize: unknow param 0x00008824
+11-22 05:57:21.853 D/EGL_emulation( 2813): eglMakeCurrent: 0x7fb5fd4bb500: ver 3 0 (tinfo 0x7fb5fd23b980)
+11-22 05:57:21.878 D/EGL_emulation( 2813): eglMakeCurrent: 0x7fb5fd4bd120: ver 3 0 (tinfo 0x7fb5fd23b980)
+11-22 05:57:21.881 W/BindingManager( 2813): Cannot call determinedVisibility() - never saw a connection for the pid: 2813
+11-22 05:57:22.485 I/art     ( 2813): Background partial concurrent mark sweep GC freed 4902(775KB) AllocSpace objects, 46(920KB) LOS objects, 40% free, 3MB/5MB, paused 401us total 144.446ms
+11-22 05:57:22.663 D/EGL_emulation( 2813): eglMakeCurrent: 0x7fb5fd4bb500: ver 3 0 (tinfo 0x7fb5fd23b980)
+11-22 05:57:22.666 D/EGL_emulation( 2813): eglMakeCurrent: 0x7fb5fd4bd120: ver 3 0 (tinfo 0x7fb5fd23b980)
+11-22 05:57:23.179 E/eglCodecCommon( 2813): glUtilsParamSize: unknow param 0x000085b5
+11-22 05:57:23.237 E/eglCodecCommon( 2813): glUtilsParamSize: unknow param 0x00008073
+11-22 05:57:23.327 D/EGL_emulation( 2813): eglMakeCurrent: 0x7fb5fd4bb500: ver 3 0 (tinfo 0x7fb5fd23b980)
+11-22 05:57:23.437 D/EGL_emulation( 2813): eglMakeCurrent: 0x7fb5fd4bd120: ver 3 0 (tinfo 0x7fb5fd23b980)
+11-22 05:57:23.458 E/eglCodecCommon( 2813): glUtilsParamSize: unknow param 0x000085b5
+11-22 05:57:23.555 E/eglCodecCommon( 2813): glUtilsParamSize: unknow param 0x000085b5
+11-22 05:57:23.573 I/chromium( 2813): [INFO:CONSOLE(477)] "Uncaught TypeError: Object.assign is not a function", source: http://127.0.0.1:5400/tv/app.js (477)
+11-22 05:57:23.638 D/EGL_emulation( 2813): eglMakeCurrent: 0x7fb5fd4bb500: ver 3 0 (tinfo 0x7fb5fd23b980)
+11-22 05:57:23.653 D/EGL_emulation( 2813): eglMakeCurrent: 0x7fb5fd4bd120: ver 3 0 (tinfo 0x7fb5fd23b980)
+11-22 05:57:23.748 E/eglCodecCommon( 2813): glUtilsParamSize: unknow param 0x000085b5
+11-22 05:57:23.750 D/EGL_emulation( 2813): eglMakeCurrent: 0x7fb5fd4bb500: ver 3 0 (tinfo 0x7fb5fd23b980)
+11-22 05:57:24.538 I/MediaFocusControl( 1565):  AudioFocus  abandonAudioFocus() from android.media.AudioManager@dae94a3com.android.music.MediaPlaybackService$3@db123a0
+11-22 05:57:24.539 I/ActivityManager( 1565): Killing 2131:com.android.music/u0a36 (adj 15): empty #17
+11-22 05:57:46.433 E/SurfaceFlinger( 1251): ro.sf.lcd_density must be defined as a build property
+11-22 05:57:46.434 D/gralloc_ranchu( 1251): gralloc_alloc: Creating ashmem region of size 8294400
+11-22 05:57:46.437 D/        ( 2900): HostConnection::get() New Host Connection established 0x7fc9e04d2480, tid 2900
+11-22 05:57:46.636 D/AndroidRuntime( 2904): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+11-22 05:57:46.637 D/AndroidRuntime( 2904): CheckJNI is OFF
+11-22 05:57:46.643 D/ICU     ( 2904): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+11-22 05:57:46.658 E/memtrack( 2904): Couldn't load memtrack module (No such file or directory)
+11-22 05:57:46.658 E/android.os.Debug( 2904): failed to load memtrack module: -2
+11-22 05:57:46.658 I/Radio-JNI( 2904): register_android_hardware_Radio DONE
+11-22 05:57:46.662 D/AndroidRuntime( 2904): Calling main entry com.android.commands.uiautomator.Launcher
+11-22 05:57:46.668 W/WindowManager( 1565): Attempted to remove non-existing token: android.os.Binder@80e3bca
+11-22 05:57:47.681 W/AccessibilityNodeInfoDumper( 2904): Fetch time: 2ms
+11-22 05:57:47.682 W/WindowManager( 1565): Attempted to remove non-existing token: android.os.Binder@45f04cd
+11-22 05:57:47.695 D/AndroidRuntime( 2904): Shutting down VM
+11-22 05:57:48.002 D/AndroidRuntime( 2918): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+11-22 05:57:48.003 D/AndroidRuntime( 2918): CheckJNI is OFF
+11-22 05:57:48.010 D/ICU     ( 2918): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+11-22 05:57:48.021 E/memtrack( 2918): Couldn't load memtrack module (No such file or directory)
+11-22 05:57:48.021 E/android.os.Debug( 2918): failed to load memtrack module: -2
+11-22 05:57:48.021 I/Radio-JNI( 2918): register_android_hardware_Radio DONE
+11-22 05:57:48.025 D/AndroidRuntime( 2918): Calling main entry com.android.commands.input.Input
+11-22 05:57:48.028 I/Input   ( 2918): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_DPAD_DOWN, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=92400, downTime=92400, deviceId=-1, source=0x101 }
+11-22 05:57:48.031 I/Input   ( 2918): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_DOWN, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=92400, downTime=92400, deviceId=-1, source=0x101 }
+11-22 05:57:48.035 D/AndroidRuntime( 2918): Shutting down VM
+11-22 05:57:48.105 F/AudioTrackShared( 1266): Assertion failed: buffer == NULL || buffer->mFrameCount == 0
+--------- beginning of crash
+11-22 05:57:48.105 F/libc    ( 1266): Fatal signal 6 (SIGABRT), code -6 in tid 1602 (FastMixer)
+11-22 05:57:48.106 I/SELinux ( 1261): SELinux: Loaded file_contexts contexts from /file_contexts.
+11-22 05:57:48.107 F/DEBUG   ( 1261): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-22 05:57:48.107 F/DEBUG   ( 1261): Build fingerprint: 'Android/sdk_phone_x86_64/generic_x86_64:6.0/MASTER/4174734:userdebug/test-keys'
+11-22 05:57:48.107 W/NativeCrashListener( 1565): Couldn't find ProcessRecord for pid 1266
+11-22 05:57:48.107 F/DEBUG   ( 1261): Revision: '0'
+11-22 05:57:48.107 F/DEBUG   ( 1261): ABI: 'x86'
+11-22 05:57:48.107 E/DEBUG   ( 1261): AM write failed: Broken pipe
+11-22 05:57:48.107 F/DEBUG   ( 1261): pid: 1266, tid: 1602, name: FastMixer  >>> /system/bin/mediaserver <<<
+11-22 05:57:48.107 F/DEBUG   ( 1261): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+11-22 05:57:48.108 F/DEBUG   ( 1261): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+11-22 05:57:48.108 F/DEBUG   ( 1261):     eax 00000000  ebx 000004f2  ecx 00000642  edx 00000006
+11-22 05:57:48.108 F/DEBUG   ( 1261):     esi f41bf980  edi 00000000
+11-22 05:57:48.108 F/DEBUG   ( 1261):     xcs 00000023  xds 0000002b  xes 0000002b  xfs 00000003  xss 0000002b
+11-22 05:57:48.108 F/DEBUG   ( 1261):     eip f6f104e6  ebp 00000642  esp f41bee80  flags 00200202
+11-22 05:57:48.110 F/DEBUG   ( 1261): 
+11-22 05:57:48.110 F/DEBUG   ( 1261): backtrace:
+11-22 05:57:48.110 F/DEBUG   ( 1261):     #00 pc 000864e6  /system/lib/libc.so (tgkill+22)
+11-22 05:57:48.110 F/DEBUG   ( 1261):     #01 pc 00082488  /system/lib/libc.so (pthread_kill+70)
+11-22 05:57:48.110 F/DEBUG   ( 1261):     #02 pc 000280a5  /system/lib/libc.so (raise+36)
+11-22 05:57:48.110 F/DEBUG   ( 1261):     #03 pc 0002187d  /system/lib/libc.so (abort+80)
+11-22 05:57:48.110 F/DEBUG   ( 1261):     #04 pc 0000cbc3  /system/lib/libcutils.so (__android_log_assert+128)
+11-22 05:57:48.110 F/DEBUG   ( 1261):     #05 pc 0008353d  /system/lib/libmedia.so (android::ServerProxy::obtainBuffer(android::Proxy::Buffer*, bool)+669)
+11-22 05:57:48.110 F/DEBUG   ( 1261):     #06 pc 0005347d  /system/lib/libaudioflinger.so
+11-22 05:57:48.110 F/DEBUG   ( 1261):     #07 pc 00065aa5  /system/lib/libaudioflinger.so
+11-22 05:57:48.110 F/DEBUG   ( 1261):     #08 pc 00025d2a  /system/lib/libaudioflinger.so
+11-22 05:57:48.110 F/DEBUG   ( 1261):     #09 pc 00026762  /system/lib/libaudioflinger.so
+11-22 05:57:48.110 F/DEBUG   ( 1261):     #10 pc 000258b3  /system/lib/libaudioflinger.so
+11-22 05:57:48.110 F/DEBUG   ( 1261):     #11 pc 0006ba4a  /system/lib/libaudioflinger.so
+11-22 05:57:48.110 F/DEBUG   ( 1261):     #12 pc 0006d13f  /system/lib/libaudioflinger.so
+11-22 05:57:48.110 F/DEBUG   ( 1261):     #13 pc 00014aac  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+418)
+11-22 05:57:48.110 F/DEBUG   ( 1261):     #14 pc 000141cf  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+122)
+11-22 05:57:48.110 F/DEBUG   ( 1261):     #15 pc 00081933  /system/lib/libc.so (__pthread_start(void*)+56)
+11-22 05:57:48.111 F/DEBUG   ( 1261):     #16 pc 000227f2  /system/lib/libc.so (__start_thread+25)
+11-22 05:57:48.111 F/DEBUG   ( 1261):     #17 pc 000170b6  /system/lib/libc.so (__bionic_clone+70)
+11-22 05:57:48.128 F/DEBUG   ( 1261): 
+11-22 05:57:48.128 F/DEBUG   ( 1261): Tombstone written to: /data/tombstones/tombstone_00
+11-22 05:57:48.128 I/BootReceiver( 1565): Copying /data/tombstones/tombstone_00 to DropBox (SYSTEM_TOMBSTONE)
+11-22 05:57:48.130 W/AudioSystem( 2813): AudioFlinger server died!
+11-22 05:57:48.130 W/AudioSystem( 2813): AudioPolicyService server died!
+11-22 05:57:48.130 W/MediaMetadataRetriever( 2104): MediaMetadataRetriever server died!
+11-22 05:57:48.130 W/AudioSystem( 1565): AudioFlinger server died!
+11-22 05:57:48.130 W/AudioSystem( 1565): AudioPolicyService server died!
+11-22 05:57:48.130 W/SoundTrigger( 1565): Sound trigger service died!
+11-22 05:57:48.131 W/AudioSystem( 1791): AudioPolicyService server died!
+11-22 05:57:48.132 W/AudioTrack( 2813): dead IAudioTrack, PCM, creating a new one from obtainBuffer()
+11-22 05:57:48.132 I/ServiceManager( 1250): service 'media.audio_flinger' died
+11-22 05:57:48.132 I/ServiceManager( 1250): service 'media.player' died
+11-22 05:57:48.132 I/ServiceManager( 1250): service 'media.resource_manager' died
+11-22 05:57:48.132 I/ServiceManager( 1250): service 'media.camera' died
+11-22 05:57:48.132 I/ServiceManager( 1250): service 'media.audio_policy' died
+11-22 05:57:48.132 I/ServiceManager( 1250): service 'media.radio' died
+11-22 05:57:48.132 I/ServiceManager( 1250): service 'media.sound_trigger_hw' died
+11-22 05:57:48.135 I/ServiceManager( 2813): Waiting for service media.audio_flinger...
+11-22 05:57:48.135 E/AudioService( 1565): Media server died.
+11-22 05:57:48.177 I/mediaserver( 2935): ServiceManager: 0xf610c680
+11-22 05:57:48.177 I/AudioFlinger( 2935): Using default 3000 mSec as standby time.
+11-22 05:57:48.179 I/CameraService( 2935): CameraService started (pid=2935)
+11-22 05:57:48.179 I/CameraService( 2935): CameraService process starting
+11-22 05:57:48.180 D/EmulatedCamera_QemuClient( 2935): Emulated camera list: 
+11-22 05:57:48.180 D/EmulatedCamera_FakeCamera( 2935): Initialize: Fake camera is facing back
+11-22 05:57:48.180 V/EmulatedCamera_Device( 2935): initializeWhiteBalanceModes with auto, 1.000000, 1.000000
+11-22 05:57:48.180 V/EmulatedCamera_Device( 2935): initializeWhiteBalanceModes with incandescent, 1.380000, 0.600000
+11-22 05:57:48.180 V/EmulatedCamera_Device( 2935): initializeWhiteBalanceModes with daylight, 1.090000, 0.920000
+11-22 05:57:48.180 V/EmulatedCamera_Device( 2935): initializeWhiteBalanceModes with twilight, 0.920000, 1.220000
+11-22 05:57:48.180 V/EmulatedCamera_Device( 2935): setWhiteBalanceMode with white balance auto
+11-22 05:57:48.180 E/EmulatedCamera_Factory( 2935): 1 cameras are being emulated. 0 of them are fake cameras.
+11-22 05:57:48.180 I/CameraService( 2935): Loaded "Emulated Camera Module" camera module
+11-22 05:57:48.180 V/EmulatedCamera_Camera( 2935): getCameraInfo
+11-22 05:57:48.180 V/EmulatedCamera_BaseCamera( 2935): getCameraInfo
+11-22 05:57:48.180 I/CameraFlashlight( 2935): Opening camera 0
+11-22 05:57:48.180 V/EmulatedCamera_Camera( 2935): getCameraInfo
+11-22 05:57:48.180 V/EmulatedCamera_BaseCamera( 2935): getCameraInfo
+11-22 05:57:48.180 V/EmulatedCamera_Camera( 2935): connectCamera
+11-22 05:57:48.180 V/EmulatedCamera_FakeDevice( 2935): connectDevice
+11-22 05:57:48.180 V/EmulatedCamera_CallbackNotifier( 2935): setCallbacks: 0xf7578505, 0xf7578dba, 0xf7578c92, 0xf7579267 (0xf6119a20)
+11-22 05:57:48.181 V/EmulatedCamera_Preview( 2935): setPreviewWindow: current: 0x0 -> new: 0xf6119a30
+11-22 05:57:48.181 V/EmulatedCamera_Preview( 2935): setPreviewWindow: current: 0xf6119a30 -> new: 0x0
+11-22 05:57:48.181 V/EmulatedCamera_Camera( 2935): doStopPreview
+11-22 05:57:48.181 V/EmulatedCamera_Preview( 2935): setPreviewWindow: current: 0x0 -> new: 0x0
+11-22 05:57:48.181 V/EmulatedCamera_Camera( 2935): releaseCamera
+11-22 05:57:48.181 V/EmulatedCamera_Camera( 2935): doStopPreview
+11-22 05:57:48.181 V/EmulatedCamera_FakeDevice( 2935): disconnectDevice
+11-22 05:57:48.181 W/EmulatedCamera_Device( 2935): Initialize: Emulated camera device is already initialized: mState = 1
+11-22 05:57:48.181 D/EmulatedCamera_FakeCamera( 2935): Initialize: Fake camera is facing back
+11-22 05:57:48.181 V/EmulatedCamera_Device( 2935): initializeWhiteBalanceModes with auto, 1.000000, 1.000000
+11-22 05:57:48.181 V/EmulatedCamera_Device( 2935): initializeWhiteBalanceModes with incandescent, 1.380000, 0.600000
+11-22 05:57:48.182 V/EmulatedCamera_Device( 2935): initializeWhiteBalanceModes with daylight, 1.090000, 0.920000
+11-22 05:57:48.182 V/EmulatedCamera_Device( 2935): initializeWhiteBalanceModes with twilight, 0.920000, 1.220000
+11-22 05:57:48.182 V/EmulatedCamera_Device( 2935): setWhiteBalanceMode with white balance auto
+11-22 05:57:48.182 I/CameraFlashlight( 2935): Destroying camera 0
+11-22 05:57:48.182 V/EmulatedCamera_Camera( 2935): closeCamera
+11-22 05:57:48.182 V/EmulatedCamera_Camera( 2935): doStopPreview
+11-22 05:57:48.182 W/EmulatedCamera_Device( 2935): Initialize: Emulated camera device is already initialized: mState = 1
+11-22 05:57:48.182 D/EmulatedCamera_FakeCamera( 2935): Initialize: Fake camera is facing back
+11-22 05:57:48.182 V/EmulatedCamera_Device( 2935): initializeWhiteBalanceModes with auto, 1.000000, 1.000000
+11-22 05:57:48.182 V/EmulatedCamera_Device( 2935): initializeWhiteBalanceModes with incandescent, 1.380000, 0.600000
+11-22 05:57:48.182 V/EmulatedCamera_Device( 2935): initializeWhiteBalanceModes with daylight, 1.090000, 0.920000
+11-22 05:57:48.182 V/EmulatedCamera_Device( 2935): initializeWhiteBalanceModes with twilight, 0.920000, 1.220000
+11-22 05:57:48.182 V/EmulatedCamera_Device( 2935): setWhiteBalanceMode with white balance auto
+11-22 05:57:48.182 V/EmulatedCamera_Camera( 2935): getCameraInfo
+11-22 05:57:48.182 V/EmulatedCamera_BaseCamera( 2935): getCameraInfo
+11-22 05:57:48.182 E/CameraService( 2935): setUpVendorTags: Vendor tag operations not fully defined. Ignoring definitions.
+11-22 05:57:48.182 I/AudioPolicyService( 2935): AudioPolicyService CSTOR in new mode
+11-22 05:57:48.182 I/APM::ConfigParsingUtils( 2935): loadAudioPolicyConfig() loaded /system/etc/audio_policy.conf
+11-22 05:57:48.183 D/audio_hw_generic( 2935): Emulator host-side ALSA audio emulation detected.
+11-22 05:57:48.183 D/audio_hw_generic( 2935): mixer 0 name Master Playback Volume
+11-22 05:57:48.183 D/audio_hw_generic( 2935): set ctl 0 to 100
+11-22 05:57:48.183 D/audio_hw_generic( 2935): set ctl 1 to 100
+11-22 05:57:48.183 D/audio_hw_generic( 2935): mixer 1 name Master Playback Switch
+11-22 05:57:48.183 D/audio_hw_generic( 2935): set ctl 0 to 1
+11-22 05:57:48.183 D/audio_hw_generic( 2935): set ctl 1 to 1
+11-22 05:57:48.183 D/audio_hw_generic( 2935): mixer 2 name Capture Volume
+11-22 05:57:48.183 D/audio_hw_generic( 2935): set ctl 0 to 100
+11-22 05:57:48.183 D/audio_hw_generic( 2935): set ctl 1 to 100
+11-22 05:57:48.183 D/audio_hw_generic( 2935): mixer 3 name Capture Switch
+11-22 05:57:48.183 D/audio_hw_generic( 2935): set ctl 0 to 1
+11-22 05:57:48.183 D/audio_hw_generic( 2935): set ctl 1 to 1
+11-22 05:57:48.183 D/audio_hw_generic( 2935): mixer 4 name Line Phantom Jack
+11-22 05:57:48.183 D/audio_hw_generic( 2935): mixer 5 name Line Out Phantom Jack
+11-22 05:57:48.183 D/audio_hw_generic( 2935): mixer 6 name Playback Channel Map
+11-22 05:57:48.183 D/audio_hw_generic( 2935): mixer 7 name Capture Channel Map
+11-22 05:57:48.184 I/AudioFlinger( 2935): loadHwModule() Loaded primary audio interface from Generic audio HW HAL (audio) handle 1
+11-22 05:57:48.184 I/AudioFlinger( 2935): openOutput(), module 1 Device 2, SamplingRate 44100, Format 0x000001, Channels 3, flags 2
+11-22 05:57:48.184 I/AudioFlinger( 2935): AudioStreamOut::open(), mHalFormatIsLinearPcm = 1
+11-22 05:57:48.185 W/AudioFlinger( 2935): HAL output buffer size is 661 frames but AudioMixer requires multiples of 16 frames
+11-22 05:57:48.185 I/AudioFlinger( 2935): HAL output buffer size 661 frames, normal sink buffer size 1056 frames
+11-22 05:57:48.185 I/BufferProvider( 2935): found effect "Multichannel Downmix To Stereo" from The Android Open Source Project
+11-22 05:57:48.185 E/MonoPipe( 2935): Failed to fetch local time frequency when constructing a MonoPipe (res = -32).  getNextWriteTimestamp calls will be non-functional
+11-22 05:57:48.185 I/AudioFlinger( 2935): Using module 1 has the primary audio interface
+11-22 05:57:48.185 I/AudioFlinger( 2935): AudioFlinger's thread 0xf4300000 ready to run
+11-22 05:57:48.186 E/AudioFlinger( 2935): no wake lock to update!
+11-22 05:57:48.189 I/AudioFlinger( 2935): AudioFlinger's thread 0xf3e40000 ready to run
+11-22 05:57:48.189 E/AudioFlinger( 2935): int android::load_audio_interface(const char*, audio_hw_device_t**) couldn't load audio hw module audio.r_submix (No such file or directory)
+11-22 05:57:48.189 I/AudioFlinger( 2935): loadHwModule() error -2 loading module r_submix 
+11-22 05:57:48.189 W/APM::AudioPolicyManager( 2935): could not open HW module r_submix
+11-22 05:57:48.189 W/APM::AudioPolicyManager( 2935): Input device 80000100 unreachable
+11-22 05:57:48.190 E/SoundTriggerHwService( 2935): couldn't load sound trigger module sound_trigger.primary (No such file or directory)
+11-22 05:57:48.190 I/RadioService( 2935): RadioService
+11-22 05:57:48.190 I/RadioService( 2935): onFirstRef
+11-22 05:57:48.190 E/RadioService( 2935): couldn't load radio module radio.primary (No such file or directory)
+11-22 05:57:48.636 E/AudioService( 1565): Media server started.
+11-22 05:57:48.637 D/PermissionCache( 2935): checking android.permission.MODIFY_AUDIO_SETTINGS for uid=1000 => granted (420 us)
+11-22 05:57:48.637 W/APM::AudioPolicyEngine( 2935): setPhoneState() setting same state 0
+11-22 05:57:48.637 W/APM::AudioPolicyManager( 2935): setPhoneState() invalid or same state 0
+11-22 05:57:48.645 I/AudioFlinger( 2935): systemReady
+11-22 05:57:49.131 I/CameraManagerGlobal( 1791): Connecting to camera service
+11-22 05:57:49.158 E/AudioFlinger( 2935): no wake lock to update!
+11-22 05:57:49.189 F/AudioTrackShared( 2935): Assertion failed: buffer == NULL || buffer->mFrameCount == 0
+11-22 05:57:49.189 F/libc    ( 2935): Fatal signal 6 (SIGABRT), code -6 in tid 2941 (FastMixer)
+11-22 05:57:49.190 F/DEBUG   ( 1261): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-22 05:57:49.190 F/DEBUG   ( 1261): Build fingerprint: 'Android/sdk_phone_x86_64/generic_x86_64:6.0/MASTER/4174734:userdebug/test-keys'
+11-22 05:57:49.190 F/DEBUG   ( 1261): Revision: '0'
+11-22 05:57:49.190 F/DEBUG   ( 1261): ABI: 'x86'
+11-22 05:57:49.190 F/DEBUG   ( 1261): pid: 2935, tid: 2941, name: FastMixer  >>> /system/bin/mediaserver <<<
+11-22 05:57:49.190 W/NativeCrashListener( 1565): Couldn't find ProcessRecord for pid 2935
+11-22 05:57:49.190 F/DEBUG   ( 1261): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+11-22 05:57:49.190 E/DEBUG   ( 1261): AM write failed: Broken pipe
+11-22 05:57:49.191 F/DEBUG   ( 1261): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+11-22 05:57:49.191 F/DEBUG   ( 1261):     eax 00000000  ebx 00000b77  ecx 00000b7d  edx 00000006
+11-22 05:57:49.191 F/DEBUG   ( 1261):     esi f41ff980  edi 00000000
+11-22 05:57:49.191 F/DEBUG   ( 1261):     xcs 00000023  xds 0000002b  xes 0000002b  xfs 00000003  xss 0000002b
+11-22 05:57:49.191 F/DEBUG   ( 1261):     eip f6f354e6  ebp 00000b7d  esp f41fee80  flags 00200206
+11-22 05:57:49.192 F/DEBUG   ( 1261): 
+11-22 05:57:49.192 F/DEBUG   ( 1261): backtrace:
+11-22 05:57:49.192 F/DEBUG   ( 1261):     #00 pc 000864e6  /system/lib/libc.so (tgkill+22)
+11-22 05:57:49.192 F/DEBUG   ( 1261):     #01 pc 00082488  /system/lib/libc.so (pthread_kill+70)
+11-22 05:57:49.192 F/DEBUG   ( 1261):     #02 pc 000280a5  /system/lib/libc.so (raise+36)
+11-22 05:57:49.192 F/DEBUG   ( 1261):     #03 pc 0002187d  /system/lib/libc.so (abort+80)
+11-22 05:57:49.192 F/DEBUG   ( 1261):     #04 pc 0000cbc3  /system/lib/libcutils.so (__android_log_assert+128)
+11-22 05:57:49.192 F/DEBUG   ( 1261):     #05 pc 0008353d  /system/lib/libmedia.so (android::ServerProxy::obtainBuffer(android::Proxy::Buffer*, bool)+669)
+11-22 05:57:49.192 F/DEBUG   ( 1261):     #06 pc 0005347d  /system/lib/libaudioflinger.so
+11-22 05:57:49.192 F/DEBUG   ( 1261):     #07 pc 00065aa5  /system/lib/libaudioflinger.so
+11-22 05:57:49.192 F/DEBUG   ( 1261):     #08 pc 00025d2a  /system/lib/libaudioflinger.so
+11-22 05:57:49.192 F/DEBUG   ( 1261):     #09 pc 00026762  /system/lib/libaudioflinger.so
+11-22 05:57:49.192 F/DEBUG   ( 1261):     #10 pc 000258b3  /system/lib/libaudioflinger.so
+11-22 05:57:49.192 F/DEBUG   ( 1261):     #11 pc 0006ba4a  /system/lib/libaudioflinger.so
+11-22 05:57:49.192 F/DEBUG   ( 1261):     #12 pc 0006d13f  /system/lib/libaudioflinger.so
+11-22 05:57:49.192 F/DEBUG   ( 1261):     #13 pc 00014aac  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+418)
+11-22 05:57:49.192 F/DEBUG   ( 1261):     #14 pc 000141cf  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+122)
+11-22 05:57:49.192 F/DEBUG   ( 1261):     #15 pc 00081933  /system/lib/libc.so (__pthread_start(void*)+56)
+11-22 05:57:49.192 F/DEBUG   ( 1261):     #16 pc 000227f2  /system/lib/libc.so (__start_thread+25)
+11-22 05:57:49.192 F/DEBUG   ( 1261):     #17 pc 000170b6  /system/lib/libc.so (__bionic_clone+70)
+11-22 05:57:49.211 F/DEBUG   ( 1261): 
+11-22 05:57:49.211 F/DEBUG   ( 1261): Tombstone written to: /data/tombstones/tombstone_01
+11-22 05:57:49.211 I/BootReceiver( 1565): Copying /data/tombstones/tombstone_01 to DropBox (SYSTEM_TOMBSTONE)
+11-22 05:57:49.218 I/ServiceManager( 1250): service 'media.audio_flinger' died
+11-22 05:57:49.219 W/AudioSystem( 2813): AudioFlinger server died!
+11-22 05:57:49.219 W/AudioSystem( 1565): AudioFlinger server died!
+11-22 05:57:49.219 W/AudioSystem( 2813): AudioPolicyService server died!
+11-22 05:57:49.219 W/AudioSystem( 1565): AudioPolicyService server died!
+11-22 05:57:49.219 I/ServiceManager( 1250): service 'media.player' died
+11-22 05:57:49.219 I/ServiceManager( 1250): service 'media.resource_manager' died
+11-22 05:57:49.220 I/ServiceManager( 1250): service 'media.camera' died
+11-22 05:57:49.220 W/AudioTrack( 2813): dead IAudioTrack, PCM, creating a new one from obtainBuffer()
+11-22 05:57:49.220 I/ServiceManager( 1250): service 'media.audio_policy' died
+11-22 05:57:49.220 I/ServiceManager( 1250): service 'media.radio' died
+11-22 05:57:49.220 I/ServiceManager( 1250): service 'media.sound_trigger_hw' died
+11-22 05:57:49.220 I/ServiceManager( 2813): Waiting for service media.audio_flinger...
+11-22 05:57:49.220 E/AudioService( 1565): Media server died.
+11-22 05:57:49.327 D/AndroidRuntime( 2954): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+11-22 05:57:49.328 D/AndroidRuntime( 2954): CheckJNI is OFF
+11-22 05:57:49.334 D/ICU     ( 2954): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+11-22 05:57:49.346 E/memtrack( 2954): Couldn't load memtrack module (No such file or directory)
+11-22 05:57:49.346 E/android.os.Debug( 2954): failed to load memtrack module: -2
+11-22 05:57:49.347 I/Radio-JNI( 2954): register_android_hardware_Radio DONE
+11-22 05:57:49.350 D/AndroidRuntime( 2954): Calling main entry com.android.commands.input.Input
+11-22 05:57:49.353 I/Input   ( 2954): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_DPAD_RIGHT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=93725, downTime=93725, deviceId=-1, source=0x101 }
+11-22 05:57:49.356 I/Input   ( 2954): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_RIGHT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=93725, downTime=93725, deviceId=-1, source=0x101 }
+11-22 05:57:49.358 D/AndroidRuntime( 2954): Shutting down VM
+11-22 05:57:49.721 E/AudioService( 1565): Media server died.
+11-22 05:57:50.095 I/ServiceManager( 1565): Waiting for service media.audio_policy...
+11-22 05:57:50.220 I/CameraManagerGlobal( 1791): Connecting to camera service
+11-22 05:57:50.220 I/ServiceManager( 2813): Waiting for service media.audio_flinger...
+11-22 05:57:50.221 E/CameraManagerGlobal( 1791): Camera service is unavailable
+11-22 05:57:50.222 E/AudioService( 1565): Media server died.
+11-22 05:57:50.647 D/AndroidRuntime( 2963): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+11-22 05:57:50.648 D/AndroidRuntime( 2963): CheckJNI is OFF
+11-22 05:57:50.654 D/ICU     ( 2963): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+11-22 05:57:50.664 E/memtrack( 2963): Couldn't load memtrack module (No such file or directory)
+11-22 05:57:50.664 E/android.os.Debug( 2963): failed to load memtrack module: -2
+11-22 05:57:50.665 I/Radio-JNI( 2963): register_android_hardware_Radio DONE
+11-22 05:57:50.668 D/AndroidRuntime( 2963): Calling main entry com.android.commands.input.Input
+11-22 05:57:50.670 I/Input   ( 2963): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_DPAD_RIGHT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=95043, downTime=95043, deviceId=-1, source=0x101 }
+11-22 05:57:50.672 I/Input   ( 2963): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_RIGHT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=95043, downTime=95043, deviceId=-1, source=0x101 }
+11-22 05:57:50.675 D/AndroidRuntime( 2963): Shutting down VM
+11-22 05:57:50.723 E/AudioService( 1565): Media server died.
+11-22 05:57:51.096 I/ServiceManager( 1565): Waiting for service media.audio_policy...
+11-22 05:57:51.221 I/ServiceManager( 2813): Waiting for service media.audio_flinger...
+11-22 05:57:51.222 I/CameraManagerGlobal( 1791): Connecting to camera service
+11-22 05:57:51.222 E/CameraManagerGlobal( 1791): Camera service is unavailable
+11-22 05:57:51.224 E/AudioService( 1565): Media server died.
+11-22 05:57:51.725 E/AudioService( 1565): Media server died.
+11-22 05:57:51.958 D/AndroidRuntime( 2972): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+11-22 05:57:51.959 D/AndroidRuntime( 2972): CheckJNI is OFF
+11-22 05:57:51.965 D/ICU     ( 2972): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+11-22 05:57:51.977 E/memtrack( 2972): Couldn't load memtrack module (No such file or directory)
+11-22 05:57:51.977 E/android.os.Debug( 2972): failed to load memtrack module: -2
+11-22 05:57:51.978 I/Radio-JNI( 2972): register_android_hardware_Radio DONE
+11-22 05:57:51.981 D/AndroidRuntime( 2972): Calling main entry com.android.commands.input.Input
+11-22 05:57:51.984 I/Input   ( 2972): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_DPAD_DOWN, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=96356, downTime=96356, deviceId=-1, source=0x101 }
+11-22 05:57:51.987 I/Input   ( 2972): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_DOWN, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=96356, downTime=96356, deviceId=-1, source=0x101 }
+11-22 05:57:51.989 D/AndroidRuntime( 2972): Shutting down VM
+11-22 05:57:52.097 I/ServiceManager( 1565): Waiting for service media.audio_policy...
+11-22 05:57:52.221 I/ServiceManager( 2813): Waiting for service media.audio_flinger...
+11-22 05:57:52.222 I/CameraManagerGlobal( 1791): Connecting to camera service
+11-22 05:57:52.222 E/CameraManagerGlobal( 1791): Camera service is unavailable
+11-22 05:57:52.226 E/AudioService( 1565): Media server died.
+11-22 05:57:52.727 E/AudioService( 1565): Media server died.
+11-22 05:57:53.097 I/ServiceManager( 1565): Waiting for service media.audio_policy...
+11-22 05:57:53.222 I/ServiceManager( 2813): Waiting for service media.audio_flinger...
+11-22 05:57:53.224 I/CameraManagerGlobal( 1791): Connecting to camera service
+11-22 05:57:53.224 E/CameraManagerGlobal( 1791): Camera service is unavailable
+11-22 05:57:53.228 E/AudioService( 1565): Media server died.
+11-22 05:57:53.255 I/mediaserver( 2981): ServiceManager: 0xf614c680
+11-22 05:57:53.255 I/AudioFlinger( 2981): Using default 3000 mSec as standby time.
+11-22 05:57:53.257 I/CameraService( 2981): CameraService started (pid=2981)
+11-22 05:57:53.257 I/CameraService( 2981): CameraService process starting
+11-22 05:57:53.258 D/EmulatedCamera_QemuClient( 2981): Emulated camera list: 
+11-22 05:57:53.258 D/EmulatedCamera_FakeCamera( 2981): Initialize: Fake camera is facing back
+11-22 05:57:53.258 V/EmulatedCamera_Device( 2981): initializeWhiteBalanceModes with auto, 1.000000, 1.000000
+11-22 05:57:53.258 V/EmulatedCamera_Device( 2981): initializeWhiteBalanceModes with incandescent, 1.380000, 0.600000
+11-22 05:57:53.258 V/EmulatedCamera_Device( 2981): initializeWhiteBalanceModes with daylight, 1.090000, 0.920000
+11-22 05:57:53.258 V/EmulatedCamera_Device( 2981): initializeWhiteBalanceModes with twilight, 0.920000, 1.220000
+11-22 05:57:53.258 V/EmulatedCamera_Device( 2981): setWhiteBalanceMode with white balance auto
+11-22 05:57:53.258 E/EmulatedCamera_Factory( 2981): 1 cameras are being emulated. 0 of them are fake cameras.
+11-22 05:57:53.258 I/CameraService( 2981): Loaded "Emulated Camera Module" camera module
+11-22 05:57:53.258 V/EmulatedCamera_Camera( 2981): getCameraInfo
+11-22 05:57:53.258 V/EmulatedCamera_BaseCamera( 2981): getCameraInfo
+11-22 05:57:53.258 I/CameraFlashlight( 2981): Opening camera 0
+11-22 05:57:53.258 V/EmulatedCamera_Camera( 2981): getCameraInfo
+11-22 05:57:53.258 V/EmulatedCamera_BaseCamera( 2981): getCameraInfo
+11-22 05:57:53.258 V/EmulatedCamera_Camera( 2981): connectCamera
+11-22 05:57:53.258 V/EmulatedCamera_FakeDevice( 2981): connectDevice
+11-22 05:57:53.258 V/EmulatedCamera_CallbackNotifier( 2981): setCallbacks: 0xf7597505, 0xf7597dba, 0xf7597c92, 0xf7598267 (0xf6159a20)
+11-22 05:57:53.260 V/EmulatedCamera_Preview( 2981): setPreviewWindow: current: 0x0 -> new: 0xf6159a30
+11-22 05:57:53.260 V/EmulatedCamera_Preview( 2981): setPreviewWindow: current: 0xf6159a30 -> new: 0x0
+11-22 05:57:53.260 V/EmulatedCamera_Camera( 2981): doStopPreview
+11-22 05:57:53.260 V/EmulatedCamera_Preview( 2981): setPreviewWindow: current: 0x0 -> new: 0x0
+11-22 05:57:53.260 V/EmulatedCamera_Camera( 2981): releaseCamera
+11-22 05:57:53.260 V/EmulatedCamera_Camera( 2981): doStopPreview
+11-22 05:57:53.260 V/EmulatedCamera_FakeDevice( 2981): disconnectDevice
+11-22 05:57:53.260 W/EmulatedCamera_Device( 2981): Initialize: Emulated camera device is already initialized: mState = 1
+11-22 05:57:53.260 D/EmulatedCamera_FakeCamera( 2981): Initialize: Fake camera is facing back
+11-22 05:57:53.260 V/EmulatedCamera_Device( 2981): initializeWhiteBalanceModes with auto, 1.000000, 1.000000
+11-22 05:57:53.260 V/EmulatedCamera_Device( 2981): initializeWhiteBalanceModes with incandescent, 1.380000, 0.600000
+11-22 05:57:53.260 V/EmulatedCamera_Device( 2981): initializeWhiteBalanceModes with daylight, 1.090000, 0.920000
+11-22 05:57:53.260 V/EmulatedCamera_Device( 2981): initializeWhiteBalanceModes with twilight, 0.920000, 1.220000
+11-22 05:57:53.260 V/EmulatedCamera_Device( 2981): setWhiteBalanceMode with white balance auto
+11-22 05:57:53.261 I/CameraFlashlight( 2981): Destroying camera 0
+11-22 05:57:53.261 V/EmulatedCamera_Camera( 2981): closeCamera
+11-22 05:57:53.261 V/EmulatedCamera_Camera( 2981): doStopPreview
+11-22 05:57:53.261 W/EmulatedCamera_Device( 2981): Initialize: Emulated camera device is already initialized: mState = 1
+11-22 05:57:53.261 D/EmulatedCamera_FakeCamera( 2981): Initialize: Fake camera is facing back
+11-22 05:57:53.261 V/EmulatedCamera_Device( 2981): initializeWhiteBalanceModes with auto, 1.000000, 1.000000
+11-22 05:57:53.261 V/EmulatedCamera_Device( 2981): initializeWhiteBalanceModes with incandescent, 1.380000, 0.600000
+11-22 05:57:53.261 V/EmulatedCamera_Device( 2981): initializeWhiteBalanceModes with daylight, 1.090000, 0.920000
+11-22 05:57:53.261 V/EmulatedCamera_Device( 2981): initializeWhiteBalanceModes with twilight, 0.920000, 1.220000
+11-22 05:57:53.261 V/EmulatedCamera_Device( 2981): setWhiteBalanceMode with white balance auto
+11-22 05:57:53.261 V/EmulatedCamera_Camera( 2981): getCameraInfo
+11-22 05:57:53.261 V/EmulatedCamera_BaseCamera( 2981): getCameraInfo
+11-22 05:57:53.261 E/CameraService( 2981): setUpVendorTags: Vendor tag operations not fully defined. Ignoring definitions.
+11-22 05:57:53.261 I/AudioPolicyService( 2981): AudioPolicyService CSTOR in new mode
+11-22 05:57:53.262 I/APM::ConfigParsingUtils( 2981): loadAudioPolicyConfig() loaded /system/etc/audio_policy.conf
+11-22 05:57:53.263 D/audio_hw_generic( 2981): Emulator host-side ALSA audio emulation detected.
+11-22 05:57:53.263 D/audio_hw_generic( 2981): mixer 0 name Master Playback Volume
+11-22 05:57:53.263 D/audio_hw_generic( 2981): set ctl 0 to 100
+11-22 05:57:53.263 D/audio_hw_generic( 2981): set ctl 1 to 100
+11-22 05:57:53.263 D/audio_hw_generic( 2981): mixer 1 name Master Playback Switch
+11-22 05:57:53.263 D/audio_hw_generic( 2981): set ctl 0 to 1
+11-22 05:57:53.263 D/audio_hw_generic( 2981): set ctl 1 to 1
+11-22 05:57:53.263 D/audio_hw_generic( 2981): mixer 2 name Capture Volume
+11-22 05:57:53.263 D/audio_hw_generic( 2981): set ctl 0 to 100
+11-22 05:57:53.263 D/audio_hw_generic( 2981): set ctl 1 to 100
+11-22 05:57:53.263 D/audio_hw_generic( 2981): mixer 3 name Capture Switch
+11-22 05:57:53.263 D/audio_hw_generic( 2981): set ctl 0 to 1
+11-22 05:57:53.263 D/audio_hw_generic( 2981): set ctl 1 to 1
+11-22 05:57:53.263 D/audio_hw_generic( 2981): mixer 4 name Line Phantom Jack
+11-22 05:57:53.263 D/audio_hw_generic( 2981): mixer 5 name Line Out Phantom Jack
+11-22 05:57:53.263 D/audio_hw_generic( 2981): mixer 6 name Playback Channel Map
+11-22 05:57:53.263 D/audio_hw_generic( 2981): mixer 7 name Capture Channel Map
+11-22 05:57:53.263 I/AudioFlinger( 2981): loadHwModule() Loaded primary audio interface from Generic audio HW HAL (audio) handle 1
+11-22 05:57:53.263 I/AudioFlinger( 2981): openOutput(), module 1 Device 2, SamplingRate 44100, Format 0x000001, Channels 3, flags 2
+11-22 05:57:53.264 I/AudioFlinger( 2981): AudioStreamOut::open(), mHalFormatIsLinearPcm = 1
+11-22 05:57:53.264 W/AudioFlinger( 2981): HAL output buffer size is 661 frames but AudioMixer requires multiples of 16 frames
+11-22 05:57:53.264 I/AudioFlinger( 2981): HAL output buffer size 661 frames, normal sink buffer size 1056 frames
+11-22 05:57:53.264 I/BufferProvider( 2981): found effect "Multichannel Downmix To Stereo" from The Android Open Source Project
+11-22 05:57:53.265 E/MonoPipe( 2981): Failed to fetch local time frequency when constructing a MonoPipe (res = -32).  getNextWriteTimestamp calls will be non-functional
+11-22 05:57:53.265 I/AudioFlinger( 2981): Using module 1 has the primary audio interface
+11-22 05:57:53.266 I/AudioFlinger( 2981): AudioFlinger's thread 0xf4300000 ready to run
+11-22 05:57:53.266 E/AudioFlinger( 2981): no wake lock to update!
+11-22 05:57:53.269 I/AudioFlinger( 2981): AudioFlinger's thread 0xf3e40000 ready to run
+11-22 05:57:53.270 E/AudioFlinger( 2981): int android::load_audio_interface(const char*, audio_hw_device_t**) couldn't load audio hw module audio.r_submix (No such file or directory)
+11-22 05:57:53.270 I/AudioFlinger( 2981): loadHwModule() error -2 loading module r_submix 
+11-22 05:57:53.270 W/APM::AudioPolicyManager( 2981): could not open HW module r_submix
+11-22 05:57:53.270 W/APM::AudioPolicyManager( 2981): Input device 80000100 unreachable
+11-22 05:57:53.270 E/SoundTriggerHwService( 2981): couldn't load sound trigger module sound_trigger.primary (No such file or directory)
+11-22 05:57:53.270 I/RadioService( 2981): RadioService
+11-22 05:57:53.270 I/RadioService( 2981): onFirstRef
+11-22 05:57:53.270 E/RadioService( 2981): couldn't load radio module radio.primary (No such file or directory)
+11-22 05:57:53.729 E/AudioService( 1565): Media server started.
+11-22 05:57:53.729 D/PermissionCache( 2981): checking android.permission.MODIFY_AUDIO_SETTINGS for uid=1000 => granted (241 us)
+11-22 05:57:54.098 W/APM::AudioPolicyEngine( 2981): setPhoneState() setting same state 0
+11-22 05:57:54.098 W/APM::AudioPolicyManager( 2981): setPhoneState() invalid or same state 0
+11-22 05:57:54.107 I/AudioFlinger( 2981): systemReady
+11-22 05:57:54.222 W/AudioSystem( 2813): AudioFlinger not published, waiting...
+11-22 05:57:54.225 I/CameraManagerGlobal( 1791): Connecting to camera service
+11-22 05:57:54.743 E/AudioFlinger( 2981): no wake lock to update!
+11-22 05:57:54.775 F/AudioTrackShared( 2981): Assertion failed: buffer == NULL || buffer->mFrameCount == 0
+11-22 05:57:54.775 F/libc    ( 2981): Fatal signal 6 (SIGABRT), code -6 in tid 2987 (FastMixer)
+11-22 05:57:54.775 F/DEBUG   ( 1261): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-22 05:57:54.775 F/DEBUG   ( 1261): Build fingerprint: 'Android/sdk_phone_x86_64/generic_x86_64:6.0/MASTER/4174734:userdebug/test-keys'
+11-22 05:57:54.775 F/DEBUG   ( 1261): Revision: '0'
+11-22 05:57:54.775 F/DEBUG   ( 1261): ABI: 'x86'
+11-22 05:57:54.775 F/DEBUG   ( 1261): pid: 2981, tid: 2987, name: FastMixer  >>> /system/bin/mediaserver <<<
+11-22 05:57:54.775 W/NativeCrashListener( 1565): Couldn't find ProcessRecord for pid 2981
+11-22 05:57:54.775 F/DEBUG   ( 1261): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+11-22 05:57:54.775 E/DEBUG   ( 1261): AM write failed: Broken pipe
+11-22 05:57:54.777 F/DEBUG   ( 1261): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+11-22 05:57:54.777 F/DEBUG   ( 1261):     eax 00000000  ebx 00000ba5  ecx 00000bab  edx 00000006
+11-22 05:57:54.777 F/DEBUG   ( 1261):     esi f423f980  edi 00000000
+11-22 05:57:54.777 F/DEBUG   ( 1261):     xcs 00000023  xds 0000002b  xes 0000002b  xfs 00000003  xss 0000002b
+11-22 05:57:54.777 F/DEBUG   ( 1261):     eip f6f544e6  ebp 00000bab  esp f423ee80  flags 00200206
+11-22 05:57:54.777 F/DEBUG   ( 1261): 
+11-22 05:57:54.777 F/DEBUG   ( 1261): backtrace:
+11-22 05:57:54.777 F/DEBUG   ( 1261):     #00 pc 000864e6  /system/lib/libc.so (tgkill+22)
+11-22 05:57:54.777 F/DEBUG   ( 1261):     #01 pc 00082488  /system/lib/libc.so (pthread_kill+70)
+11-22 05:57:54.777 F/DEBUG   ( 1261):     #02 pc 000280a5  /system/lib/libc.so (raise+36)
+11-22 05:57:54.777 F/DEBUG   ( 1261):     #03 pc 0002187d  /system/lib/libc.so (abort+80)
+11-22 05:57:54.777 F/DEBUG   ( 1261):     #04 pc 0000cbc3  /system/lib/libcutils.so (__android_log_assert+128)
+11-22 05:57:54.777 F/DEBUG   ( 1261):     #05 pc 0008353d  /system/lib/libmedia.so (android::ServerProxy::obtainBuffer(android::Proxy::Buffer*, bool)+669)
+11-22 05:57:54.777 F/DEBUG   ( 1261):     #06 pc 0005347d  /system/lib/libaudioflinger.so
+11-22 05:57:54.777 F/DEBUG   ( 1261):     #07 pc 00065aa5  /system/lib/libaudioflinger.so
+11-22 05:57:54.778 F/DEBUG   ( 1261):     #08 pc 00025d2a  /system/lib/libaudioflinger.so
+11-22 05:57:54.778 F/DEBUG   ( 1261):     #09 pc 00026762  /system/lib/libaudioflinger.so
+11-22 05:57:54.778 F/DEBUG   ( 1261):     #10 pc 000258b3  /system/lib/libaudioflinger.so
+11-22 05:57:54.778 F/DEBUG   ( 1261):     #11 pc 0006ba4a  /system/lib/libaudioflinger.so
+11-22 05:57:54.778 F/DEBUG   ( 1261):     #12 pc 0006d13f  /system/lib/libaudioflinger.so
+11-22 05:57:54.778 F/DEBUG   ( 1261):     #13 pc 00014aac  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+418)
+11-22 05:57:54.778 F/DEBUG   ( 1261):     #14 pc 000141cf  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+122)
+11-22 05:57:54.778 F/DEBUG   ( 1261):     #15 pc 00081933  /system/lib/libc.so (__pthread_start(void*)+56)
+11-22 05:57:54.778 F/DEBUG   ( 1261):     #16 pc 000227f2  /system/lib/libc.so (__start_thread+25)
+11-22 05:57:54.778 F/DEBUG   ( 1261):     #17 pc 000170b6  /system/lib/libc.so (__bionic_clone+70)
+11-22 05:57:54.794 F/DEBUG   ( 1261): 
+11-22 05:57:54.794 F/DEBUG   ( 1261): Tombstone written to: /data/tombstones/tombstone_02
+11-22 05:57:54.795 I/BootReceiver( 1565): Copying /data/tombstones/tombstone_02 to DropBox (SYSTEM_TOMBSTONE)
+11-22 05:57:54.802 I/ServiceManager( 1250): service 'media.audio_flinger' died
+11-22 05:57:54.802 W/AudioSystem( 1565): AudioFlinger server died!
+11-22 05:57:54.802 W/AudioSystem( 1565): AudioPolicyService server died!
+11-22 05:57:54.802 W/AudioSystem( 2813): AudioPolicyService server died!
+11-22 05:57:54.803 W/AudioTrack( 2813): dead IAudioTrack, PCM, creating a new one from obtainBuffer()
+11-22 05:57:54.803 I/ServiceManager( 1250): service 'media.player' died
+11-22 05:57:54.803 I/ServiceManager( 1250): service 'media.resource_manager' died
+11-22 05:57:54.803 I/ServiceManager( 1250): service 'media.camera' died
+11-22 05:57:54.803 I/ServiceManager( 1250): service 'media.audio_policy' died
+11-22 05:57:54.803 I/ServiceManager( 1250): service 'media.radio' died
+11-22 05:57:54.803 I/ServiceManager( 1250): service 'media.sound_trigger_hw' died
+11-22 05:57:54.803 I/ServiceManager( 2813): Waiting for service media.audio_flinger...
+11-22 05:57:54.803 E/AudioService( 1565): Media server died.
+11-22 05:57:55.214 E/SurfaceFlinger( 1251): ro.sf.lcd_density must be defined as a build property
+11-22 05:57:55.216 D/gralloc_ranchu( 1251): gralloc_alloc: Creating ashmem region of size 8294400
+11-22 05:57:55.218 D/        ( 3001): HostConnection::get() New Host Connection established 0x7ffe67612480, tid 3001
+11-22 05:57:55.304 E/AudioService( 1565): Media server died.
+11-22 05:57:55.803 I/ServiceManager( 2813): Waiting for service media.audio_flinger...
+11-22 05:57:55.804 I/CameraManagerGlobal( 1791): Connecting to camera service
+11-22 05:57:55.804 E/CameraManagerGlobal( 1791): Camera service is unavailable
+11-22 05:57:55.805 E/AudioService( 1565): Media server died.
+11-22 05:57:56.306 E/AudioService( 1565): Media server died.
+11-22 05:57:56.804 I/ServiceManager( 2813): Waiting for service media.audio_flinger...
+11-22 05:57:56.805 I/CameraManagerGlobal( 1791): Connecting to camera service
+11-22 05:57:56.805 E/CameraManagerGlobal( 1791): Camera service is unavailable
+11-22 05:57:56.807 E/AudioService( 1565): Media server died.
+11-22 05:57:57.308 E/AudioService( 1565): Media server died.
+11-22 05:57:57.804 I/ServiceManager( 2813): Waiting for service media.audio_flinger...
+11-22 05:57:57.806 I/CameraManagerGlobal( 1791): Connecting to camera service
+11-22 05:57:57.806 E/CameraManagerGlobal( 1791): Camera service is unavailable
+11-22 05:57:57.808 E/AudioService( 1565): Media server died.
+11-22 05:57:57.836 I/mediaserver( 3008): ServiceManager: 0xf618c680
+11-22 05:57:57.836 I/AudioFlinger( 3008): Using default 3000 mSec as standby time.
+11-22 05:57:57.838 I/CameraService( 3008): CameraService started (pid=3008)
+11-22 05:57:57.838 I/CameraService( 3008): CameraService process starting
+11-22 05:57:57.839 D/EmulatedCamera_QemuClient( 3008): Emulated camera list: 
+11-22 05:57:57.839 D/EmulatedCamera_FakeCamera( 3008): Initialize: Fake camera is facing back
+11-22 05:57:57.839 V/EmulatedCamera_Device( 3008): initializeWhiteBalanceModes with auto, 1.000000, 1.000000
+11-22 05:57:57.839 V/EmulatedCamera_Device( 3008): initializeWhiteBalanceModes with incandescent, 1.380000, 0.600000
+11-22 05:57:57.839 V/EmulatedCamera_Device( 3008): initializeWhiteBalanceModes with daylight, 1.090000, 0.920000
+11-22 05:57:57.839 V/EmulatedCamera_Device( 3008): initializeWhiteBalanceModes with twilight, 0.920000, 1.220000
+11-22 05:57:57.839 V/EmulatedCamera_Device( 3008): setWhiteBalanceMode with white balance auto
+11-22 05:57:57.839 E/EmulatedCamera_Factory( 3008): 1 cameras are being emulated. 0 of them are fake cameras.
+11-22 05:57:57.839 I/CameraService( 3008): Loaded "Emulated Camera Module" camera module
+11-22 05:57:57.839 V/EmulatedCamera_Camera( 3008): getCameraInfo
+11-22 05:57:57.839 V/EmulatedCamera_BaseCamera( 3008): getCameraInfo
+11-22 05:57:57.839 I/CameraFlashlight( 3008): Opening camera 0
+11-22 05:57:57.839 V/EmulatedCamera_Camera( 3008): getCameraInfo
+11-22 05:57:57.839 V/EmulatedCamera_BaseCamera( 3008): getCameraInfo
+11-22 05:57:57.839 V/EmulatedCamera_Camera( 3008): connectCamera
+11-22 05:57:57.839 V/EmulatedCamera_FakeDevice( 3008): connectDevice
+11-22 05:57:57.839 V/EmulatedCamera_CallbackNotifier( 3008): setCallbacks: 0xf75e6505, 0xf75e6dba, 0xf75e6c92, 0xf75e7267 (0xf6199a20)
+11-22 05:57:57.841 V/EmulatedCamera_Preview( 3008): setPreviewWindow: current: 0x0 -> new: 0xf6199a30
+11-22 05:57:57.841 V/EmulatedCamera_Preview( 3008): setPreviewWindow: current: 0xf6199a30 -> new: 0x0
+11-22 05:57:57.842 V/EmulatedCamera_Camera( 3008): doStopPreview
+11-22 05:57:57.842 V/EmulatedCamera_Preview( 3008): setPreviewWindow: current: 0x0 -> new: 0x0
+11-22 05:57:57.842 V/EmulatedCamera_Camera( 3008): releaseCamera
+11-22 05:57:57.842 V/EmulatedCamera_Camera( 3008): doStopPreview
+11-22 05:57:57.842 V/EmulatedCamera_FakeDevice( 3008): disconnectDevice
+11-22 05:57:57.842 W/EmulatedCamera_Device( 3008): Initialize: Emulated camera device is already initialized: mState = 1
+11-22 05:57:57.842 D/EmulatedCamera_FakeCamera( 3008): Initialize: Fake camera is facing back
+11-22 05:57:57.842 V/EmulatedCamera_Device( 3008): initializeWhiteBalanceModes with auto, 1.000000, 1.000000
+11-22 05:57:57.842 V/EmulatedCamera_Device( 3008): initializeWhiteBalanceModes with incandescent, 1.380000, 0.600000
+11-22 05:57:57.842 V/EmulatedCamera_Device( 3008): initializeWhiteBalanceModes with daylight, 1.090000, 0.920000
+11-22 05:57:57.842 V/EmulatedCamera_Device( 3008): initializeWhiteBalanceModes with twilight, 0.920000, 1.220000
+11-22 05:57:57.842 V/EmulatedCamera_Device( 3008): setWhiteBalanceMode with white balance auto
+11-22 05:57:57.842 I/CameraFlashlight( 3008): Destroying camera 0
+11-22 05:57:57.842 V/EmulatedCamera_Camera( 3008): closeCamera
+11-22 05:57:57.842 V/EmulatedCamera_Camera( 3008): doStopPreview
+11-22 05:57:57.842 W/EmulatedCamera_Device( 3008): Initialize: Emulated camera device is already initialized: mState = 1
+11-22 05:57:57.842 D/EmulatedCamera_FakeCamera( 3008): Initialize: Fake camera is facing back
+11-22 05:57:57.842 V/EmulatedCamera_Device( 3008): initializeWhiteBalanceModes with auto, 1.000000, 1.000000
+11-22 05:57:57.842 V/EmulatedCamera_Device( 3008): initializeWhiteBalanceModes with incandescent, 1.380000, 0.600000
+11-22 05:57:57.842 V/EmulatedCamera_Device( 3008): initializeWhiteBalanceModes with daylight, 1.090000, 0.920000
+11-22 05:57:57.842 V/EmulatedCamera_Device( 3008): initializeWhiteBalanceModes with twilight, 0.920000, 1.220000
+11-22 05:57:57.842 V/EmulatedCamera_Device( 3008): setWhiteBalanceMode with white balance auto
+11-22 05:57:57.842 V/EmulatedCamera_Camera( 3008): getCameraInfo
+11-22 05:57:57.842 V/EmulatedCamera_BaseCamera( 3008): getCameraInfo
+11-22 05:57:57.842 E/CameraService( 3008): setUpVendorTags: Vendor tag operations not fully defined. Ignoring definitions.
+11-22 05:57:57.842 I/AudioPolicyService( 3008): AudioPolicyService CSTOR in new mode
+11-22 05:57:57.843 I/APM::ConfigParsingUtils( 3008): loadAudioPolicyConfig() loaded /system/etc/audio_policy.conf
+11-22 05:57:57.843 D/audio_hw_generic( 3008): Emulator host-side ALSA audio emulation detected.
+11-22 05:57:57.843 D/audio_hw_generic( 3008): mixer 0 name Master Playback Volume
+11-22 05:57:57.843 D/audio_hw_generic( 3008): set ctl 0 to 100
+11-22 05:57:57.843 D/audio_hw_generic( 3008): set ctl 1 to 100
+11-22 05:57:57.843 D/audio_hw_generic( 3008): mixer 1 name Master Playback Switch
+11-22 05:57:57.843 D/audio_hw_generic( 3008): set ctl 0 to 1
+11-22 05:57:57.843 D/audio_hw_generic( 3008): set ctl 1 to 1
+11-22 05:57:57.843 D/audio_hw_generic( 3008): mixer 2 name Capture Volume
+11-22 05:57:57.843 D/audio_hw_generic( 3008): set ctl 0 to 100
+11-22 05:57:57.843 D/audio_hw_generic( 3008): set ctl 1 to 100
+11-22 05:57:57.843 D/audio_hw_generic( 3008): mixer 3 name Capture Switch
+11-22 05:57:57.843 D/audio_hw_generic( 3008): set ctl 0 to 1
+11-22 05:57:57.843 D/audio_hw_generic( 3008): set ctl 1 to 1
+11-22 05:57:57.843 D/audio_hw_generic( 3008): mixer 4 name Line Phantom Jack
+11-22 05:57:57.843 D/audio_hw_generic( 3008): mixer 5 name Line Out Phantom Jack
+11-22 05:57:57.843 D/audio_hw_generic( 3008): mixer 6 name Playback Channel Map
+11-22 05:57:57.843 D/audio_hw_generic( 3008): mixer 7 name Capture Channel Map
+11-22 05:57:57.843 I/AudioFlinger( 3008): loadHwModule() Loaded primary audio interface from Generic audio HW HAL (audio) handle 1
+11-22 05:57:57.843 I/AudioFlinger( 3008): openOutput(), module 1 Device 2, SamplingRate 44100, Format 0x000001, Channels 3, flags 2
+11-22 05:57:57.843 I/AudioFlinger( 3008): AudioStreamOut::open(), mHalFormatIsLinearPcm = 1
+11-22 05:57:57.844 W/AudioFlinger( 3008): HAL output buffer size is 661 frames but AudioMixer requires multiples of 16 frames
+11-22 05:57:57.844 I/AudioFlinger( 3008): HAL output buffer size 661 frames, normal sink buffer size 1056 frames
+11-22 05:57:57.844 I/BufferProvider( 3008): found effect "Multichannel Downmix To Stereo" from The Android Open Source Project
+11-22 05:57:57.845 E/MonoPipe( 3008): Failed to fetch local time frequency when constructing a MonoPipe (res = -32).  getNextWriteTimestamp calls will be non-functional
+11-22 05:57:57.845 I/AudioFlinger( 3008): Using module 1 has the primary audio interface
+11-22 05:57:57.845 I/AudioFlinger( 3008): AudioFlinger's thread 0xf4380000 ready to run
+11-22 05:57:57.846 E/AudioFlinger( 3008): no wake lock to update!
+11-22 05:57:57.849 I/AudioFlinger( 3008): AudioFlinger's thread 0xf3ec0000 ready to run
+11-22 05:57:57.849 E/AudioFlinger( 3008): int android::load_audio_interface(const char*, audio_hw_device_t**) couldn't load audio hw module audio.r_submix (No such file or directory)
+11-22 05:57:57.849 I/AudioFlinger( 3008): loadHwModule() error -2 loading module r_submix 
+11-22 05:57:57.849 W/APM::AudioPolicyManager( 3008): could not open HW module r_submix
+11-22 05:57:57.849 W/APM::AudioPolicyManager( 3008): Input device 80000100 unreachable
+11-22 05:57:57.849 E/SoundTriggerHwService( 3008): couldn't load sound trigger module sound_trigger.primary (No such file or directory)
+11-22 05:57:57.850 I/RadioService( 3008): RadioService
+11-22 05:57:57.850 I/RadioService( 3008): onFirstRef
+11-22 05:57:57.850 E/RadioService( 3008): couldn't load radio module radio.primary (No such file or directory)
+11-22 05:57:58.309 E/AudioService( 1565): Media server started.
+11-22 05:57:58.310 D/PermissionCache( 3008): checking android.permission.MODIFY_AUDIO_SETTINGS for uid=1000 => granted (217 us)
+11-22 05:57:58.310 W/APM::AudioPolicyEngine( 3008): setPhoneState() setting same state 0
+11-22 05:57:58.310 W/APM::AudioPolicyManager( 3008): setPhoneState() invalid or same state 0
+11-22 05:57:58.318 I/AudioFlinger( 3008): systemReady

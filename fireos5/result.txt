@@ -1,0 +1,18 @@
+INFO  label=fireos5 api=23 webview=versionName=44.0.2403.119
+PASS  install
+INFO  front after setup:  mCurrentFocus=Window{8ccd823 u0 dev.couchtv.ontv/dev.couchtv.ontv.SetupActivity}
+ mFocusedApp=AppWindowToken{f68a88f token=Token{af59d97 ActivityRecord{b277016 u0 dev.couchtv.ontv/.SetupActivity t6}}}
+PASS  setup screen in front
+PASS  home alias enabled
+INFO  front after home:  mCurrentFocus=Window{b775e61 u0 dev.couchtv.ontv/dev.couchtv.ontv.HomeAlias}
+ mFocusedApp=AppWindowToken{1f3a9b9 token=Token{9320b81 ActivityRecord{bfe9b68 u0 dev.couchtv.ontv/.HomeAlias t7}}}
+PASS  home screen in front
+PASS  GET / -> 200
+PASS  GET /tv/ -> 200
+PASS  GET /tv/app.js -> 200
+PASS  GET /tv/config.js -> 200
+11-22 05:58:08.910 I/couchtv.fo5( 3182): trust: system roots + 18 current roots
+PASS  trust layer ran: trust: system roots + 18 current roots
+PASS  no crashes, ANRs or missing-API errors
+FAIL  page JS errors (see page-console.txt)
+PASS  app process alive at end

@@ -1,0 +1,2 @@
+ mCurrentFocus=Window{8ccd823 u0 dev.couchtv.ontv/dev.couchtv.ontv.SetupActivity}
+ mFocusedApp=AppWindowToken{f68a88f token=Token{af59d97 ActivityRecord{b277016 u0 dev.couchtv.ontv/.SetupActivity t6}}}

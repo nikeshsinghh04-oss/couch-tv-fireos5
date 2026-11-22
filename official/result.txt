@@ -1,0 +1,17 @@
+INFO  label=official api=23 webview=versionName=44.0.2403.119
+PASS  install
+INFO  front after setup:  mCurrentFocus=Window{eae406a u0 dev.couchtv.ontv/dev.couchtv.ontv.SetupActivity}
+ mFocusedApp=AppWindowToken{fb49ac8 token=Token{cda0bae ActivityRecord{bf4fc29 u0 dev.couchtv.ontv/.SetupActivity t4}}}
+PASS  setup screen in front
+PASS  home alias enabled
+INFO  front after home:  mCurrentFocus=Window{110aab8 u0 dev.couchtv.ontv/dev.couchtv.ontv.HomeAlias}
+ mFocusedApp=AppWindowToken{a84a270 token=Token{b7e2058 ActivityRecord{c83313b u0 dev.couchtv.ontv/.HomeAlias t5}}}
+PASS  home screen in front
+PASS  GET / -> 200
+PASS  GET /tv/ -> 200
+PASS  GET /tv/app.js -> 200
+PASS  GET /tv/config.js -> 200
+PASS  trust layer ran: 
+PASS  no crashes, ANRs or missing-API errors
+FAIL  page JS errors (see page-console.txt)
+PASS  app process alive at end

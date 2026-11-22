@@ -1,0 +1,1 @@
+11-22 05:58:26.388 I/chromium( 3249): [INFO:CONSOLE(477)] "Uncaught TypeError: Object.assign is not a function", source: http://127.0.0.1:5400/tv/app.js (477)

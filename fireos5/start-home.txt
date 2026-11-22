@@ -1,0 +1,7 @@
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] cmp=dev.couchtv.ontv/.HomeAlias }
+Status: ok
+Activity: dev.couchtv.ontv/.HomeAlias
+ThisTime: 1071
+TotalTime: 24375
+WaitTime: 1076
+Complete
