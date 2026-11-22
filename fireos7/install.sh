@@ -12,6 +12,7 @@
 #    bash couchtv-lite.sh debloat [ip] [--dry-run]   switch off Amazon telemetry / ads (reversible)
 #    bash couchtv-lite.sh undo    [ip] [--uninstall] put the TV back exactly as it was
 #    bash couchtv-lite.sh auto    [ip] [apk]    report + install + Home takeover + check (start here)
+#    bash couchtv-lite.sh test    [ip]          every app opens + Home returns to couch-tv, restart test
 #    bash couchtv-lite.sh assist  [ip]          let Claude run TV-only commands (adb to the Fire TV;
 #                                          nothing else on this Mac). Ctrl+C stops it.
 #  No ip = find the Fire TV on your Wi-Fi automatically (ADB debugging must be on).
@@ -24,7 +25,7 @@ for a in "$@"; do case "$a" in
   *.apk) APK="$a";;
   [0-9]*.[0-9]*.[0-9]*.[0-9]*|*:*) TVIP="$a";;
   *) echo "Unknown argument: $a"; exit 1;; esac; done
-case "$MODE" in report|install|update|debloat|undo|auto|assist) ;; *) sed -n '2,17p' "$0"; exit 1;; esac
+case "$MODE" in report|install|update|debloat|undo|auto|assist|test) ;; *) sed -n '2,17p' "$0"; exit 1;; esac
 
 WORK="${FTVR_HOME:-$HOME/Downloads/FireTV-Revamp/lite}"
 mkdir -p "$WORK"
@@ -271,8 +272,61 @@ do_auto() {
     case "$front" in *couchtv*) ok "PASS: Home opens couch-tv.";; *) warn "Home did not land on couch-tv yet; restart the TV once (Settings > My Fire TV > Restart).";; esac
   else warn 'Home mode is still off. Press "Use as home screen" in couch-tv, then run: bash ~/Downloads/couchtv-lite.sh install'; fi
   shot after-install; tvlog after-install
+  alias_on && do_test
   do_report
   log "Phone remote: http://$TVIP:5400   Undo: bash ~/Downloads/couchtv-lite.sh undo" "$c_cyan"
+}
+
+# Full test pass: every app on the TV opens, and Home from inside each one comes back to couch-tv.
+front() { Sh 'dumpsys window windows | grep -E "mCurrentFocus|mFocusedApp"' | tr '\n' ' '; }
+on_couch() { front | grep -q 'dev.couchtv.ontv'; }
+do_test() {
+  local R="$WORK/test-results-$(date +%Y%m%d-%H%M%S).txt" pass=0 fail=0 skip=0 p name r i
+  step "Test pass (results: $R)"
+  A logcat -c >/dev/null
+  echo "couch-tv test pass  $(date)  | $MODEL | $FOS | couch-tv $(installed_ver $PKG)" > "$R"
+  echo "Home watch: $(watch_on && echo ON || echo OFF) | Home mode: $(alias_on && echo ON || echo OFF)" | tee -a "$R"
+  Sh 'input keyevent KEYCODE_HOME' >/dev/null; sleep 5
+  if on_couch; then ok "Home from Amazon's home -> couch-tv: PASS"; echo "PASS  Home button -> couch-tv" >> "$R"; pass=$((pass+1))
+  else warn "Home button -> couch-tv: FAIL ($(front))"; echo "FAIL  Home button -> couch-tv" >> "$R"; fail=$((fail+1)); fi
+  shot test-home
+  # apps: everything you installed, plus Amazon's own apps you use (Prime Video, Silk, Music)
+  local apps; apps=$( { Sh 'pm list packages -3'; Sh 'pm list packages' | grep -E 'package:com\.amazon\.(avod|cloud9|bueller\.music|imdb\.tv\.mobile\.app|firebat)$'; } | sed 's/^package://' | grep -v -x -e "$PKG" | sort -u)
+  for p in $apps; do
+    r=$(Sh "monkey -p $p -c android.intent.category.LEANBACK_LAUNCHER 1")
+    case "$r" in *"No activities found"*|*"monkey aborted"*) r=$(Sh "monkey -p $p -c android.intent.category.LAUNCHER 1");; esac
+    case "$r" in *"No activities found"*|*"monkey aborted"*) echo "SKIP  $p (no screen to open; a background service)" >> "$R"; skip=$((skip+1)); continue;; esac
+    sleep 9
+    if ! front | grep -q "$p"; then sleep 6; fi
+    if front | grep -q "$p"; then name="opens"; else name="did not come to front ($(front | grep -o 'u0 [^ }]*' | head -1))"; fi
+    Sh 'input keyevent KEYCODE_HOME' >/dev/null
+    for i in 1 2 3 4; do sleep 2; on_couch && break; done
+    if on_couch; then ok "PASS  $p: $name; Home -> couch-tv"; echo "PASS  $p: $name; Home -> couch-tv" >> "$R"; pass=$((pass+1))
+    else warn "FAIL  $p: $name; Home -> $(front | grep -o 'u0 [^ }]*' | head -1)"; echo "FAIL  $p: $name; Home did not return to couch-tv" >> "$R"; fail=$((fail+1)); shot "fail-$(echo $p | tr -cd 'A-Za-z0-9')"; fi
+    Sh "am force-stop $p" >/dev/null
+  done
+  # Back from couch-tv must not drop you onto Amazon's home for good
+  Sh 'input keyevent KEYCODE_BACK' >/dev/null; sleep 3; Sh 'input keyevent KEYCODE_HOME' >/dev/null; sleep 6
+  on_couch && { echo "PASS  Back then Home -> couch-tv" >> "$R"; pass=$((pass+1)); } || { echo "FAIL  Back then Home" >> "$R"; fail=$((fail+1)); }
+  # Restart test
+  step "Restart test (couch-tv must come up by itself)"
+  A reboot >/dev/null
+  if wait_boot; then
+    for i in $(seq 1 30); do on_couch && break; sleep 3; done
+    if on_couch; then ok "After restart -> couch-tv: PASS"; echo "PASS  Restart -> couch-tv by itself" >> "$R"; pass=$((pass+1))
+    else warn "After restart: $(front)"; echo "FAIL  Restart -> $(front | grep -o 'u0 [^ }]*' | head -1)" >> "$R"; fail=$((fail+1)); fi
+    shot test-after-restart
+    echo "Home watch after restart: $(watch_on && echo ON || echo OFF)" >> "$R"
+  else echo "FAIL  TV did not come back after restart" >> "$R"; fail=$((fail+1)); fi
+  # Health
+  local crashes; crashes=$(A logcat -d -b crash 2>/dev/null | grep -c "dev.couchtv.ontv")
+  echo "couch-tv crashes during the test: $crashes" | tee -a "$R"
+  [ "${crashes:-0}" -gt 0 ] && { A logcat -d -b crash > "$WORK/logs-crash.txt"; fail=$((fail+1)); }
+  echo "couch-tv memory: $(Sh "dumpsys meminfo $PKG" | grep -E 'TOTAL( PSS)?:? ' | head -1 | tr -s ' ')" | tee -a "$R"
+  echo "Free RAM: $(Sh 'cat /proc/meminfo' | grep -E 'MemAvailable' | tr -s ' ')" | tee -a "$R"
+  tvlog test-pass
+  echo "RESULT: $pass passed, $fail failed, $skip skipped" | tee -a "$R"
+  [ $fail = 0 ] && ok "ALL TESTS PASSED" || warn "$fail test(s) failed: see $R and shots/"
 }
 
 # TV-only command channel. Claude writes files to FireTV-Revamp/to-tv/*.cmd; each line is one of:
@@ -312,5 +366,5 @@ do_assist() {
 
 log "couch-tv (Fire OS 6/7/8) installer | $MODE | log: $LOG" "$c_cyan"
 ensure_adb; find_tv; connect_tv; check_device
-case "$MODE" in report) do_report;; install) do_install;; update) do_update;; debloat) do_debloat;; undo) do_undo;; auto) do_auto;; assist) do_assist;; esac
+case "$MODE" in report) do_report;; install) do_install;; update) do_update;; debloat) do_debloat;; undo) do_undo;; auto) do_auto;; assist) do_assist;; test) do_test;; esac
 log "Finished. Log: $LOG" "$c_cyan"
