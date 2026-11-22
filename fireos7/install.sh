@@ -104,14 +104,22 @@ connect_tv() {
   case "$TVIP" in *:*) TARGET="$TVIP";; *) TARGET="$TVIP:5555";; esac
   step "Connecting to $TARGET"
   "$ADB" start-server >/dev/null 2>&1
-  local i out st
+  local i out st h=${TARGET%:*}
+  netcheck() {   # why a TV can't be reached: logged so Claude can read it
+    log "Network check for $h: ping=$(ping -c 2 -t 3 "$h" >/dev/null 2>&1 && echo OK || echo FAIL) adb-port=$( (nc -z -G 2 "$h" 5555 || nc -z -w 2 "$h" 5555) >/dev/null 2>&1 && echo OPEN || echo CLOSED) arp=\"$(arp -n "$h" 2>/dev/null | tr -s ' ' | cut -c1-80)\" mac-ip=$(ipconfig getifaddr en0 2>/dev/null || hostname -I 2>/dev/null)"
+  }
+  netcheck
+  "$ADB" disconnect "$TARGET" >/dev/null 2>&1
   for i in $(seq 1 45); do
+    ping -c 1 -t 1 "$h" >/dev/null 2>&1   # refreshes the Mac's route to a dozing Fire TV
     out=$("$ADB" connect "$TARGET" 2>&1 | tr -d '\r'); st=$("$ADB" -s "$TARGET" get-state 2>&1 | tr -d '\r')
     [ "$st" = device ] && { ok "Connected."; state_set tv_ip "$TVIP"; return; }
     [ "$i" = 1 ] && warn '>>> On the TV: tick "Always allow from this computer" and press OK <<<'
+    [ $((i % 10)) = 0 ] && log "still trying ($out)"
     sleep 2
   done
-  die "Could not connect ($out). Is ADB Debugging on, and did you press OK on the TV?"
+  netcheck
+  die "Could not connect ($out). Keep the TV on a screen (press a button), check ADB Debugging is on, and press OK on the TV."
 }
 
 check_device() {
