@@ -11,7 +11,7 @@ info() { echo "INFO  $*" | tee -a "$R"; }
 sh_() { adb shell "$1" 2>&1 | tr -d '\r'; }
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 
-info "label=$LABEL api=$(sh_ 'getprop ro.build.version.sdk') webview=$(sh_ 'dumpsys package com.android.webview | grep -m1 versionName' | tr -d ' ')"
+info "label=$LABEL api=$(sh_ 'getprop ro.build.version.sdk') webview=$(sh_ 'dumpsys package com.android.webview com.google.android.webview | grep -m1 versionName' | tr -d ' ')"
 sh_ 'settings put global window_animation_scale 0; settings put global transition_animation_scale 0; settings put global animator_duration_scale 0' >/dev/null
 adb uninstall $PKG >/dev/null 2>&1
 r=$(adb install -r "$APK" 2>&1 | tr -d '\r' | tail -1)
@@ -54,7 +54,8 @@ done
 
 # 5. HTTPS trust (Fire OS 5 port logs this at start; upstream does not have it)
 sleep 3; adb logcat -d -v time > "$OUT/logcat.txt"
-grep -m1 "couchtv.fo5" "$OUT/logcat.txt" | tee -a "$R" >/dev/null && pass "trust layer ran: $(grep -m1 -o 'trust: .*' "$OUT/logcat.txt")" || info "no fo5 trust line (expected for upstream APK)"
+T=$(grep -m1 -o 'trust: system roots.*' "$OUT/logcat.txt")
+if [ -n "$T" ]; then pass "trust layer ran: $T"; else info "no Fire OS 5 trust layer (expected for the official APK; Android 7.1.1+ also skips it)"; fi
 
 # 6. Crashes / ANRs / page errors
 grep -E "FATAL EXCEPTION|AndroidRuntime: Process: $PKG|ANR in $PKG|NoClassDefFoundError|NoSuchMethodError|NoSuchFieldError|VerifyError" "$OUT/logcat.txt" > "$OUT/crashes.txt"

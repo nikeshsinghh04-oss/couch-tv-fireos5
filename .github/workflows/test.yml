@@ -1,7 +1,8 @@
-name: Emulator tests (Android 5.1 vs official on 6.0)
+name: Emulator tests (Android 5.1 + official vs ours on Android 11)
 
-# Runs the Fire OS 5 build on an Android 5.1 (API 22) emulator, and both the official couch-tv APK
-# and ours on Android 6.0 (API 23) for a side-by-side comparison. Results (pass/fail list,
+# Runs the Fire OS 5 build on an Android 5.1 (API 22) emulator (the official APK must refuse to install),
+# and both the official couch-tv APK and ours on Android 11 (API 30, WebView ~83, close to the
+# Fire TV Stick 2nd gen's Amazon WebView ~84) for a side-by-side comparison. Results (pass/fail list,
 # screenshots, logs) are pushed to the test-results branch.
 
 on:
@@ -21,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [22, 23]
+        api: [22, 30]
     steps:
       - uses: actions/checkout@v4
 
@@ -45,7 +46,7 @@ jobs:
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api }}
-          target: default
+          target: ${{ matrix.api == 30 && 'google_apis' || 'default' }}
           arch: x86_64
           profile: tv_1080p
           disable-animations: true

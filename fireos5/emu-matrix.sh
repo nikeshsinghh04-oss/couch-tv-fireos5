@@ -1,6 +1,6 @@
 #!/bin/bash
 # Called inside the emulator. API 22: official must refuse to install, ours must pass.
-# API 23: run official and ours one after the other for a side-by-side comparison.
+# API 30 (WebView ~83, like the stick's Amazon WebView ~84): official and ours side by side.
 set -u
 API=$1; OUT=results/api-$API; mkdir -p "$OUT"
 adb wait-for-device; sleep 20
