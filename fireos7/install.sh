@@ -11,7 +11,7 @@
 #    bash couchtv-lite.sh update  [ip] [apk]    install a newer APK over the top (keeps settings)
 #    bash couchtv-lite.sh debloat [ip] [--dry-run]   switch off Amazon telemetry / ads (reversible)
 #    bash couchtv-lite.sh undo    [ip] [--uninstall] put the TV back exactly as it was
-#    bash couchtv-lite.sh auto    [ip] [apk]    report + install + Home takeover + check (start here)
+#    bash couchtv-lite.sh auto    [ip] [apk]    report + install + Home takeover + tests, then assist (start here)
 #    bash couchtv-lite.sh test    [ip]          every app opens + Home returns to couch-tv, restart test
 #    bash couchtv-lite.sh assist  [ip]          let Claude run TV-only commands (adb to the Fire TV;
 #                                          nothing else on this Mac). Ctrl+C stops it.
@@ -275,6 +275,7 @@ do_auto() {
   alias_on && do_test
   do_report
   log "Phone remote: http://$TVIP:5400   Undo: bash ~/Downloads/couchtv-lite.sh undo" "$c_cyan"
+  do_assist
 }
 
 # Full test pass: every app on the TV opens, and Home from inside each one comes back to couch-tv.
