@@ -63,11 +63,19 @@ ensure_adb() {
 find_tv() {
   [ -n "$TVIP" ] && return
   local last; last=$(state_get tv_ip)
-  if [ -n "$last" ] && nc -z -G 1 "$last" 5555 2>/dev/null; then TVIP=$last; log "Using the TV from last time: $TVIP"; return; fi
+  if [ -n "$last" ] && { nc -z -G 1 "$last" 5555 || nc -z -w 1 "$last" 5555; } >/dev/null 2>&1; then TVIP=$last; log "Using the TV from last time: $TVIP"; return; fi
   log "Looking for your Fire TV on this Wi-Fi (ADB port 5555)..."
   local sub; sub=$( (ipconfig getifaddr en0 || ipconfig getifaddr en1 || hostname -I 2>/dev/null | awk '{print $1}') 2>/dev/null | head -1 | cut -d. -f1-3)
   [ -z "$sub" ] && die "Could not tell which Wi-Fi network you are on. Run again with the TV's IP."
-  local i; for i in $(seq 1 254); do ( nc -z -G 1 "$sub.$i" 5555 2>/dev/null || nc -z -w 1 "$sub.$i" 5555 2>/dev/null ) && echo "$sub.$i" & done > "$WORK/scan.txt"; wait
+  : > "$WORK/scan.txt"
+  local to="-w 1"; [ "$(uname)" = Darwin ] && to="-G 1"
+  probe() { nc -z $to "$1" 5555 >/dev/null 2>&1 && echo "$1" >> "$WORK/scan.txt"; }
+  # 1) devices this Mac has already seen on the network (instant)
+  local ip; for ip in $(arp -an 2>/dev/null | grep -oE '\(([0-9]+\.){3}[0-9]+\)' | tr -d '()' | grep "^$sub\." | sort -u); do probe "$ip"; done
+  # 2) the rest of the network, 24 at a time (macOS limits how many processes run at once)
+  if [ ! -s "$WORK/scan.txt" ]; then
+    local i n=0; for i in $(seq 1 254); do probe "$sub.$i" & n=$((n+1)); [ $((n % 24)) = 0 ] && wait; done; wait
+  fi
   TVIP=$(head -1 "$WORK/scan.txt")
   [ -z "$TVIP" ] && die "No Fire TV found on $sub.x. On the TV: Settings > My Fire TV > Developer Options > ADB Debugging ON."
   ok "Found a TV at $TVIP"
