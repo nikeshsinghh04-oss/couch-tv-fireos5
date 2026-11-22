@@ -132,6 +132,15 @@ edit("FireHome.kt", sub(
     r'\2    if (fPkg != null && isAmazonHome(fPkg, fCls)) { Log.i(TAG, "the Amazon home is in front at start, jumping"); jump() }\n'
     r'\2}\n'), "take over at boot when only usage events are available")
 
+# 4d. Bringing the home back after Home is pressed inside an app: couch-tv moves its own task to the
+#     front on Fire TVs below Android 10 (an activity start is held 5 s there). On Fire OS 5 (Android 5.1)
+#     the move is silently ignored and Amazon's home stays; a normal start works (seen on a Fire TV
+#     Stick 2nd gen, 5.2.9.5: on screen in about 2.5 s). So below Android 6, start the home normally.
+edit("FireHome.kt", sub(
+    r"if \(sdk >= 30 \|\| \(sdk < 29 && !isFireTv\)\) \{ App\.openHome\(\); return \}",
+    r"if (sdk >= 30 || sdk < 23 || (sdk < 29 && !isFireTv)) { App.openHome(); return }   // couch-tv-fireos5: sdk < 23"),
+    "Fire OS 5: bring the home back with a normal start")
+
 # 5. Current root certificates, right after Conscrypt is installed.
 edit("App.kt", sub(
     r"(\n(\s*)runCatching \{ Security\.insertProviderAt\(org\.conscrypt\.Conscrypt\.newProvider\(\), 1\) \})",
