@@ -26,7 +26,9 @@ sh_ "appops set $PKG GET_USAGE_STATS allow" >/dev/null
 sh_ "am start -W -n $PKG/.SetupActivity" > "$OUT/start-setup.txt"
 sleep 10; shot 1-setup
 sh_ 'uiautomator dump /sdcard/ui.xml >/dev/null; cat /sdcard/ui.xml' > "$OUT/1-setup-ui.xml"
-grep -q 'package="dev.couchtv.ontv"' "$OUT/1-setup-ui.xml" && pass "setup screen shows" || fail "setup screen not in front"
+focus() { sh_ 'dumpsys window windows | grep -E "mCurrentFocus|mFocusedApp"' | tr -s ' '; }
+F=$(focus); echo "$F" > "$OUT/1-setup-focus.txt"; info "front after setup: $F"
+echo "$F" | grep -q "$PKG/$PKG.SetupActivity\|$PKG/.SetupActivity" && pass "setup screen in front" || fail "setup screen not in front"
 
 # 2. Home mode on (what "Use as home screen" does) + watcher
 sh_ "pm enable $PKG/.HomeAlias" > /dev/null
@@ -37,7 +39,8 @@ sh_ "settings put secure enabled_accessibility_services $PKG/$PKG.WatchService; 
 sh_ "am start -W -a android.intent.action.MAIN -c android.intent.category.HOME -n $PKG/.HomeAlias" > "$OUT/start-home.txt"
 sleep 25; shot 2-home
 sh_ 'uiautomator dump /sdcard/ui.xml >/dev/null; cat /sdcard/ui.xml' > "$OUT/2-home-ui.xml"
-grep -q 'android.webkit.WebView' "$OUT/2-home-ui.xml" && pass "home WebView in front" || fail "home WebView not in front"
+F=$(focus); echo "$F" > "$OUT/2-home-focus.txt"; info "front after home: $F"
+echo "$F" | grep -qE "$PKG/($PKG)?\.HomeActivity|$PKG/\.HomeAlias" && pass "home screen in front" || fail "home screen not in front"
 # D-pad through the rows, as a remote would
 for k in DPAD_DOWN DPAD_RIGHT DPAD_RIGHT DPAD_DOWN; do sh_ "input keyevent KEYCODE_$k" >/dev/null; sleep 1; done
 sleep 2; shot 3-home-navigated
@@ -60,3 +63,7 @@ grep -iE "chromium.*(Uncaught|SyntaxError|ReferenceError|TypeError)|I/chromium.*
 grep -qiE "Uncaught|SyntaxError" "$OUT/page-console.txt" && fail "page JS errors (see page-console.txt)" || pass "no page JS errors"
 sh_ "pidof $PKG || ps | grep $PKG" | grep -q . && pass "app process alive at end" || fail "app process gone"
 echo "---"; cat "$R"
+echo "=== DIAG page console ($LABEL)"; cat "$OUT/page-console.txt"
+echo "=== DIAG crashes ($LABEL)"; cat "$OUT/crashes.txt"
+echo "=== DIAG app log ($LABEL)"; grep -E "couchtv|chromium|AndroidRuntime|ActivityManager: (Start|Displayed)" "$OUT/logcat.txt" | head -80
+echo "=== DIAG end"

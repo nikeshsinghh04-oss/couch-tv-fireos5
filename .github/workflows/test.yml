@@ -52,12 +52,13 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: bash fireos5/emu-matrix.sh ${{ matrix.api }}
 
-      - name: Publish results to the test-results branch
+      - name: Publish results (branch test-results-api-${{ matrix.api }})
         if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git config user.name "couch-tv-fireos5 tests"; git config user.email "tests@users.noreply.github.com"
-          git fetch origin test-results:test-results 2>/dev/null || true
-          git worktree add -f ../results test-results 2>/dev/null || { git worktree add --orphan -b test-results ../results; }
-          rm -rf "../results/api-${{ matrix.api }}"; cp -r "results/api-${{ matrix.api }}" ../results/ 2>/dev/null || mkdir -p "../results/api-${{ matrix.api }}"
-          cd ../results && git add -A && git commit -qm "Tests ${TAG:-?} api ${{ matrix.api }} run ${{ github.run_id }}" || true
-          for i in 1 2 3; do git pull -q --rebase origin test-results 2>/dev/null; git push -q origin HEAD:test-results && break; sleep 5; done
+          set -x
+          D="results/api-${{ matrix.api }}"; mkdir -p "$D"; cd "$D"
+          git init -q -b r && git add -A
+          git -c user.name="couch-tv-fireos5 tests" -c user.email="tests@users.noreply.github.com" commit -qm "Tests ${TAG:-?} api ${{ matrix.api }} run ${{ github.run_id }}" --allow-empty
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" r:test-results-api-${{ matrix.api }}
