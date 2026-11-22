@@ -79,17 +79,20 @@ find_tv() {
   local to="-w 1"; [ "$(uname)" = Darwin ] && to="-G 1"
   probe() { nc -z $to "$1" 5555 >/dev/null 2>&1 && echo "$1" >> "$WORK/scan.txt"; }
   # 1) devices this Mac has already seen on the network (instant)
-  local ip; for ip in $(arp -an 2>/dev/null | grep -oE '\(([0-9]+\.){3}[0-9]+\)' | tr -d '()' | grep "^$sub\." | sort -u); do probe "$ip"; done
+  # every probe runs in the background and is killed after 3 s: macOS nc can ignore its own timeout
+  local ip; for ip in $(arp -an 2>/dev/null | grep -oE '\(([0-9]+\.){3}[0-9]+\)' | tr -d '()' | grep "^$sub\." | grep -v '\.255$' | sort -u); do probe "$ip" & done
+  sleep 3; kill $(jobs -p) 2>/dev/null; wait 2>/dev/null
   # 2) the rest of the network, 24 at a time (macOS limits how many processes run at once)
   if [ "$(grep -cvx "$(grep '^tv_ip=' "$OLD_STATE" 2>/dev/null | cut -d= -f2)" "$WORK/scan.txt")" = 0 ]; then
-    local i n=0; for i in $(seq 1 254); do probe "$sub.$i" & n=$((n+1)); [ $((n % 24)) = 0 ] && wait; done; wait
+    local i n=0; for i in $(seq 1 254); do probe "$sub.$i" & n=$((n+1)); [ $((n % 32)) = 0 ] && { sleep 2; kill $(jobs -p) 2>/dev/null; wait 2>/dev/null; }; done
+    sleep 2; kill $(jobs -p) 2>/dev/null; wait 2>/dev/null
   fi
   local old; old=$(grep '^tv_ip=' "$OLD_STATE" 2>/dev/null | cut -d= -f2)
   [ -n "$old" ] && log "Skipping $old (your Fire OS 5 stick)."
   local c m; for c in $(sort -u "$WORK/scan.txt"); do
     [ "$c" = "$old" ] && continue
-    "$ADB" connect "$c:5555" >/dev/null 2>&1
-    m=$("$ADB" -s "$c:5555" shell getprop ro.product.model 2>/dev/null | tr -d '\r')
+    ( "$ADB" connect "$c:5555" >/dev/null 2>&1 & p=$!; sleep 5; kill $p 2>/dev/null ) 2>/dev/null
+    m=$( ( "$ADB" -s "$c:5555" shell getprop ro.product.model 2>/dev/null & p=$!; sleep 4; kill $p 2>/dev/null ) | tr -d '\r')
     [ "$m" = AFTT ] && { log "Skipping $c (Fire TV Stick 2nd gen)."; continue; }
     TVIP=$c; break
   done
