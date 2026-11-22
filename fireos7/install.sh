@@ -103,6 +103,10 @@ find_tv() {
 connect_tv() {
   case "$TVIP" in *:*) TARGET="$TVIP";; *) TARGET="$TVIP:5555";; esac
   step "Connecting to $TARGET"
+  # A leftover adb server (from an earlier session or another app) can lack macOS's Local Network
+  # permission: then every connect says "No route to host" although ping and the port work.
+  # Restart it from this Terminal so it inherits Terminal's permission.
+  "$ADB" kill-server >/dev/null 2>&1; pkill -x adb >/dev/null 2>&1; sleep 1
   "$ADB" start-server >/dev/null 2>&1
   local i out st h=${TARGET%:*}
   netcheck() {   # why a TV can't be reached: logged so Claude can read it
@@ -119,6 +123,8 @@ connect_tv() {
     sleep 2
   done
   netcheck
+  case "$out" in *"No route to host"*)
+    warn "macOS is blocking adb from your home network. Fix: System Settings > Privacy & Security > Local Network > turn Terminal ON (off and on again if it already is), then run this again.";; esac
   die "Could not connect ($out). Keep the TV on a screen (press a button), check ADB Debugging is on, and press OK on the TV."
 }
 
