@@ -105,20 +105,22 @@ edit("HomeActivity.kt", sub(
     r'\n\2// couch-tv-fireos5: Android 5.1 only calls this older form (main frame errors only)\n'
     r'\2@Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")\n'
     r'\2override fun onReceivedError(view: WebView, code: Int, desc: String?, failingUrl: String?) {\n'
-    r'\2    if (android.os.Build.VERSION.SDK_INT < 23) { ready = false; view.loadUrl("about:blank"); main.postDelayed({ load() }, 700) }\n'
+    r'\2    if (android.os.Build.VERSION.SDK_INT < 23) { ready = false; main.postDelayed({ load() }, 700) }\n'
     r'\2}\1'), "legacy WebView onReceivedError")
+
+# 4b. "Only the home page may load here" uses the Android 7 shouldOverrideUrlLoading(request);
+#     Android 5.1/6 only call the (view, url) form, so add it with the same rule.
+edit("HomeActivity.kt", sub(
+    r"(\n(\s*)override fun shouldOverrideUrlLoading\(view: WebView, req: WebResourceRequest\) = !req\.url\.toString\(\)\.startsWith\((\"\$base/tv/\")\))",
+    r'\n\2// couch-tv-fireos5: Android 5.1/6 only call this older form; same rule as below\n'
+    r'\2@Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")\n'
+    r'\2override fun shouldOverrideUrlLoading(view: WebView, url: String) = android.os.Build.VERSION.SDK_INT < 24 && !url.startsWith(\3)\1'),
+    "legacy shouldOverrideUrlLoading (home page only)")
 
 # 5. Current root certificates, right after Conscrypt is installed.
 edit("App.kt", sub(
     r"(\n(\s*)runCatching \{ Security\.insertProviderAt\(org\.conscrypt\.Conscrypt\.newProvider\(\), 1\) \})",
     r"\1\n\2runCatching { Fo5.installTrust(this) }   // couch-tv-fireos5"), "install current root certificates")
-
-# 6. Home button on Fire OS 5: catch the Home key itself (as on Hisense), so couch-tv opens
-#    directly instead of after a flash of Amazon's home. The window watcher stays as fallback.
-edit("WatchService.kt", sub(r"private fun catchesHome\(\) = isHisense && ",
-                            "private fun catchesHome() = (isHisense || Fo5.isFireOs5) && "), "catch Home key on Fire OS 5")
-edit("WatchService.kt", sub(r"val want = FireHome\.replacePatchWall \|\| isHisense\b",
-                            "val want = FireHome.replacePatchWall || isHisense || Fo5.isFireOs5"), "key filter on Fire OS 5")
 
 # 7. The in-app "Update couch-tv" check looks at this fork's releases, not upstream's
 #    (upstream APKs need Android 6 and would never install here).

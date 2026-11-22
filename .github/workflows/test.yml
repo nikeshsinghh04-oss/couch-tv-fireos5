@@ -1,0 +1,63 @@
+name: Emulator tests (Android 5.1 vs official on 6.0)
+
+# Runs the Fire OS 5 build on an Android 5.1 (API 22) emulator, and both the official couch-tv APK
+# and ours on Android 6.0 (API 23) for a side-by-side comparison. Results (pass/fail list,
+# screenshots, logs) are pushed to the test-results branch.
+
+on:
+  workflow_run:
+    workflows: ["Build couch-tv for Fire OS 5"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  emulator:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [22, 23]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get APKs (ours = latest release here, official = same version from Seagey/couch-tv)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p apks
+          TAG=$(gh release list --limit 1 --json tagName --jq '.[0].tagName')
+          gh release download "$TAG" --pattern couch-tv-ontv-watch.apk --dir apks
+          mv apks/couch-tv-ontv-watch.apk apks/fireos5.apk
+          curl -fsSL -o apks/official.apk "https://github.com/Seagey/couch-tv/releases/download/$TAG/couch-tv-ontv-watch.apk"
+          echo "TAG=$TAG" >> "$GITHUB_ENV"; ls -la apks
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+
+      - name: Run on Android API ${{ matrix.api }}
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: default
+          arch: x86_64
+          profile: tv_1080p
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash fireos5/emu-matrix.sh ${{ matrix.api }}
+
+      - name: Publish results to the test-results branch
+        if: always()
+        run: |
+          git config user.name "couch-tv-fireos5 tests"; git config user.email "tests@users.noreply.github.com"
+          git fetch origin test-results:test-results 2>/dev/null || true
+          git worktree add -f ../results test-results 2>/dev/null || { git worktree add --orphan -b test-results ../results; }
+          rm -rf "../results/api-${{ matrix.api }}"; cp -r "results/api-${{ matrix.api }}" ../results/ 2>/dev/null || mkdir -p "../results/api-${{ matrix.api }}"
+          cd ../results && git add -A && git commit -qm "Tests ${TAG:-?} api ${{ matrix.api }} run ${{ github.run_id }}" || true
+          for i in 1 2 3; do git pull -q --rebase origin test-results 2>/dev/null; git push -q origin HEAD:test-results && break; sleep 5; done

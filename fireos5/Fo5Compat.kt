@@ -27,10 +27,6 @@ import javax.net.ssl.TrustManagerFactory
 object Fo5 {
     private const val TAG = "couchtv.fo5"
 
-    /** A Fire TV on Fire OS 5 (Fire TV Stick 1st/2nd gen, Fire TV 2nd gen). */
-    val isFireOs5: Boolean =
-        Build.VERSION.SDK_INT <= 22 && Build.MANUFACTURER.equals("Amazon", ignoreCase = true)
-
     /** Before Android 6 "draw over other apps" is granted at install time. */
     fun canDrawOverlays(c: Context): Boolean =
         if (Build.VERSION.SDK_INT >= 23) Settings.canDrawOverlays(c) else true

@@ -2,8 +2,8 @@ name: Build couch-tv for Fire OS 5
 
 # Pulls the latest upstream couch-tv, applies the Fire OS 5 port (fireos5/apply.py), proves with
 # Android lint that nothing newer than Android 5.1 is left un-guarded, builds the on-TV app with
-# the Fire TV home watch, and publishes it as a release. Runs on every push, by hand, and every
-# Sunday so upstream improvements arrive on their own. If upstream changes in a way the patch
+# the Fire TV home watch, and publishes it as a release. Builds the newest OFFICIAL couch-tv release
+# (not unreleased code). Runs on every push, by hand, and every Sunday so new releases arrive on their own. If upstream changes in a way the patch
 # does not expect, the run fails and the previous release stays the latest.
 
 on:
@@ -12,8 +12,8 @@ on:
   workflow_dispatch:
     inputs:
       upstream_ref:
-        description: "couch-tv branch, tag or commit to build"
-        default: main
+        description: "couch-tv ref to build: 'release' = newest official release, or a tag/branch/commit"
+        default: release
   schedule:
     - cron: "17 22 * * 6"   # Sundays 03:47 India time
 
@@ -29,14 +29,19 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
-      UPSTREAM_REF: ${{ github.event.inputs.upstream_ref || 'main' }}
+      UPSTREAM_REF: ${{ github.event.inputs.upstream_ref || 'release' }}
     steps:
       - uses: actions/checkout@v4
 
       - name: Fetch upstream couch-tv
         run: |
+          REF="$UPSTREAM_REF"
+          if [ "$REF" = release ]; then   # newest official release tag, so the build matches what couch-tv ships
+            REF=$(git ls-remote --tags https://github.com/Seagey/couch-tv | grep -oE 'refs/tags/v[0-9]+(\.[0-9]+)*$' | sed 's|refs/tags/||' | sort -V | tail -1)
+          fi
+          echo "Building upstream $REF"
           git clone --filter=blob:none https://github.com/Seagey/couch-tv upstream
-          git -C upstream checkout --quiet "$UPSTREAM_REF"
+          git -C upstream checkout --quiet "$REF"
           echo "UP_SHA=$(git -C upstream rev-parse --short HEAD)" >> "$GITHUB_ENV"
           V=$(grep -oE 'versionName = "[^"]+"' upstream/on-tv/android/app/build.gradle.kts | cut -d'"' -f2)
           echo "UP_VER=$V" >> "$GITHUB_ENV"

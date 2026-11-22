@@ -17,7 +17,6 @@ expect, the build fails and the last good release stays.
 | `checkSelfPermission`, `getSystemService(Class)`, `Settings.canDrawOverlays`, `activeNetwork`, `isStreamMute` | Routed through `Fo5Compat.kt`; same behaviour on Android 6+ |
 | WebView error retry only on the Android 6 callback | Old callback added, so a slow start no longer leaves a blank home |
 | Android 5.1 lacks today's root certificates (Let's Encrypt, Google, Amazon): weather, posters and HTTPS fail | 18 current roots added for the app's own connections |
-| Home press: Amazon's home flashes, then couch-tv | On Fire OS 5 the Home key is caught directly (window watcher kept as fallback) |
 | In-app "Update" points at upstream (APKs that can't install here) | Points at this repo's releases |
 
 ## Install / update / undo (from a Mac on the same Wi-Fi)
