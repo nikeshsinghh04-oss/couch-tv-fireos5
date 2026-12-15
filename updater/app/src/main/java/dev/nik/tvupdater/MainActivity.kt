@@ -50,7 +50,9 @@ class MainActivity : Activity() {
     }
 
     private fun show() {
-        status.text = Updater.prefs(this).getString("log", "")?.ifEmpty { "Nothing checked yet." }
+        val note = if (android.os.Build.VERSION.SDK_INT >= 26 && Updater.prefs(this).getBoolean("adb_blocked", false) && !ConfirmService.enabled(this))
+            "This Fire TV blocks silent installs. To update on its own, switch on Settings > Accessibility > TV Updater (it only presses Install for its own couch-tv updates).\n\n" else ""
+        status.text = note + (Updater.prefs(this).getString("log", "")?.ifEmpty { "Nothing checked yet." } ?: "")
     }
 
     private fun checkNow() {

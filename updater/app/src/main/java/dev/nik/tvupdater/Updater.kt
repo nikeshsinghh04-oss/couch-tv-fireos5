@@ -43,7 +43,7 @@ object Updater {
         var link: AdbLink? = null
         try {
             for (t in Rules.targets(Build.VERSION.SDK_INT, app.packageName)) {
-                val r = try { one(app, t, { link ?: openLink(app, manual)?.also { l -> link = l } }, ::say) } catch (e: Exception) {
+                val r = try { one(app, t, manual, { link ?: openLink(app, manual)?.also { l -> link = l } }, ::say) } catch (e: Exception) {
                     "error: ${e.message}"
                 }
                 say("${t.pkg}: $r")
@@ -71,7 +71,7 @@ object Updater {
         return if (l.connect(if (manual) 90 else 30)) l else { l.close(); null }
     }
 
-    private fun one(c: Context, t: Rules.Target, link: () -> AdbLink?, say: (String) -> Unit): String {
+    private fun one(c: Context, t: Rules.Target, manual: Boolean, link: () -> AdbLink?, say: (String) -> Unit): String {
         val pm = c.packageManager
         val mine = installed(pm, t.pkg) ?: return "not installed"
         val json = fetch("https://api.github.com/repos/${t.repo}/releases/latest")
@@ -96,7 +96,17 @@ object Updater {
             }
             if (why.isNotEmpty()) { p.edit().putString("rejected_${t.pkg}", a.digest).apply(); return why }
 
-            val l = link() ?: return "update ${theirs.versionName} ready, but the TV's ADB link is not allowed yet (open TV Updater, press Check now, then Allow on the TV)"
+            val l = if (p.getBoolean("adb_blocked", false)) null else link()
+            if (l == null) {
+                // Fire OS 7.7+ blocks an app's own ADB: Android's installer instead (ConfirmService presses Install)
+                if (Build.VERSION.SDK_INT >= 26 && !p.getBoolean("adb_blocked", false)) p.edit().putBoolean("adb_blocked", true).apply()
+                if (!manual && !ConfirmService.enabled(c))
+                    return "update ${theirs.versionName} ready: open TV Updater and press Check now (or switch on its auto-confirm)"
+                say("${t.pkg}: installing ${theirs.versionName} over ${mine.versionName} with Android's installer")
+                val r = SystemInstall.install(c, file, t.pkg)
+                if (r.isNotEmpty() && r != "cancelled on the TV" && !r.startsWith("nobody")) p.edit().putString("rejected_${t.pkg}", a.digest).apply()
+                return if (r.isEmpty()) "updated to ${theirs.versionName}" else "install failed: $r"
+            }
             say("${t.pkg}: installing ${theirs.versionName} over ${mine.versionName}")
             l.shell("rm -f ${Rules.TMP_APK} ${Rules.TMP_LOG}")
             l.push(file, Rules.TMP_APK)
