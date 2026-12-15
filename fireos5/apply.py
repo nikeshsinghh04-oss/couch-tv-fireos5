@@ -125,6 +125,18 @@ sub_all(r"\.inheritIO\(\)", ".redirectErrorStream(true)", ALL_KTS, "ProcessBuild
 sub_all(r"\b([A-Za-z_][A-Za-z0-9_]*)\.getPendingJob\(([^()]+)\) == null", r"\1.allPendingJobs.none { it.id == \2 }", ALL_KTS,
         "JobScheduler.getPendingJob -> allPendingJobs")
 
+#      ConcurrentHashMap.keys: Kotlin calls Java 8's keySet(): KeySetView, missing on Android 5.1-6
+#      (NoSuchMethodError at run time; Matter.kt `nodes.keys.forEach`). Read the keys through the Map interface.
+for f in ALL_KTS:
+    t = f.read_text()
+    names = set(re.findall(r"\bva[lr] (\w+)(?:\s*:\s*[^=]+)?\s*=\s*(?:java\.util\.concurrent\.)?ConcurrentHashMap<", t))
+    n = 0
+    for name in names:
+        t, k = re.subn(rf"(?<![.\w]){name}\.keys\b", f"java.util.Collections.unmodifiableMap({name}).keys", t)
+        n += k
+    if n:
+        f.write_text(t); log.append(f"{f.relative_to(UP)}: ConcurrentHashMap.keys via Map x{n}")
+
 # 3b. Finding the home's task: RecentTaskInfo.topActivity is Android 6+.
 edit("FireHome.kt", sub(
     r"\b([A-Za-z_.]+\.fo5Service\(android\.app\.ActivityManager::class\.java\))\.appTasks\.firstOrNull \{\s*"
