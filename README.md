@@ -21,6 +21,34 @@ expect, the build fails and the last good release stays.
 | Fire OS 5.2.9.x blocks the accessibility watcher, so after a reboot Amazon's home stayed up until Home was pressed | At start couch-tv looks back once and takes over if Amazon's home is what is in front |
 | Home pressed inside an app: couch-tv moves its task to the front, which Fire OS 5 silently ignores | On Android 5.1 it starts the home normally (on screen in about 2.5 s) |
 
+## TV Updater: updates without a computer, from anywhere
+
+`tv-updater.apk` (in every release, folder `updater/`) is a small app on each Fire TV that keeps
+couch-tv current by itself. Fire OS 5 (Android 5.1) gets this repo's port; newer Fire OS gets the
+official [Seagey/couch-tv](https://github.com/Seagey/couch-tv) release.
+
+- Checks GitHub every 6 hours, and reads `remote/update-now.txt` every 30 minutes.
+- **Update now, from anywhere:** GitHub (app or web) → this repo → Actions → **Update TVs now** →
+  Run workflow. It builds the newest couch-tv for Fire OS 5 first (untick to skip), then changes
+  `remote/update-now.txt`; each TV updates within ~30 min when it is on and online.
+- Nothing installs unless it comes from that repo's GitHub release over HTTPS, matches GitHub's size
+  and SHA-256, is the same app with a higher versionCode, and is signed by the installed key (or, on
+  Android 9+, a key whose rotation history includes it). Settings are kept (update in place).
+- Installs only while couch-tv's home is on screen, never over a show.
+- Fire OS 7.7+ and 5.2.9.5 block an app's own ADB (Amazon's fix for CVE-2024-27350), so the
+  install goes through Android's installer. On Fire OS 7 the optional **ConfirmService**
+  (accessibility, limited to the system installer and a 5-minute window after its own session)
+  presses Install, so it is hands-free. Fire OS 5 does not let it be switched on: there the install
+  screen appears on the couch-tv home and needs one OK press.
+- Set up once from a computer (`adb`): install `tv-updater.apk`, then
+  - Fire OS 7: `appops set dev.nik.tvupdater REQUEST_INSTALL_PACKAGES allow`,
+    `appops set dev.nik.tvupdater GET_USAGE_STATS allow`, and add
+    `dev.nik.tvupdater/dev.nik.tvupdater.ConfirmService` to `enabled_accessibility_services`
+    (keep couch-tv's WatchService in the list).
+  - Fire OS 5: `settings put secure install_non_market_apps 1`,
+    `appops set dev.nik.tvupdater GET_USAGE_STATS allow`.
+- Open **TV Updater** on the TV to see what it did, or press **Check now**.
+
 ## Install / update / undo (from a Mac on the same Wi-Fi)
 
 On the TV: Settings → My Fire TV → Developer Options → **ADB Debugging ON**.
