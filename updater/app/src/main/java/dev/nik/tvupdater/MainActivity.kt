@@ -26,7 +26,7 @@ class MainActivity : Activity() {
             textSize = 26f; setTextColor(Color.WHITE)
         }
         val help = TextView(this).apply {
-            text = "Keeps couch-tv up to date from GitHub on its own: checks every 6 hours, or within 30 minutes " +
+            text = "Keeps couch-tv up to date from GitHub on its own: checks every 6 hours, or within about 20 to 30 minutes " +
                 "after \"Update TVs now\" is run on GitHub. Updates keep your couch-tv settings."
             textSize = 16f; setTextColor(Color.LTGRAY); setPadding(0, pad / 3, 0, pad / 2)
         }

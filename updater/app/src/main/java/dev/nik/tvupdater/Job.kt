@@ -35,13 +35,13 @@ class UpdateJob : JobService() {
         fun schedule(c: Context) {
             val js = c.getSystemService(Context.JOB_SCHEDULER_SERVICE) as JobScheduler
             val cn = ComponentName(c, UpdateJob::class.java)
-            if (js.allPendingJobs.none { it.id == PERIODIC }) {
-                js.schedule(JobInfo.Builder(PERIODIC, cn)
-                    .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
-                    .setPeriodic(Rules.POLL_MS)
-                    .setPersisted(true)
-                    .build())
-            }
+            val b = JobInfo.Builder(PERIODIC, cn)
+                .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+                .setPersisted(true)
+            // Android 7+ runs a periodic job anywhere in [interval, interval + flex]: 15 min + 5 min flex keeps a
+            // remote trigger under ~20 min. Android 5.1/6 run it once per interval.
+            if (android.os.Build.VERSION.SDK_INT >= 24) b.setPeriodic(15 * 60_000L, 5 * 60_000L) else b.setPeriodic(Rules.POLL_MS)
+            js.schedule(b.build())   // replaces the job with the same id, so new timings apply after an update
         }
 
         /** Once, soon: after a restart or an update of this app. */
