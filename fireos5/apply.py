@@ -87,8 +87,9 @@ for pat, repl, what in checks:
         sys.exit(f"apply.py: '{what}' found nothing; upstream moved, update the patch")
 
 # 3a. Any other ConnectivityManager.activeNetwork (Android 6+), e.g. ConnectCheck (0.13.2x+). Soft: may be 0.
-sub_all(r"\b([A-Za-z_][A-Za-z0-9_]*)\.activeNetwork\b(?!Info)", r"Fo5.activeNetwork(\1)", kts,
-        "activeNetwork -> Fo5.activeNetwork")
+#     Covers sub-packages too (matter/Discovery.kt), so the call is fully qualified.
+sub_all(r"\b([A-Za-z_][A-Za-z0-9_]*)\.activeNetwork\b(?!Info)", r"dev.couchtv.ontv.Fo5.activeNetwork(\1)",
+        [k for k in sorted(SRC.rglob("*.kt")) if k.name != "Fo5Compat.kt"], "activeNetwork -> Fo5.activeNetwork")
 
 # 3b. Finding the home's task: RecentTaskInfo.topActivity is Android 6+.
 edit("FireHome.kt", sub(
