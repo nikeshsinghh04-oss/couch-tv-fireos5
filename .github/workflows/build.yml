@@ -65,15 +65,23 @@ jobs:
           V=$(grep -oE 'versionName = "[^"]+"' upstream/on-tv/android/app/build.gradle.kts | cut -d'"' -f2)
           echo "UP_VER=$V" >> "$GITHUB_ENV"
           echo "Upstream $V at $(git -C upstream rev-parse --short HEAD)"
-          echo "BUILD_KEY=up-$(git -C upstream rev-parse --short HEAD)-fork-$(git rev-parse --short HEAD)" >> "$GITHUB_ENV"
+          # what each APK is built from: couch-tv = upstream + fireos5/, TV Updater = updater/ (tree hashes, no history needed)
+          echo "PORT_KEY=port-$(git -C upstream rev-parse --short HEAD)-$(git rev-parse --short HEAD:fireos5)" >> "$GITHUB_ENV"
+          echo "UPD_KEY=updater-$(git rev-parse --short HEAD:updater)" >> "$GITHUB_ENV"
 
       - name: Skip if this exact build is already released
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "${{ github.event.inputs.force }}" != true ] && gh release view "v${UP_VER}" --json body -q .body 2>/dev/null | grep -qF "$BUILD_KEY"; then
-            echo "v${UP_VER} already built from $BUILD_KEY: nothing to do"; echo "SKIP=1" >> "$GITHUB_ENV"
-          fi
+          BODY=$(gh release view "v${UP_VER}" --json body -q .body 2>/dev/null || true)
+          F="${{ github.event.inputs.force }}"
+          NEED_PORT=1; NEED_UPD=1
+          [ "$F" != true ] && printf '%s' "$BODY" | grep -qF "$PORT_KEY" && NEED_PORT=0
+          [ "$F" != true ] && printf '%s' "$BODY" | grep -qF "$UPD_KEY" && NEED_UPD=0
+          echo "NEED_PORT=$NEED_PORT" >> "$GITHUB_ENV"; echo "NEED_UPD=$NEED_UPD" >> "$GITHUB_ENV"
+          echo "couch-tv needs a new build: $NEED_PORT | TV Updater: $NEED_UPD"
+          # nothing new: no rebuild, so the TVs are not offered the same version again
+          [ $NEED_PORT = 0 ] && [ $NEED_UPD = 0 ] && echo "SKIP=1" >> "$GITHUB_ENV" || true
 
       - name: Fork versionCode (always above the installed build, so updates install)
         if: env.SKIP != '1'
@@ -193,10 +201,12 @@ jobs:
             echo
             echo '```'; cat badging.txt signer.txt apk.sha256; echo '```'
             echo
-            echo "build: ${BUILD_KEY}"
+            echo "build: ${PORT_KEY} ${UPD_KEY}"
           } > notes.md
           if gh release view "$TAG" > /dev/null 2>&1; then
-            gh release upload "$TAG" dist/couch-tv-ontv-watch.apk dist/tv-updater.apk --clobber
+            UP=""; [ "$NEED_PORT" = 1 ] && UP="dist/couch-tv-ontv-watch.apk"; [ "$NEED_UPD" = 1 ] && UP="$UP dist/tv-updater.apk"
+            # only what changed is replaced, so a TV is offered an update only when its app really changed
+            gh release upload "$TAG" $UP --clobber
             gh release edit "$TAG" --notes-file notes.md
           else
             gh release create "$TAG" dist/couch-tv-ontv-watch.apk dist/tv-updater.apk --latest --title "couch-tv ${UP_VER} for Fire OS 5" --notes-file notes.md
