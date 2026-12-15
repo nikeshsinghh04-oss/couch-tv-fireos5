@@ -61,7 +61,7 @@ kts = sorted(SRC.glob("*.kt"))
 edit(APP / "build.gradle.kts", sub(r"minSdk = 23\b.*", "minSdk = 22          // couch-tv-fireos5: Android 5.1 (Fire OS 5)"), "minSdk 23 -> 22")
 edit(APP / "build.gradle.kts", sub(r"(\n    compileOptions \{)",
      "\n    // couch-tv-fireos5: any API newer than Fire OS 5 that is not version-guarded fails the build\n"
-     "    lint { checkOnly += setOf(\"NewApi\"); abortOnError = true; checkReleaseBuilds = false }\\1"),
+     "    lint { checkOnly += setOf(\"NewApi\"); abortOnError = true; checkReleaseBuilds = false; textReport = true; textOutput = file(\"stdout\") }\\1"),
      "lint NewApi as error")
 
 # 2. The compatibility layer and the current root certificates.
@@ -90,6 +90,10 @@ for pat, repl, what in checks:
 #     Covers sub-packages too (matter/Discovery.kt), so the call is fully qualified.
 sub_all(r"\b([A-Za-z_][A-Za-z0-9_]*)\.activeNetwork\b(?!Info)", r"dev.couchtv.ontv.Fo5.activeNetwork(\1)",
         [k for k in sorted(SRC.rglob("*.kt")) if k.name != "Fo5Compat.kt"], "activeNetwork -> Fo5.activeNetwork")
+
+# 3a'. Bare checkSelfPermission(...) inside an Activity (FixItActivity, SetupActivity: 0.13.2x+). Soft.
+sub_all(r"(?<![.\w])checkSelfPermission\(", "fo5CheckSelfPermission(",
+        [k for k in sorted(SRC.rglob("*.kt")) if k.name != "Fo5Compat.kt"], "bare checkSelfPermission -> fo5CheckSelfPermission")
 
 # 3b. Finding the home's task: RecentTaskInfo.topActivity is Android 6+.
 edit("FireHome.kt", sub(
