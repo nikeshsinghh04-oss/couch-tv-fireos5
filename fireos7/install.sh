@@ -255,6 +255,14 @@ do_undo() {
   if [ $UNINSTALL = 1 ] || [ -z "$(state_get had_pkg)" ]; then log "Uninstall couch-tv: $(A uninstall $PKG)"; fi
   Sh 'input keyevent KEYCODE_HOME' >/dev/null
   rm -f "$STATE"
+  # TV Updater (added 2026-12-15): remove it and what it was given
+  log "Remove TV Updater: $(A uninstall dev.nik.tvupdater)"
+  cur=$(Sh 'settings get secure enabled_accessibility_services')
+  rest=$(printf '%s' "$cur" | tr ':' '\n' | grep -v -e '^dev.nik.tvupdater/' -e '^null$' -e '^$' | paste -sd: -)
+  if [ "$rest" != "$cur" ]; then
+    if [ -n "$rest" ]; then Sh "settings put secure enabled_accessibility_services $rest" >/dev/null
+    else Sh 'settings delete secure enabled_accessibility_services' >/dev/null; fi
+  fi
   ok "Done: Amazon's home screen is back exactly as before."
 }
 
