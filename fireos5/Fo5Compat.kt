@@ -44,6 +44,19 @@ object Fo5 {
         }.getOrNull()
     }
 
+    /** ConnectivityManager.activeNetwork is Android 6+; on 5.1 the connected network of the active type. */
+    fun activeNetwork(cm: ConnectivityManager): android.net.Network? {
+        if (Build.VERSION.SDK_INT >= 23) return cm.activeNetwork
+        return runCatching {
+            @Suppress("DEPRECATION") val active = cm.activeNetworkInfo ?: return null
+            @Suppress("DEPRECATION")
+            cm.allNetworks.firstOrNull { n ->
+                val i = cm.getNetworkInfo(n)
+                i != null && i.type == active.type && i.isConnected
+            }
+        }.getOrNull()
+    }
+
     /**
      * The app's own task whose top screen is [topClass]. RecentTaskInfo.topActivity is Android 6+;
      * on 5.1 read the top screen from getRunningTasks (still allowed for the app's own tasks) and
