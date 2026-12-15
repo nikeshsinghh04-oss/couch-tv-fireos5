@@ -44,6 +44,12 @@ object Fo5 {
         }.getOrNull()
     }
 
+    /** For code in other packages (the shared Home Assistant code): same as Context.fo5Service. */
+    fun <T> service(c: Context, cls: Class<T>): T = c.fo5Service(cls)
+
+    /** For code in other packages: same as Context.fo5CheckSelfPermission. */
+    fun checkSelfPermission(c: Context, permission: String): Int = c.fo5CheckSelfPermission(permission)
+
     /** ConnectivityManager.activeNetwork is Android 6+; on 5.1 the connected network of the active type. */
     fun activeNetwork(cm: ConnectivityManager): android.net.Network? {
         if (Build.VERSION.SDK_INT >= 23) return cm.activeNetwork

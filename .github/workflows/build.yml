@@ -112,7 +112,9 @@ jobs:
 
       - name: Android 5.1 API check (lint NewApi)
         if: env.SKIP != '1'
-        run: upstream/tv-home/android/gradlew -p upstream/on-tv/android --no-daemon lintGithubDebug
+        run: |
+          upstream/tv-home/android/gradlew -p upstream/on-tv/android --no-daemon lintGithubDebug || {
+            echo "---- full lint report ----"; cat upstream/on-tv/android/app/build/reports/lint-results-githubDebug.txt; exit 1; }
 
       - name: Upstream unit tests
         if: env.SKIP != '1'
