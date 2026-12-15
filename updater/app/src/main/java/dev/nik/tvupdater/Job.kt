@@ -14,6 +14,11 @@ class UpdateJob : JobService() {
     @Volatile private var worker: Thread? = null
 
     override fun onStartJob(params: JobParameters): Boolean {
+        if (android.os.Build.VERSION.SDK_INT < 23) {
+            // Android 5.1 stops a job after 60 s; a download takes minutes on a Fire TV Stick 2nd gen
+            startService(Intent(this, WorkService::class.java))
+            return false
+        }
         worker = Thread {
             runCatching { Updater.run(applicationContext, false) }
             jobFinished(params, false)
@@ -57,5 +62,22 @@ class BootReceiver : BroadcastReceiver() {
         if (i.action != Intent.ACTION_BOOT_COMPLETED && i.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
         UpdateJob.schedule(c)
         UpdateJob.soon(c)
+    }
+}
+
+/** Android 5.1 only: runs one Updater pass outside the job's 60 s limit, then stops. */
+class WorkService : android.app.Service() {
+    @Volatile private var busy = false
+    override fun onBind(i: Intent?) = null
+    override fun onStartCommand(i: Intent?, flags: Int, startId: Int): Int {
+        if (!busy) {
+            busy = true
+            Thread {
+                runCatching { Updater.run(applicationContext, false) }
+                busy = false
+                stopSelf()
+            }.start()
+        }
+        return START_NOT_STICKY
     }
 }
