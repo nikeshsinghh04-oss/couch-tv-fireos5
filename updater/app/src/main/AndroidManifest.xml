@@ -4,6 +4,7 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" xmlns:tools="http://schemas.android.com/tools" tools:ignore="ProtectedPermissions" />
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
 
@@ -34,6 +35,7 @@
             </intent-filter>
         </receiver>
         <receiver android:name=".InstallResult" android:exported="false" />
+        <service android:name=".WorkService" android:exported="false" />
 
         <service android:name=".ConfirmService"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"

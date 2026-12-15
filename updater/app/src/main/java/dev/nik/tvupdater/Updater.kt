@@ -37,7 +37,8 @@ object Updater {
         val trig = runCatching { Rules.trigger(fetch(Rules.TRIGGER_URL)) }.getOrElse { say("trigger: ${it.message}"); null }
         val changed = trig != null && trig.isNotEmpty() && trig != p.getString("trigger", null)
         val now = System.currentTimeMillis()
-        if (!Rules.due(manual, changed, now, p.getLong("checked", 0L))) return "not due"
+        val pendingHome = p.getBoolean("pending", false) && homeInFront(app)
+        if (!Rules.due(manual, changed || pendingHome, now, p.getLong("checked", 0L))) return "not due"
         say(if (manual) "check (pressed)" else if (changed) "check (remote trigger: $trig)" else "check (regular)")
 
         var link: AdbLink? = null
@@ -100,10 +101,15 @@ object Updater {
             if (l == null) {
                 // Fire OS 7.7+ blocks an app's own ADB: Android's installer instead (ConfirmService presses Install)
                 if (Build.VERSION.SDK_INT >= 26 && !p.getBoolean("adb_blocked", false)) p.edit().putBoolean("adb_blocked", true).apply()
-                if (!manual && !ConfirmService.enabled(c))
-                    return "update ${theirs.versionName} ready: open TV Updater and press Check now (or switch on its auto-confirm)"
+                if (!manual && !homeInFront(c)) {
+                    // the install screen only ever appears while couch-tv's home is in front, never over a show
+                    p.edit().putBoolean("pending", true).apply()
+                    return "update ${theirs.versionName} ready: it installs when the couch-tv home is next on screen" +
+                        if (ConfirmService.enabled(c)) "" else " (press OK once)"
+                }
                 say("${t.pkg}: installing ${theirs.versionName} over ${mine.versionName} with Android's installer")
                 val r = SystemInstall.install(c, file, t.pkg)
+                p.edit().putBoolean("pending", false).apply()
                 if (r.isNotEmpty() && r != "cancelled on the TV" && !r.startsWith("nobody")) p.edit().putString("rejected_${t.pkg}", a.digest).apply()
                 return if (r.isEmpty()) "updated to ${theirs.versionName}" else "install failed: $r"
             }
@@ -127,6 +133,21 @@ object Updater {
             file.delete()
         }
     }
+
+    /** Was couch-tv the last app in front (usage stats, granted from a computer)? false when unknown. */
+    fun homeInFront(c: Context): Boolean = try {
+        val usm = c.getSystemService("usagestats") as android.app.usage.UsageStatsManager
+        val now = System.currentTimeMillis()
+        val ev = usm.queryEvents(now - 6 * 60 * 60_000L, now)
+        val e = android.app.usage.UsageEvents.Event()
+        var last = ""
+        while (ev.hasNextEvent()) {
+            ev.getNextEvent(e)
+            @Suppress("DEPRECATION")
+            if (e.eventType == android.app.usage.UsageEvents.Event.MOVE_TO_FOREGROUND) last = e.packageName ?: ""
+        }
+        last == Rules.COUCHTV
+    } catch (e: Exception) { false }
 
     // ------------------------------------------------------------------ packages
 
