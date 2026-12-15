@@ -110,6 +110,21 @@ sub_all(r"(?<![.\w])checkSelfPermission\(", "dev.couchtv.ontv.Fo5.checkSelfPermi
 sub_all(r"\b([A-Za-z_][A-Za-z0-9_.]*)\.checkSelfPermission\(", r"dev.couchtv.ontv.Fo5.checkSelfPermission(\1, ", shared_kts,
         "shared: checkSelfPermission")
 
+# 3a'''. Java/Android calls newer than 5.1 in upstream code from 0.13.2x on (all soft: 0 once upstream changes).
+ALL_KTS = [k for k in sorted(SRC.rglob("*.kt")) if k.name != "Fo5Compat.kt"] + shared_kts
+#      ConcurrentHashMap.newKeySet is Android 7 (Matter.kt, HomeAssistant.kt): the classic equivalent.
+sub_all(r"\bConcurrentHashMap\.newKeySet<([^>()]+)>\(\)",
+        r"java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap<\1, Boolean>())", ALL_KTS,
+        "ConcurrentHashMap.newKeySet<T>() -> Collections.newSetFromMap")
+sub_all(r"\bConcurrentHashMap\.newKeySet\(\)",
+        r"java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap())", ALL_KTS,
+        "ConcurrentHashMap.newKeySet() -> Collections.newSetFromMap")
+#      ProcessBuilder.inheritIO is Android 8 (KeyPump.kt fallback for `input keyevent`; tiny output).
+sub_all(r"\.inheritIO\(\)", ".redirectErrorStream(true)", ALL_KTS, "ProcessBuilder.inheritIO -> redirectErrorStream")
+#      JobScheduler.getPendingJob is Android 7 (SelfRepair.kt).
+sub_all(r"\b([A-Za-z_][A-Za-z0-9_]*)\.getPendingJob\(([^()]+)\) == null", r"\1.allPendingJobs.none { it.id == \2 }", ALL_KTS,
+        "JobScheduler.getPendingJob -> allPendingJobs")
+
 # 3b. Finding the home's task: RecentTaskInfo.topActivity is Android 6+.
 edit("FireHome.kt", sub(
     r"\b([A-Za-z_.]+\.fo5Service\(android\.app\.ActivityManager::class\.java\))\.appTasks\.firstOrNull \{\s*"
