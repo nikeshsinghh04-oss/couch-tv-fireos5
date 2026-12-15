@@ -1,0 +1,49 @@
+name: Update TVs now
+
+# Tap "Run workflow" here (works from the GitHub phone app, from anywhere). Both Fire TVs read
+# remote/update-now.txt every 30 minutes; when it changes, their TV Updater checks GitHub at once and
+# installs any newer couch-tv (Fire OS 5: this repo's port, Fire OS 7: the official release).
+# "build_first" first builds the newest couch-tv for Fire OS 5, then triggers the TVs.
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_first:
+        description: "Build the newest couch-tv for Fire OS 5 first"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: update-tvs
+  cancel-in-progress: false
+
+jobs:
+  trigger:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build first (waits for it)
+        if: inputs.build_first
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run build.yml -R "$GITHUB_REPOSITORY" --ref main
+          sleep 15
+          RUN=$(gh run list -R "$GITHUB_REPOSITORY" --workflow build.yml --limit 1 --json databaseId -q '.[0].databaseId')
+          gh run watch "$RUN" -R "$GITHUB_REPOSITORY" --exit-status --interval 30
+
+      - name: Tell the TVs
+        run: |
+          echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) run ${GITHUB_RUN_ID} by ${GITHUB_ACTOR}" > remote/update-now.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add remote/update-now.txt
+          git commit -m "Update TVs now ($(date -u +%F))"
+          git push
+          echo "Done. Both TVs update within about 30 minutes (when they are on and online)." >> "$GITHUB_STEP_SUMMARY"
