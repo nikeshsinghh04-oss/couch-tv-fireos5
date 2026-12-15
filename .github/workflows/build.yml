@@ -128,8 +128,18 @@ jobs:
           retry upstream/tv-home/android/gradlew -p upstream/on-tv/android --no-daemon lintGithubDebug || {
             echo "---- full lint report ----"; cat upstream/on-tv/android/app/build/reports/lint-results-githubDebug.txt; exit 1; }
 
+      - name: Robolectric runtime cache
+        if: env.SKIP != '1'
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-android-all-v1
+
       - name: Upstream unit tests
         if: env.SKIP != '1'
+        env:
+          # Robolectric fetches its Android runtime itself; Maven Central 429s runners, Google's mirror does not
+          JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://maven-central.storage-download.googleapis.com/maven2
         run: |
           retry upstream/tv-home/android/gradlew -p upstream/on-tv/android --no-daemon -q testGithubDebugUnitTest || {
             echo "---- failing tests ----"
