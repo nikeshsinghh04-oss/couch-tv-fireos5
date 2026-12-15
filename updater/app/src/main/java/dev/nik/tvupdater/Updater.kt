@@ -82,6 +82,23 @@ object Updater {
         if (a.digest == sha256(File(mine.applicationInfo!!.sourceDir))) return "up to date (${mine.versionName}, ${a.tag})"
         if (a.digest == p.getString("rejected_${t.pkg}", "")) return "already checked ${a.tag}: not installable here"
 
+        if (!manual && p.getBoolean("adb_blocked", false)) {
+            val auto = ConfirmService.enabled(c)
+            val age = homeAge(c)
+            val pw = c.getSystemService(Context.POWER_SERVICE) as android.os.PowerManager
+            val why = when {
+                age == null -> "when the couch-tv home is next on screen"          // never over a show
+                !pw.isInteractive -> "when the TV is next on"                       // never wake a TV in standby
+                !auto && age > 10 * 60_000L -> "next time someone uses the TV (press OK once)"   // nobody there to press OK
+                !auto && System.currentTimeMillis() < p.getLong("nag_until", 0L) -> "later (the last install screen was not answered)"
+                else -> ""
+            }
+            if (why.isNotEmpty()) {
+                p.edit().putBoolean("pending", true).apply()
+                return "update ${a.tag} ready: it installs $why"
+            }
+        }
+
         val dir = File(c.cacheDir, "dl").apply { mkdirs() }
         val file = File(dir, t.asset)
         try {
@@ -101,23 +118,15 @@ object Updater {
             val l = if (p.getBoolean("adb_blocked", false)) null else link()
             if (l == null) {
                 // Fire OS 7.7+ blocks an app's own ADB: Android's installer instead (ConfirmService presses Install)
-                if (Build.VERSION.SDK_INT >= 26 && !p.getBoolean("adb_blocked", false)) p.edit().putBoolean("adb_blocked", true).apply()
+                val wasBlocked = p.getBoolean("adb_blocked", false)
+                p.edit().putBoolean("adb_blocked", true).apply()
+                // first time ADB turned out blocked: the screen-and-show checks above were skipped, so wait a poll
+                if (!manual && !wasBlocked) { p.edit().putBoolean("pending", true).apply(); return "update ${theirs.versionName} ready: installs at the next check" }
+                say("${t.pkg}: installing ${theirs.versionName} over ${mine.versionName} with Android's installer")
                 if (!manual) {
-                    val auto = ConfirmService.enabled(c)
-                    val age = homeAge(c)
+                    // a screensaver would hide Android's install screen (16:50 on the Fire TV Lite): end it first.
+                    // Only reached when the screen is already on (checked above), so a TV in standby is never woken.
                     val pw = c.getSystemService(Context.POWER_SERVICE) as android.os.PowerManager
-                    val why = when {
-                        age == null -> "when the couch-tv home is next on screen"          // never over a show
-                        !pw.isInteractive -> "when the TV is next on"                       // never wake a TV in standby
-                        !auto && age > 10 * 60_000L -> "next time someone uses the TV (press OK once)"   // nobody there to press OK
-                        !auto && System.currentTimeMillis() < p.getLong("nag_until", 0L) -> "later (the last install screen was not answered)"
-                        else -> ""
-                    }
-                    if (why.isNotEmpty()) {
-                        p.edit().putBoolean("pending", true).apply()
-                        return "update ${theirs.versionName} ready: it installs $why"
-                    }
-                    // a screensaver would hide Android's install screen (16:50 on the Fire TV Lite): end it first
                     @Suppress("DEPRECATION")
                     runCatching {
                         pw.newWakeLock(android.os.PowerManager.SCREEN_BRIGHT_WAKE_LOCK or android.os.PowerManager.ACQUIRE_CAUSES_WAKEUP, "tvupdater:install")
@@ -125,7 +134,6 @@ object Updater {
                     }
                     Thread.sleep(1500)
                 }
-                say("${t.pkg}: installing ${theirs.versionName} over ${mine.versionName} with Android's installer")
                 val r = SystemInstall.install(c, file, t.pkg)
                 p.edit().putBoolean("pending", r.isNotEmpty()).apply()
                 if (r.startsWith("nobody") && !manual) p.edit().putLong("nag_until", System.currentTimeMillis() + 6 * 60 * 60_000L).apply()
