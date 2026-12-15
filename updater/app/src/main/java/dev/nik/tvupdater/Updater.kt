@@ -34,7 +34,8 @@ object Updater {
         val log = StringBuilder()
         fun say(s: String) { Log.i(TAG, s); log.append(stamp()).append(' ').append(s).append('\n') }
 
-        val trig = runCatching { Rules.trigger(fetch(Rules.TRIGGER_URL)) }.getOrElse { say("trigger: ${it.message}"); null }
+        val trig = runCatching { Rules.trigger(fetch(Rules.TRIGGER_URL, raw = true)) }.getOrElse { say("trigger: ${it.message}"); null }
+        Log.i(TAG, "poll: trigger=$trig seen=${p.getString("trigger", null)} manual=$manual")
         val changed = trig != null && trig.isNotEmpty() && trig != p.getString("trigger", null)
         val now = System.currentTimeMillis()
         val pendingHome = p.getBoolean("pending", false) && homeInFront(app)
@@ -177,8 +178,8 @@ object Updater {
 
     // ------------------------------------------------------------------ network (GitHub only)
 
-    fun fetch(url: String): String {
-        val c = connect(url, json = true)
+    fun fetch(url: String, raw: Boolean = false): String {
+        val c = connect(url, json = !raw, raw = raw)
         try {
             if (c.responseCode != 200) throw IOException("HTTP ${c.responseCode} from ${URL(url).host}")
             return c.inputStream.bufferedReader().use { it.readText().take(2_000_000) }
@@ -202,7 +203,7 @@ object Updater {
     }
 
     /** Follows redirects by hand so every hop stays on GitHub over HTTPS. */
-    private fun connect(start: String, json: Boolean): HttpURLConnection {
+    private fun connect(start: String, json: Boolean, raw: Boolean = false): HttpURLConnection {
         var url = URL(start)
         repeat(5) {
             if (url.protocol != "https" || !Rules.gitHubHost(url.host)) throw IOException("refused host ${url.host}")
@@ -212,6 +213,8 @@ object Updater {
             c.readTimeout = 30_000
             c.setRequestProperty("User-Agent", "tv-updater")
             if (json) c.setRequestProperty("Accept", "application/vnd.github+json")
+            if (raw) c.setRequestProperty("Accept", "application/vnd.github.raw")
+            c.useCaches = false
             val code = c.responseCode
             if (code in 300..399) {
                 val loc = c.getHeaderField("Location") ?: throw IOException("redirect without Location")

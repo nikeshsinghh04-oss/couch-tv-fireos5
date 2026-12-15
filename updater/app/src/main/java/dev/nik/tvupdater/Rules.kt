@@ -24,7 +24,8 @@ object Rules {
     const val SELF_ASSET = "tv-updater.apk"
 
     /** Remote trigger: change this file's text (Actions, "Update TVs now") and every TV updates within ~30 min. */
-    const val TRIGGER_URL = "https://raw.githubusercontent.com/$FORK/main/remote/update-now.txt"
+    // GitHub's API (fresh within a minute), not raw.githubusercontent.com, whose CDN can serve an old copy
+    const val TRIGGER_URL = "https://api.github.com/repos/$FORK/contents/remote/update-now.txt?ref=main"
 
     const val POLL_MS = 30 * 60 * 1000L          // how often the trigger file is read
     const val CHECK_MS = 6 * 60 * 60 * 1000L     // how often releases are checked without a trigger
