@@ -130,7 +130,17 @@ jobs:
 
       - name: Upstream unit tests
         if: env.SKIP != '1'
-        run: retry upstream/tv-home/android/gradlew -p upstream/on-tv/android --no-daemon -q testGithubDebugUnitTest
+        run: |
+          retry upstream/tv-home/android/gradlew -p upstream/on-tv/android --no-daemon -q testGithubDebugUnitTest || {
+            echo "---- failing tests ----"
+            grep -l "<failure" upstream/on-tv/android/app/build/test-results/testGithubDebugUnitTest/*.xml | while read f; do
+              python3 - "$f" <<'PY'
+          import sys, xml.etree.ElementTree as E
+          for tc in E.parse(sys.argv[1]).getroot().iter("testcase"):
+              for fl in tc.findall("failure"):
+                  print("FAILED", tc.get("classname"), tc.get("name"), "::", (fl.get("message") or "")[:300].replace("\n", " "))
+          PY
+            done; exit 1; }
 
       - name: Build the Fire TV APK
         if: env.SKIP != '1'
