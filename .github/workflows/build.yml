@@ -13,13 +13,21 @@ on:
       - "fireos5/emu-*.sh"
       - ".github/workflows/test.yml"
       - "README.md"
+      - "remote/**"
+      - ".github/workflows/update-tvs.yml"
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       upstream_ref:
         description: "couch-tv ref to build: 'release' = newest official release, or a tag/branch/commit"
         default: release
+      force:
+        description: "Build and release even if this exact build is already released"
+        type: boolean
+        default: false
   schedule:
-    - cron: "17 22 * * 6"   # Sundays 03:47 India time
+    - cron: "17 22 * * *"   # every day 03:47 India time (couch-tv releases often)
 
 permissions:
   contents: write
@@ -50,27 +58,51 @@ jobs:
           V=$(grep -oE 'versionName = "[^"]+"' upstream/on-tv/android/app/build.gradle.kts | cut -d'"' -f2)
           echo "UP_VER=$V" >> "$GITHUB_ENV"
           echo "Upstream $V at $(git -C upstream rev-parse --short HEAD)"
+          echo "BUILD_KEY=up-$(git -C upstream rev-parse --short HEAD)-fork-$(git rev-parse --short HEAD)" >> "$GITHUB_ENV"
+
+      - name: Skip if this exact build is already released
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event.inputs.force }}" != true ] && gh release view "v${UP_VER}" --json body -q .body 2>/dev/null | grep -qF "$BUILD_KEY"; then
+            echo "v${UP_VER} already built from $BUILD_KEY: nothing to do"; echo "SKIP=1" >> "$GITHUB_ENV"
+          fi
+
+      - name: Fork versionCode (always above the installed build, so updates install)
+        if: env.SKIP != '1'
+        run: |
+          F=upstream/on-tv/android/app/build.gradle.kts
+          UPC=$(grep -oE '^\s+versionCode = [0-9]+' "$F" | head -1 | grep -oE '[0-9]+')
+          NEW=$(( UPC * 10000 + GITHUB_RUN_NUMBER % 10000 ))
+          sed -i -E "0,/^(\s+)versionCode = [0-9]+/s//\1versionCode = $NEW/" "$F"
+          grep -m1 -E '^\s+versionCode' "$F"
 
       - name: Apply the Fire OS 5 port
+        if: env.SKIP != '1'
         run: python3 fireos5/apply.py upstream "${{ github.repository }}"
 
       - uses: actions/setup-java@v4
+        if: env.SKIP != '1'
         with:
           distribution: temurin
           java-version: "21"
 
       - uses: actions/setup-node@v4
+        if: env.SKIP != '1'
         with:
           node-version: "20"
 
       - name: Android platform 34
+        if: env.SKIP != '1'
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0" > /dev/null
 
       - name: Phone remote (web app the TV serves to your phone)
+        if: env.SKIP != '1'
         working-directory: upstream/remote
         run: npm ci --no-audit --no-fund --loglevel=error && npm run build --silent
 
       - name: Signing key
+        if: env.SKIP != '1'
         env:
           FO5_KEYSTORE: ${{ secrets.FO5_KEYSTORE }}
         run: |
@@ -79,27 +111,43 @@ jobs:
           echo "COUCHTV_KEYSTORE=$RUNNER_TEMP/fo5.keystore" >> "$GITHUB_ENV"
 
       - name: Android 5.1 API check (lint NewApi)
-        run: upstream/tv-home/android/gradlew -p upstream/on-tv/android --no-daemon lintDebug
+        if: env.SKIP != '1'
+        run: |
+          upstream/tv-home/android/gradlew -p upstream/on-tv/android --no-daemon lintGithubDebug || {
+            echo "---- full lint report ----"; cat upstream/on-tv/android/app/build/reports/lint-results-githubDebug.txt; exit 1; }
 
       - name: Upstream unit tests
-        run: upstream/tv-home/android/gradlew -p upstream/on-tv/android --no-daemon -q testDebugUnitTest
+        if: env.SKIP != '1'
+        run: upstream/tv-home/android/gradlew -p upstream/on-tv/android --no-daemon -q testGithubDebugUnitTest
 
       - name: Build the Fire TV APK
+        if: env.SKIP != '1'
         run: |
-          upstream/tv-home/android/gradlew -p upstream/on-tv/android --no-daemon -q assembleWatch
+          upstream/tv-home/android/gradlew -p upstream/on-tv/android --no-daemon -q assembleGithubWatch
           mkdir -p dist
-          cp upstream/on-tv/android/app/build/outputs/apk/watch/app-watch.apk dist/couch-tv-ontv-watch.apk
+          cp upstream/on-tv/android/app/build/outputs/apk/github/watch/app-github-watch.apk dist/couch-tv-ontv-watch.apk
+
+      - name: TV Updater (tests, Android 5.1 API check, build)
+        if: env.SKIP != '1'
+        run: |
+          upstream/tv-home/android/gradlew -p updater --no-daemon -q testReleaseUnitTest lintDebug assembleRelease
+          cp updater/app/build/outputs/apk/release/app-release.apk dist/tv-updater.apk
 
       - name: Verify the APK targets Fire OS 5
+        if: env.SKIP != '1'
         run: |
           AAPT="$ANDROID_HOME/build-tools/34.0.0/aapt"
           "$AAPT" dump badging dist/couch-tv-ontv-watch.apk | grep -E "^package:|sdkVersion|native-code" | tee badging.txt
           grep -q "sdkVersion:'22'" badging.txt || { echo "::error::minSdk is not 22"; exit 1; }
+          "$ANDROID_HOME/build-tools/34.0.0/aapt" dump badging dist/tv-updater.apk | grep -E "^package:|sdkVersion" | tee -a badging.txt
           "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs dist/couch-tv-ontv-watch.apk | grep -i "SHA-256" | tee signer.txt
-          sha256sum dist/couch-tv-ontv-watch.apk | tee apk.sha256
+          A=$("$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs dist/couch-tv-ontv-watch.apk | grep -i "SHA-256 digest")
+          B=$("$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs dist/tv-updater.apk | grep -i "SHA-256 digest")
+          [ "$A" = "$B" ] || { echo "::error::couch-tv and TV Updater are signed with different keys"; exit 1; }
+          (cd dist && sha256sum couch-tv-ontv-watch.apk tv-updater.apk) | tee apk.sha256
 
       - name: Release
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && env.SKIP != '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -109,13 +157,17 @@ jobs:
             echo
             echo "Install from a computer: \`bash fireos5/install.sh install <apk>\` (see README)."
             echo
+            echo "Also: \`tv-updater.apk\`, the TV Updater (updates couch-tv from GitHub on the TV itself)."
+            echo
             echo '```'; cat badging.txt signer.txt apk.sha256; echo '```'
+            echo
+            echo "build: ${BUILD_KEY}"
           } > notes.md
           if gh release view "$TAG" > /dev/null 2>&1; then
-            gh release upload "$TAG" dist/couch-tv-ontv-watch.apk --clobber
+            gh release upload "$TAG" dist/couch-tv-ontv-watch.apk dist/tv-updater.apk --clobber
             gh release edit "$TAG" --notes-file notes.md
           else
-            gh release create "$TAG" dist/couch-tv-ontv-watch.apk --title "couch-tv ${UP_VER} for Fire OS 5" --notes-file notes.md
+            gh release create "$TAG" dist/couch-tv-ontv-watch.apk dist/tv-updater.apk --latest --title "couch-tv ${UP_VER} for Fire OS 5" --notes-file notes.md
           fi
 
       - uses: actions/upload-artifact@v4
@@ -124,5 +176,5 @@ jobs:
           name: build-reports
           path: |
             dist/*.apk
-            upstream/on-tv/android/app/build/reports/lint-results-debug.*
+            upstream/on-tv/android/app/build/reports/lint-results-githubDebug.*
           if-no-files-found: ignore

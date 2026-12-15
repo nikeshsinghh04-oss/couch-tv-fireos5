@@ -61,7 +61,7 @@ kts = sorted(SRC.glob("*.kt"))
 edit(APP / "build.gradle.kts", sub(r"minSdk = 23\b.*", "minSdk = 22          // couch-tv-fireos5: Android 5.1 (Fire OS 5)"), "minSdk 23 -> 22")
 edit(APP / "build.gradle.kts", sub(r"(\n    compileOptions \{)",
      "\n    // couch-tv-fireos5: any API newer than Fire OS 5 that is not version-guarded fails the build\n"
-     "    lint { checkOnly += setOf(\"NewApi\"); abortOnError = true; checkReleaseBuilds = false }\\1"),
+     "    lint { checkOnly += setOf(\"NewApi\"); abortOnError = true; checkReleaseBuilds = false; textReport = true }\\1"),
      "lint NewApi as error")
 
 # 2. The compatibility layer and the current root certificates.
@@ -85,6 +85,57 @@ checks = [
 for pat, repl, what in checks:
     if sub_all(pat, repl, kts, what) == 0:
         sys.exit(f"apply.py: '{what}' found nothing; upstream moved, update the patch")
+
+# 3a. Any other ConnectivityManager.activeNetwork (Android 6+), e.g. ConnectCheck (0.13.2x+). Soft: may be 0.
+#     Covers sub-packages too (matter/Discovery.kt), so the call is fully qualified.
+sub_all(r"\b([A-Za-z_][A-Za-z0-9_]*)\.activeNetwork\b(?!Info)", r"dev.couchtv.ontv.Fo5.activeNetwork(\1)",
+        [k for k in sorted(SRC.rglob("*.kt")) if k.name != "Fo5Compat.kt"], "activeNetwork -> Fo5.activeNetwork")
+
+# 3a'. Bare checkSelfPermission(...) inside an Activity (FixItActivity, SetupActivity: 0.13.2x+). Soft.
+sub_all(r"(?<![.\w])checkSelfPermission\(", "fo5CheckSelfPermission(",
+        [k for k in sorted(SRC.rglob("*.kt")) if k.name != "Fo5Compat.kt"], "bare checkSelfPermission -> fo5CheckSelfPermission")
+
+# 3a''. The shared Home Assistant code (tv-home/android/shared/java, package app.couchtv.ha) is compiled
+#     into the on-TV app too. Same swaps there, fully qualified (other package). Soft.
+SHARED = UP / "tv-home/android/shared/java"
+shared_kts = sorted(SHARED.rglob("*.kt")) if SHARED.is_dir() else []
+sub_all(r"\b([A-Za-z_][A-Za-z0-9_.]*)\.getSystemService\(((?:[A-Za-z0-9_]+\.)*[A-Za-z0-9_]+)::class\.java\)",
+        r"dev.couchtv.ontv.Fo5.service(\1, \2::class.java)", shared_kts, "shared: getSystemService(Class) -> Fo5.service")
+sub_all(r"\b([A-Za-z_][A-Za-z0-9_]*)\.getLinkProperties\(\1\.activeNetwork\)", r"dev.couchtv.ontv.Fo5.activeLinkProperties(\1)",
+        shared_kts, "shared: activeNetwork -> Fo5.activeLinkProperties")
+sub_all(r"\b([A-Za-z_][A-Za-z0-9_]*)\.activeNetwork\b(?!Info)", r"dev.couchtv.ontv.Fo5.activeNetwork(\1)",
+        shared_kts, "shared: activeNetwork -> Fo5.activeNetwork")
+sub_all(r"(?<![.\w])checkSelfPermission\(", "dev.couchtv.ontv.Fo5.checkSelfPermission(this, ", shared_kts,
+        "shared: bare checkSelfPermission")
+sub_all(r"\b([A-Za-z_][A-Za-z0-9_.]*)\.checkSelfPermission\(", r"dev.couchtv.ontv.Fo5.checkSelfPermission(\1, ", shared_kts,
+        "shared: checkSelfPermission")
+
+# 3a'''. Java/Android calls newer than 5.1 in upstream code from 0.13.2x on (all soft: 0 once upstream changes).
+ALL_KTS = [k for k in sorted(SRC.rglob("*.kt")) if k.name != "Fo5Compat.kt"] + shared_kts
+#      ConcurrentHashMap.newKeySet is Android 7 (Matter.kt, HomeAssistant.kt): the classic equivalent.
+sub_all(r"\bConcurrentHashMap\.newKeySet<([^>()]+)>\(\)",
+        r"java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap<\1, Boolean>())", ALL_KTS,
+        "ConcurrentHashMap.newKeySet<T>() -> Collections.newSetFromMap")
+sub_all(r"\bConcurrentHashMap\.newKeySet\(\)",
+        r"java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap())", ALL_KTS,
+        "ConcurrentHashMap.newKeySet() -> Collections.newSetFromMap")
+#      ProcessBuilder.inheritIO is Android 8 (KeyPump.kt fallback for `input keyevent`; tiny output).
+sub_all(r"\.inheritIO\(\)", ".redirectErrorStream(true)", ALL_KTS, "ProcessBuilder.inheritIO -> redirectErrorStream")
+#      JobScheduler.getPendingJob is Android 7 (SelfRepair.kt).
+sub_all(r"\b([A-Za-z_][A-Za-z0-9_]*)\.getPendingJob\(([^()]+)\) == null", r"\1.allPendingJobs.none { it.id == \2 }", ALL_KTS,
+        "JobScheduler.getPendingJob -> allPendingJobs")
+
+#      ConcurrentHashMap.keys: Kotlin calls Java 8's keySet(): KeySetView, missing on Android 5.1-6
+#      (NoSuchMethodError at run time; Matter.kt `nodes.keys.forEach`). Read the keys through the Map interface.
+for f in ALL_KTS:
+    t = f.read_text()
+    names = set(re.findall(r"\bva[lr] (\w+)(?:\s*:\s*[^=]+)?\s*=\s*(?:java\.util\.concurrent\.)?ConcurrentHashMap<", t))
+    n = 0
+    for name in names:
+        t, k = re.subn(rf"(?<![.\w]){name}\.keys\b", f"java.util.Collections.unmodifiableMap({name}).keys", t)
+        n += k
+    if n:
+        f.write_text(t); log.append(f"{f.relative_to(UP)}: ConcurrentHashMap.keys via Map x{n}")
 
 # 3b. Finding the home's task: RecentTaskInfo.topActivity is Android 6+.
 edit("FireHome.kt", sub(
