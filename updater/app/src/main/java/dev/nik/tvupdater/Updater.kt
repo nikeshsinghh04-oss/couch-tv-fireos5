@@ -102,15 +102,33 @@ object Updater {
             if (l == null) {
                 // Fire OS 7.7+ blocks an app's own ADB: Android's installer instead (ConfirmService presses Install)
                 if (Build.VERSION.SDK_INT >= 26 && !p.getBoolean("adb_blocked", false)) p.edit().putBoolean("adb_blocked", true).apply()
-                if (!manual && !homeInFront(c)) {
-                    // the install screen only ever appears while couch-tv's home is in front, never over a show
-                    p.edit().putBoolean("pending", true).apply()
-                    return "update ${theirs.versionName} ready: it installs when the couch-tv home is next on screen" +
-                        if (ConfirmService.enabled(c)) "" else " (press OK once)"
+                if (!manual) {
+                    val auto = ConfirmService.enabled(c)
+                    val age = homeAge(c)
+                    val pw = c.getSystemService(Context.POWER_SERVICE) as android.os.PowerManager
+                    val why = when {
+                        age == null -> "when the couch-tv home is next on screen"          // never over a show
+                        !pw.isInteractive -> "when the TV is next on"                       // never wake a TV in standby
+                        !auto && age > 10 * 60_000L -> "next time someone uses the TV (press OK once)"   // nobody there to press OK
+                        !auto && System.currentTimeMillis() < p.getLong("nag_until", 0L) -> "later (the last install screen was not answered)"
+                        else -> ""
+                    }
+                    if (why.isNotEmpty()) {
+                        p.edit().putBoolean("pending", true).apply()
+                        return "update ${theirs.versionName} ready: it installs $why"
+                    }
+                    // a screensaver would hide Android's install screen (16:50 on the Fire TV Lite): end it first
+                    @Suppress("DEPRECATION")
+                    runCatching {
+                        pw.newWakeLock(android.os.PowerManager.SCREEN_BRIGHT_WAKE_LOCK or android.os.PowerManager.ACQUIRE_CAUSES_WAKEUP, "tvupdater:install")
+                            .acquire(3000)
+                    }
+                    Thread.sleep(1500)
                 }
                 say("${t.pkg}: installing ${theirs.versionName} over ${mine.versionName} with Android's installer")
                 val r = SystemInstall.install(c, file, t.pkg)
-                p.edit().putBoolean("pending", false).apply()
+                p.edit().putBoolean("pending", r.isNotEmpty()).apply()
+                if (r.startsWith("nobody") && !manual) p.edit().putLong("nag_until", System.currentTimeMillis() + 6 * 60 * 60_000L).apply()
                 if (r.isNotEmpty() && r != "cancelled on the TV" && !r.startsWith("nobody")) p.edit().putString("rejected_${t.pkg}", a.digest).apply()
                 return if (r.isEmpty()) "updated to ${theirs.versionName}" else "install failed: $r"
             }
@@ -134,6 +152,21 @@ object Updater {
             file.delete()
         }
     }
+
+    /** couch-tv is the last app in front: since how many ms (null: another app, or unknown). */
+    fun homeAge(c: Context): Long? = try {
+        val usm = c.getSystemService("usagestats") as android.app.usage.UsageStatsManager
+        val now = System.currentTimeMillis()
+        val ev = usm.queryEvents(now - 6 * 60 * 60_000L, now)
+        val e = android.app.usage.UsageEvents.Event()
+        var last = ""; var at = 0L
+        while (ev.hasNextEvent()) {
+            ev.getNextEvent(e)
+            @Suppress("DEPRECATION")
+            if (e.eventType == android.app.usage.UsageEvents.Event.MOVE_TO_FOREGROUND) { last = e.packageName ?: ""; at = e.timeStamp }
+        }
+        if (last == Rules.COUCHTV) (now - at).coerceAtLeast(0L) else null
+    } catch (e: Exception) { null }
 
     /** Was couch-tv the last app in front (usage stats, granted from a computer)? false when unknown. */
     fun homeInFront(c: Context): Boolean = try {
