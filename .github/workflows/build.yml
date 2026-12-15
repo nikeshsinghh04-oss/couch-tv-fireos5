@@ -45,6 +45,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Retry helper (a Maven 429 should not fail the build)
+        run: |
+          cat > "$RUNNER_TEMP/retry.sh" <<'SH'
+          retry() { local i; for i in 1 2 3; do "$@" && return 0; [ $i = 3 ] && return 1; echo "::warning::attempt $i failed, retrying in 90 s"; sleep 90; done; }
+          SH
+          echo "BASH_ENV=$RUNNER_TEMP/retry.sh" >> "$GITHUB_ENV"
+
       - name: Fetch upstream couch-tv
         run: |
           REF="$UPSTREAM_REF"
@@ -87,6 +94,11 @@ jobs:
           distribution: temurin
           java-version: "21"
 
+      - uses: gradle/actions/setup-gradle@v4   # caches Gradle downloads (Maven Central rate-limits runners)
+        if: env.SKIP != '1'
+        with:
+          cache-read-only: false
+
       - uses: actions/setup-node@v4
         if: env.SKIP != '1'
         with:
@@ -113,24 +125,24 @@ jobs:
       - name: Android 5.1 API check (lint NewApi)
         if: env.SKIP != '1'
         run: |
-          upstream/tv-home/android/gradlew -p upstream/on-tv/android --no-daemon lintGithubDebug || {
+          retry upstream/tv-home/android/gradlew -p upstream/on-tv/android --no-daemon lintGithubDebug || {
             echo "---- full lint report ----"; cat upstream/on-tv/android/app/build/reports/lint-results-githubDebug.txt; exit 1; }
 
       - name: Upstream unit tests
         if: env.SKIP != '1'
-        run: upstream/tv-home/android/gradlew -p upstream/on-tv/android --no-daemon -q testGithubDebugUnitTest
+        run: retry upstream/tv-home/android/gradlew -p upstream/on-tv/android --no-daemon -q testGithubDebugUnitTest
 
       - name: Build the Fire TV APK
         if: env.SKIP != '1'
         run: |
-          upstream/tv-home/android/gradlew -p upstream/on-tv/android --no-daemon -q assembleGithubWatch
+          retry upstream/tv-home/android/gradlew -p upstream/on-tv/android --no-daemon -q assembleGithubWatch
           mkdir -p dist
           cp upstream/on-tv/android/app/build/outputs/apk/github/watch/app-github-watch.apk dist/couch-tv-ontv-watch.apk
 
       - name: TV Updater (tests, Android 5.1 API check, build)
         if: env.SKIP != '1'
         run: |
-          upstream/tv-home/android/gradlew -p updater --no-daemon -q testReleaseUnitTest lintDebug assembleRelease
+          retry upstream/tv-home/android/gradlew -p updater --no-daemon -q testReleaseUnitTest lintDebug assembleRelease
           cp updater/app/build/outputs/apk/release/app-release.apk dist/tv-updater.apk
 
       - name: Verify the APK targets Fire OS 5
