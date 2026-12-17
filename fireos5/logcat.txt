@@ -1,0 +1,380 @@
+--------- beginning of main
+12-17 22:47:20.256 E/AppsCustomizePagedView( 2152): Widget ComponentInfo{com.android.protips/com.android.protips.ProtipWidget} can not fit on this device (588, 144)
+12-17 22:47:20.349 D/AndroidRuntime( 2725): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-17 22:47:20.350 D/AndroidRuntime( 2725): CheckJNI is OFF
+12-17 22:47:20.366 E/memtrack( 2725): Couldn't load memtrack module (No such file or directory)
+12-17 22:47:20.366 E/android.os.Debug( 2725): failed to load memtrack module: -2
+12-17 22:47:20.372 D/AndroidRuntime( 2725): Calling main entry com.android.commands.pm.Pm
+12-17 22:47:20.384 I/art     ( 2725): System.exit called, status: 0
+12-17 22:47:20.384 I/AndroidRuntime( 2725): VM exiting with result code 0.
+12-17 22:47:20.425 D/AndroidRuntime( 2737): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-17 22:47:20.426 D/AndroidRuntime( 2737): CheckJNI is OFF
+12-17 22:47:20.444 E/memtrack( 2737): Couldn't load memtrack module (No such file or directory)
+12-17 22:47:20.444 E/android.os.Debug( 2737): failed to load memtrack module: -2
+12-17 22:47:20.451 D/AndroidRuntime( 2737): Calling main entry com.android.commands.appops.AppOpsCommand
+12-17 22:47:20.456 D/AndroidRuntime( 2737): Shutting down VM
+12-17 22:47:20.702 D/AndroidRuntime( 2748): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-17 22:47:20.703 D/AndroidRuntime( 2748): CheckJNI is OFF
+12-17 22:47:20.720 E/memtrack( 2748): Couldn't load memtrack module (No such file or directory)
+12-17 22:47:20.720 E/android.os.Debug( 2748): failed to load memtrack module: -2
+12-17 22:47:20.727 D/AndroidRuntime( 2748): Calling main entry com.android.commands.appops.AppOpsCommand
+12-17 22:47:20.733 D/AndroidRuntime( 2748): Shutting down VM
+12-17 22:47:20.979 D/AndroidRuntime( 2759): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-17 22:47:20.980 D/AndroidRuntime( 2759): CheckJNI is OFF
+12-17 22:47:20.997 E/memtrack( 2759): Couldn't load memtrack module (No such file or directory)
+12-17 22:47:20.997 E/android.os.Debug( 2759): failed to load memtrack module: -2
+12-17 22:47:21.004 D/AndroidRuntime( 2759): Calling main entry com.android.commands.am.Am
+--------- beginning of system
+12-17 22:47:21.009 I/ActivityManager( 1482): START u0 {flg=0x10000000 cmp=dev.couchtv.ontv/.SetupActivity} from uid 0 on display 0
+12-17 22:47:21.014 V/WindowManager( 1482): addAppToken: AppWindowToken{2a485241 token=Token{2d7ac528 ActivityRecord{acb274b u0 dev.couchtv.ontv/.SetupActivity t4}}} to stack=1 task=4 at 0
+12-17 22:47:21.016 V/WindowManager( 1482): Adding window Window{27371140 u0 Starting dev.couchtv.ontv} at 3 of 6 (after Window{114f6025 u0 AtchDlg:com.android.launcher/com.android.launcher2.Launcher})
+12-17 22:47:21.030 I/ActivityManager( 1482): Start proc 2770:dev.couchtv.ontv/u0a53 for activity dev.couchtv.ontv/.SetupActivity
+12-17 22:47:21.035 D/gralloc_ranchu( 1127): gralloc_alloc: Creating ashmem region of size 8294400
+12-17 22:47:21.036 E/        ( 1127): goldfish_dma_create_region: failed to allocate DMA region. errno=25
+12-17 22:47:21.036 E/gralloc_ranchu( 1127): gralloc_alloc: Failed to create goldfish DMA region
+12-17 22:47:21.039 D/EGL_emulation( 2152): eglMakeCurrent: 0x7f12f14e0160: ver 3 0
+12-17 22:47:21.125 W/linker  ( 2770): /data/app/dev.couchtv.ontv-1/lib/x86_64/libconscrypt_jni.so: unused DT entry: type 0x6ffffef5 arg 0x25ea0
+12-17 22:47:21.125 W/linker  ( 2770): /data/app/dev.couchtv.ontv-1/lib/x86_64/libconscrypt_jni.so: unused DT entry: type 0x6ffffffe arg 0x333f0
+12-17 22:47:21.125 W/linker  ( 2770): /data/app/dev.couchtv.ontv-1/lib/x86_64/libconscrypt_jni.so: unused DT entry: type 0x6fffffff arg 0x2
+12-17 22:47:21.130 V/NativeCrypto( 2770): Registering org/conscrypt/NativeCrypto's 288 native methods...
+12-17 22:47:21.146 I/art     ( 2770): Rejecting re-init on previously-failed class java.lang.Class<org.conscrypt.Java7ExtendedSSLSession>
+12-17 22:47:21.146 I/art     ( 2770): Rejecting re-init on previously-failed class java.lang.Class<org.conscrypt.Java7ExtendedSSLSession>
+12-17 22:47:21.146 I/art     ( 2770): Rejecting re-init on previously-failed class java.lang.Class<org.conscrypt.Java8ExtendedSSLSession>
+12-17 22:47:21.146 I/art     ( 2770): Rejecting re-init on previously-failed class java.lang.Class<org.conscrypt.Java8ExtendedSSLSession>
+12-17 22:47:21.607 I/couchtv.fo5( 2770): trust: system roots + 18 current roots
+12-17 22:47:21.628 E/DatabaseUtils( 1482): Writing exception to parcel
+12-17 22:47:21.628 E/DatabaseUtils( 1482): java.lang.SecurityException: Permission denial: writing to settings requires android.permission.WRITE_SETTINGS
+12-17 22:47:21.628 E/DatabaseUtils( 1482): 	at com.android.providers.settings.SettingsProvider.call(SettingsProvider.java:747)
+12-17 22:47:21.628 E/DatabaseUtils( 1482): 	at android.content.ContentProvider$Transport.call(ContentProvider.java:370)
+12-17 22:47:21.628 E/DatabaseUtils( 1482): 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:283)
+12-17 22:47:21.628 E/DatabaseUtils( 1482): 	at android.os.Binder.execTransact(Binder.java:446)
+12-17 22:47:21.754 I/couchtv.wake( 2770): start noted: hand
+12-17 22:47:21.897 D/OpenGLRenderer( 2770): Use EGL_SWAP_BEHAVIOR_PRESERVED: true
+12-17 22:47:21.898 D/        ( 2770): HostConnection::get() New Host Connection established 0x7f12ee95d8d0, tid 2770
+12-17 22:47:21.908 D/Atlas   ( 2770): Validating map...
+12-17 22:47:21.913 V/WindowManager( 1482): Adding window Window{150b6e17 u0 dev.couchtv.ontv/dev.couchtv.ontv.SetupActivity} at 2 of 6 (before Window{27371140 u0 Starting dev.couchtv.ontv})
+12-17 22:47:21.921 D/WifiService( 1482): acquireWifiLockLocked: WifiLock{couchtv type=3 binder=android.os.BinderProxy@2e2ce222}
+12-17 22:47:21.924 E/WifiStateMachine( 1482): Error! unhandled message{ when=-2ms what=131157 target=com.android.internal.util.StateMachine$SmHandler }
+12-17 22:47:21.939 I/couchtv ( 2770): server on port 5400
+12-17 22:47:21.940 W/couchtv.selfrepair( 2770): could not schedule: couch-tv-fireos5: no service name for android.app.job.JobScheduler
+12-17 22:47:21.971 D/        ( 2770): HostConnection::get() New Host Connection established 0x7f12eeb5af60, tid 2793
+12-17 22:47:22.063 I/OpenGLRenderer( 2770): Initialized EGL, version 1.4
+12-17 22:47:22.066 D/EGL_emulation( 2770): eglCreateContext: 0x7f12f1420a20: maj 3 min 0 rcv 3
+12-17 22:47:22.069 D/EGL_emulation( 2770): eglMakeCurrent: 0x7f12f1420a20: ver 3 0
+12-17 22:47:22.071 E/eglCodecCommon( 2770): glUtilsParamSize: unknow param 0x00008cdf
+12-17 22:47:22.072 E/eglCodecCommon( 2770): glUtilsParamSize: unknow param 0x00008824
+12-17 22:47:22.094 D/OpenGLRenderer( 2770): Enabling debug mode 0
+12-17 22:47:22.099 D/EGL_emulation( 2770): eglMakeCurrent: 0x7f12f1420a20: ver 3 0
+12-17 22:47:22.548 I/ActivityManager( 1482): Displayed dev.couchtv.ontv/.SetupActivity: +1s530ms
+12-17 22:47:22.549 D/AndroidRuntime( 2759): Shutting down VM
+12-17 22:47:29.945 E/DatabaseUtils( 1482): Writing exception to parcel
+12-17 22:47:29.945 E/DatabaseUtils( 1482): java.lang.SecurityException: Permission denial: writing to settings requires android.permission.WRITE_SETTINGS
+12-17 22:47:29.945 E/DatabaseUtils( 1482): 	at com.android.providers.settings.SettingsProvider.call(SettingsProvider.java:747)
+12-17 22:47:29.945 E/DatabaseUtils( 1482): 	at android.content.ContentProvider$Transport.call(ContentProvider.java:370)
+12-17 22:47:29.945 E/DatabaseUtils( 1482): 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:283)
+12-17 22:47:29.945 E/DatabaseUtils( 1482): 	at android.os.Binder.execTransact(Binder.java:446)
+12-17 22:47:32.782 D/gralloc_ranchu( 1127): gralloc_alloc: Creating ashmem region of size 8294400
+12-17 22:47:32.783 D/        ( 1127): HostConnection::get() New Host Connection established 0x7ff707830240, tid 2787
+12-17 22:47:32.785 E/        ( 1127): goldfish_dma_create_region: failed to allocate DMA region. errno=25
+12-17 22:47:32.785 E/gralloc_ranchu( 1127): gralloc_alloc: Failed to create goldfish DMA region
+12-17 22:47:32.787 D/        ( 2803): HostConnection::get() New Host Connection established 0x7f63dd04c320, tid 2803
+12-17 22:47:33.376 D/AndroidRuntime( 2808): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-17 22:47:33.376 D/AndroidRuntime( 2808): CheckJNI is OFF
+12-17 22:47:33.394 E/memtrack( 2808): Couldn't load memtrack module (No such file or directory)
+12-17 22:47:33.394 E/android.os.Debug( 2808): failed to load memtrack module: -2
+12-17 22:47:33.403 D/AndroidRuntime( 2808): Calling main entry com.android.commands.uiautomator.Launcher
+12-17 22:47:35.094 E/AccessibilityNodeInfoDumper( 2808): failed to dump window to file
+12-17 22:47:35.094 E/AccessibilityNodeInfoDumper( 2808): java.io.FileNotFoundException: /sdcard/ui.xml: open failed: EROFS (Read-only file system)
+12-17 22:47:35.094 E/AccessibilityNodeInfoDumper( 2808): 	at libcore.io.IoBridge.open(IoBridge.java:456)
+12-17 22:47:35.094 E/AccessibilityNodeInfoDumper( 2808): 	at java.io.FileOutputStream.<init>(FileOutputStream.java:87)
+12-17 22:47:35.094 E/AccessibilityNodeInfoDumper( 2808): 	at java.io.FileOutputStream.<init>(FileOutputStream.java:72)
+12-17 22:47:35.094 E/AccessibilityNodeInfoDumper( 2808): 	at java.io.FileWriter.<init>(FileWriter.java:42)
+12-17 22:47:35.094 E/AccessibilityNodeInfoDumper( 2808): 	at com.android.uiautomator.core.AccessibilityNodeInfoDumper.dumpWindowToFile(AccessibilityNodeInfoDumper.java:82)
+12-17 22:47:35.094 E/AccessibilityNodeInfoDumper( 2808): 	at com.android.commands.uiautomator.DumpCommand.run(DumpCommand.java:99)
+12-17 22:47:35.094 E/AccessibilityNodeInfoDumper( 2808): 	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+12-17 22:47:35.094 E/AccessibilityNodeInfoDumper( 2808): 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+12-17 22:47:35.094 E/AccessibilityNodeInfoDumper( 2808): 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:249)
+12-17 22:47:35.094 E/AccessibilityNodeInfoDumper( 2808): Caused by: android.system.ErrnoException: open failed: EROFS (Read-only file system)
+12-17 22:47:35.094 E/AccessibilityNodeInfoDumper( 2808): 	at libcore.io.Posix.open(Native Method)
+12-17 22:47:35.094 E/AccessibilityNodeInfoDumper( 2808): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:186)
+12-17 22:47:35.094 E/AccessibilityNodeInfoDumper( 2808): 	at libcore.io.IoBridge.open(IoBridge.java:442)
+12-17 22:47:35.094 E/AccessibilityNodeInfoDumper( 2808): 	... 8 more
+12-17 22:47:35.095 W/AccessibilityNodeInfoDumper( 2808): Fetch time: 1ms
+12-17 22:47:35.095 W/WindowManager( 1482): Attempted to remove non-existing token: android.os.Binder@364e0b07
+12-17 22:47:35.119 D/AndroidRuntime( 2808): Shutting down VM
+12-17 22:47:35.384 D/AndroidRuntime( 2823): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-17 22:47:35.385 D/AndroidRuntime( 2823): CheckJNI is OFF
+12-17 22:47:35.405 E/memtrack( 2823): Couldn't load memtrack module (No such file or directory)
+12-17 22:47:35.405 E/android.os.Debug( 2823): failed to load memtrack module: -2
+12-17 22:47:35.413 D/AndroidRuntime( 2823): Calling main entry com.android.commands.pm.Pm
+12-17 22:47:35.420 I/ActivityManager( 1482): Force stopping dev.couchtv.ontv appid=10053 user=0: pkg changed
+12-17 22:47:35.421 I/ActivityManager( 1482): Killing 2770:dev.couchtv.ontv/u0a53 (adj 0): stop dev.couchtv.ontv
+12-17 22:47:35.423 W/InputDispatcher( 1482): channel '150b6e17 dev.couchtv.ontv/dev.couchtv.ontv.SetupActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-17 22:47:35.423 E/InputDispatcher( 1482): channel '150b6e17 dev.couchtv.ontv/dev.couchtv.ontv.SetupActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-17 22:47:35.424 I/WindowState( 1482): WIN DEATH: Window{150b6e17 u0 dev.couchtv.ontv/dev.couchtv.ontv.SetupActivity}
+12-17 22:47:35.424 W/InputDispatcher( 1482): Attempted to unregister already unregistered input channel '150b6e17 dev.couchtv.ontv/dev.couchtv.ontv.SetupActivity (server)'
+12-17 22:47:35.424 D/WifiService( 1482): releaseWifiLockLocked: WifiLock{couchtv type=3 binder=android.os.BinderProxy@2e2ce222}
+12-17 22:47:35.424 E/WifiService( 1482): Multicaster binderDied
+12-17 22:47:35.425 E/WifiStateMachine( 1482): Error! unhandled message{ when=0 what=131156 target=com.android.internal.util.StateMachine$SmHandler }
+12-17 22:47:35.426 W/ActivityManager( 1482): Scheduling restart of crashed service dev.couchtv.ontv/.BridgeService in 1000ms
+12-17 22:47:35.426 W/ActivityManager( 1482): Force removing ActivityRecord{acb274b u0 dev.couchtv.ontv/.SetupActivity t4}: app died, no saved state
+12-17 22:47:35.428 I/ActivityManager( 1482):   Force stopping service ServiceRecord{308ba3ca u0 dev.couchtv.ontv/.BridgeService}
+12-17 22:47:35.430 W/ActivityManager( 1482): Spurious death for ProcessRecord{28a9c3f7 2770:dev.couchtv.ontv/u0a53}, curProc for 2770: null
+12-17 22:47:35.431 I/art     ( 2823): System.exit called, status: 0
+12-17 22:47:35.431 I/AndroidRuntime( 2823): VM exiting with result code 0.
+12-17 22:47:35.434 D/BackupManagerService( 1482): Received broadcast Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:dev.couchtv.ontv flg=0x4000010 (has extras) }
+12-17 22:47:35.436 I/InputReader( 1482): Reconfiguring input devices.  changes=0x00000010
+12-17 22:47:35.479 D/EGL_emulation( 2152): eglMakeCurrent: 0x7f12f14e0160: ver 3 0
+12-17 22:47:35.484 W/InputMethodManagerService( 1482): Got RemoteException sending setActive(false) notification to pid 2770 uid 10053
+12-17 22:47:35.511 I/art     ( 2152): Background sticky concurrent mark sweep GC freed 1119(51KB) AllocSpace objects, 0(0B) LOS objects, 0% free, 16MB/16MB, paused 5.651ms total 17.776ms
+12-17 22:47:35.531 D/AndroidRuntime( 2837): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-17 22:47:35.532 D/AndroidRuntime( 2837): CheckJNI is OFF
+12-17 22:47:35.599 E/memtrack( 2837): Couldn't load memtrack module (No such file or directory)
+12-17 22:47:35.599 E/android.os.Debug( 2837): failed to load memtrack module: -2
+12-17 22:47:35.628 D/AndroidRuntime( 2837): Calling main entry com.android.commands.settings.SettingsCmd
+12-17 22:47:35.662 D/AndroidRuntime( 2837): Shutting down VM
+12-17 22:47:35.949 D/AndroidRuntime( 2847): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-17 22:47:35.949 D/AndroidRuntime( 2847): CheckJNI is OFF
+12-17 22:47:35.980 E/memtrack( 2847): Couldn't load memtrack module (No such file or directory)
+12-17 22:47:35.983 E/android.os.Debug( 2847): failed to load memtrack module: -2
+12-17 22:47:35.996 D/AndroidRuntime( 2847): Calling main entry com.android.commands.settings.SettingsCmd
+12-17 22:47:36.002 E/AppsCustomizePagedView( 2152): Widget ComponentInfo{com.android.protips/com.android.protips.ProtipWidget} can not fit on this device (588, 144)
+12-17 22:47:36.009 D/AndroidRuntime( 2847): Shutting down VM
+12-17 22:47:36.034 D/EGL_emulation( 2152): eglMakeCurrent: 0x7f12f14e0160: ver 3 0
+12-17 22:47:36.037 I/ActivityManager( 1482): Start proc 2857:dev.couchtv.ontv/u0a53 for service dev.couchtv.ontv/.WatchService
+12-17 22:47:36.092 D/EGL_emulation( 2152): eglMakeCurrent: 0x7f12f14e0160: ver 3 0
+12-17 22:47:36.102 D/EGL_emulation( 2152): eglMakeCurrent: 0x7f12f14e0160: ver 3 0
+12-17 22:47:36.125 W/OpenGLRenderer( 2152): Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+12-17 22:47:36.125 W/OpenGLRenderer( 2152): Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+12-17 22:47:36.126 D/EGL_emulation( 2152): eglMakeCurrent: 0x7f12f14e0160: ver 3 0
+12-17 22:47:36.152 W/linker  ( 2857): /data/app/dev.couchtv.ontv-1/lib/x86_64/libconscrypt_jni.so: unused DT entry: type 0x6ffffef5 arg 0x25ea0
+12-17 22:47:36.152 W/linker  ( 2857): /data/app/dev.couchtv.ontv-1/lib/x86_64/libconscrypt_jni.so: unused DT entry: type 0x6ffffffe arg 0x333f0
+12-17 22:47:36.152 W/linker  ( 2857): /data/app/dev.couchtv.ontv-1/lib/x86_64/libconscrypt_jni.so: unused DT entry: type 0x6fffffff arg 0x2
+12-17 22:47:36.167 V/NativeCrypto( 2857): Registering org/conscrypt/NativeCrypto's 288 native methods...
+12-17 22:47:36.193 I/art     ( 2857): Rejecting re-init on previously-failed class java.lang.Class<org.conscrypt.Java7ExtendedSSLSession>
+12-17 22:47:36.193 I/art     ( 2857): Rejecting re-init on previously-failed class java.lang.Class<org.conscrypt.Java7ExtendedSSLSession>
+12-17 22:47:36.193 I/art     ( 2857): Rejecting re-init on previously-failed class java.lang.Class<org.conscrypt.Java8ExtendedSSLSession>
+12-17 22:47:36.193 I/art     ( 2857): Rejecting re-init on previously-failed class java.lang.Class<org.conscrypt.Java8ExtendedSSLSession>
+12-17 22:47:36.327 W/art     ( 1482): Long monitor contention event with owner method=boolean com.android.server.accessibility.AccessibilityManagerService.sendAccessibilityEvent(android.view.accessibility.AccessibilityEvent, int) from AccessibilityManagerService.java:411 waiters=0 for 123ms
+12-17 22:47:36.339 D/AndroidRuntime( 2877): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-17 22:47:36.340 D/AndroidRuntime( 2877): CheckJNI is OFF
+12-17 22:47:36.362 E/memtrack( 2877): Couldn't load memtrack module (No such file or directory)
+12-17 22:47:36.362 E/android.os.Debug( 2877): failed to load memtrack module: -2
+12-17 22:47:36.379 D/AndroidRuntime( 2877): Calling main entry com.android.commands.uiautomator.Launcher
+12-17 22:47:36.388 I/couchtv.fo5( 2857): trust: system roots + 18 current roots
+12-17 22:47:36.419 E/DatabaseUtils( 1482): Writing exception to parcel
+12-17 22:47:36.419 E/DatabaseUtils( 1482): java.lang.SecurityException: Permission denial: writing to settings requires android.permission.WRITE_SETTINGS
+12-17 22:47:36.419 E/DatabaseUtils( 1482): 	at com.android.providers.settings.SettingsProvider.call(SettingsProvider.java:747)
+12-17 22:47:36.419 E/DatabaseUtils( 1482): 	at android.content.ContentProvider$Transport.call(ContentProvider.java:370)
+12-17 22:47:36.419 E/DatabaseUtils( 1482): 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:283)
+12-17 22:47:36.419 E/DatabaseUtils( 1482): 	at android.os.Binder.execTransact(Binder.java:446)
+12-17 22:47:36.425 W/WindowManager( 1482): Attempted to remove non-existing token: android.os.Binder@328ee730
+12-17 22:47:37.390 W/ResourceType( 2152): No known package when getting name for resource number 0x9b040000
+12-17 22:47:37.391 W/ResourceType( 2152): No known package when getting name for resource number 0x9b030001
+12-17 22:47:37.391 W/ResourceType( 2152): No known package when getting name for resource number 0x9b010003
+12-17 22:47:37.391 W/ResourceType( 2152): No known package when getting name for resource number 0x9b000004
+12-17 22:47:37.391 W/ResourceType( 2152): No known package when getting name for resource number 0x9c030203
+12-17 22:47:37.391 W/ResourceType( 2152): No known package when getting name for resource number 0x9c020100
+12-17 22:47:37.397 E/AccessibilityNodeInfoDumper( 2877): failed to dump window to file
+12-17 22:47:37.397 E/AccessibilityNodeInfoDumper( 2877): java.io.FileNotFoundException: /sdcard/ui.xml: open failed: EROFS (Read-only file system)
+12-17 22:47:37.397 E/AccessibilityNodeInfoDumper( 2877): 	at libcore.io.IoBridge.open(IoBridge.java:456)
+12-17 22:47:37.397 E/AccessibilityNodeInfoDumper( 2877): 	at java.io.FileOutputStream.<init>(FileOutputStream.java:87)
+12-17 22:47:37.397 E/AccessibilityNodeInfoDumper( 2877): 	at java.io.FileOutputStream.<init>(FileOutputStream.java:72)
+12-17 22:47:37.397 E/AccessibilityNodeInfoDumper( 2877): 	at java.io.FileWriter.<init>(FileWriter.java:42)
+12-17 22:47:37.397 E/AccessibilityNodeInfoDumper( 2877): 	at com.android.uiautomator.core.AccessibilityNodeInfoDumper.dumpWindowToFile(AccessibilityNodeInfoDumper.java:82)
+12-17 22:47:37.397 E/AccessibilityNodeInfoDumper( 2877): 	at com.android.commands.uiautomator.DumpCommand.run(DumpCommand.java:99)
+12-17 22:47:37.397 E/AccessibilityNodeInfoDumper( 2877): 	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+12-17 22:47:37.397 E/AccessibilityNodeInfoDumper( 2877): 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+12-17 22:47:37.397 E/AccessibilityNodeInfoDumper( 2877): 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:249)
+12-17 22:47:37.397 E/AccessibilityNodeInfoDumper( 2877): Caused by: android.system.ErrnoException: open failed: EROFS (Read-only file system)
+12-17 22:47:37.397 E/AccessibilityNodeInfoDumper( 2877): 	at libcore.io.Posix.open(Native Method)
+12-17 22:47:37.397 E/AccessibilityNodeInfoDumper( 2877): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:186)
+12-17 22:47:37.397 E/AccessibilityNodeInfoDumper( 2877): 	at libcore.io.IoBridge.open(IoBridge.java:442)
+12-17 22:47:37.397 E/AccessibilityNodeInfoDumper( 2877): 	... 8 more
+12-17 22:47:37.398 W/AccessibilityNodeInfoDumper( 2877): Fetch time: 1ms
+12-17 22:47:37.398 W/WindowManager( 1482): Attempted to remove non-existing token: android.os.Binder@ec1ec73
+12-17 22:47:37.420 D/AndroidRuntime( 2877): Shutting down VM
+12-17 22:47:38.436 I/couchtv.firehome( 2857): watch connected, in front: com.android.launcher/com.android.launcher2.Launcher
+12-17 22:47:38.439 I/ActivityManager( 1482): START u0 {flg=0x10000000 cmp=dev.couchtv.ontv/.HomeActivity (has extras)} from uid 10053 on display 0
+12-17 22:47:38.439 V/WindowManager( 1482): addAppToken: AppWindowToken{315c6c48 token=Token{3d5c76eb ActivityRecord{3cef4a3a u0 dev.couchtv.ontv/.HomeActivity t5}}} to stack=1 task=5 at 0
+12-17 22:47:38.441 V/WindowManager( 1482): Adding window Window{2f7ed863 u0 Starting dev.couchtv.ontv} at 2 of 5 (after Window{246871db u0 com.android.launcher/com.android.launcher2.Launcher})
+12-17 22:47:38.449 I/couchtv.wake( 2857): start noted: own
+12-17 22:47:38.460 I/WebViewFactory( 2857): Loading com.android.webview version 39 (4174727-x86_64) (code 300008)
+12-17 22:47:38.480 D/gralloc_ranchu( 1127): gralloc_alloc: Creating ashmem region of size 8294400
+12-17 22:47:38.489 E/        ( 1127): goldfish_dma_create_region: failed to allocate DMA region. errno=25
+12-17 22:47:38.489 E/gralloc_ranchu( 1127): gralloc_alloc: Failed to create goldfish DMA region
+12-17 22:47:38.540 I/LibraryLoader( 2857): Time to load native libraries: 75 ms (timestamps 713-788)
+12-17 22:47:38.540 I/LibraryLoader( 2857): Expected native library version number "",actual native library version number ""
+12-17 22:47:38.543 V/WebViewChromiumFactoryProvider( 2857): Binding Chromium to main looper Looper (main, tid 1) {11174c6f}
+12-17 22:47:38.543 I/LibraryLoader( 2857): Expected native library version number "",actual native library version number ""
+12-17 22:47:38.548 I/chromium( 2857): [INFO:library_loader_hooks.cc(104)] Chromium logging enabled: level = 0, default verbosity = 0
+12-17 22:47:38.552 I/BrowserStartupController( 2857): Initializing chromium process, singleProcess=true
+12-17 22:47:38.582 W/art     ( 2857): Attempt to remove local handle scope entry from IRT, ignoring
+12-17 22:47:38.596 W/chromium( 2857): [WARNING:resource_bundle.cc(304)] locale_file_path.empty()
+12-17 22:47:38.597 I/chromium( 2857): [INFO:aw_browser_main_parts.cc(65)] Load from apk succesful, fd=32 off=46184 len=3037
+12-17 22:47:38.598 I/chromium( 2857): [INFO:aw_browser_main_parts.cc(78)] Loading webviewchromium.pak from, fd:33 off:229484 len:1089587
+12-17 22:47:38.598 W/AudioManagerAndroid( 2857): Requires BLUETOOTH permission
+12-17 22:47:38.606 D/        ( 2857): HostConnection::get() New Host Connection established 0x7f12ee970cf0, tid 2857
+12-17 22:47:38.616 D/EGL_emulation( 2857): eglCreateContext: 0x7f12f83d6920: maj 3 min 0 rcv 3
+12-17 22:47:38.617 D/EGL_emulation( 2857): eglMakeCurrent: 0x7f12f83d6920: ver 3 0
+12-17 22:47:38.618 E/eglCodecCommon( 2857): glUtilsParamSize: unknow param 0x00008cdf
+12-17 22:47:38.624 D/EGL_emulation( 2152): eglMakeCurrent: 0x7f12f14e0160: ver 3 0
+12-17 22:47:38.627 E/eglCodecCommon( 2857): glUtilsParamSize: unknow param 0x00008824
+12-17 22:47:38.887 W/chromium( 2857): [WARNING:data_reduction_proxy_settings.cc(331)] SPDY proxy OFF at startup
+12-17 22:47:38.904 W/art     ( 2857): Attempt to remove local handle scope entry from IRT, ignoring
+12-17 22:47:38.916 W/AwContents( 2857): onDetachedFromWindow called when already detached. Ignoring
+12-17 22:47:38.918 W/art     ( 2857): Attempt to remove local handle scope entry from IRT, ignoring
+12-17 22:47:38.918 W/art     ( 2857): Attempt to remove local handle scope entry from IRT, ignoring
+12-17 22:47:38.918 W/art     ( 2857): Attempt to remove local handle scope entry from IRT, ignoring
+12-17 22:47:38.918 W/art     ( 2857): Attempt to remove local handle scope entry from IRT, ignoring
+12-17 22:47:38.919 W/art     ( 2857): Attempt to remove local handle scope entry from IRT, ignoring
+12-17 22:47:38.919 W/art     ( 2857): Attempt to remove local handle scope entry from IRT, ignoring
+12-17 22:47:38.959 D/OpenGLRenderer( 2857): Use EGL_SWAP_BEHAVIOR_PRESERVED: true
+12-17 22:47:38.971 D/Atlas   ( 2857): Validating map...
+12-17 22:47:39.150 V/WindowManager( 1482): Adding window Window{47c6cb u0 dev.couchtv.ontv/dev.couchtv.ontv.HomeActivity} at 2 of 6 (before Window{2f7ed863 u0 Starting dev.couchtv.ontv})
+12-17 22:47:39.156 D/WifiService( 1482): acquireWifiLockLocked: WifiLock{couchtv type=3 binder=android.os.BinderProxy@923aea8}
+12-17 22:47:39.165 E/WifiStateMachine( 1482): Error! unhandled message{ when=-8ms what=131157 target=com.android.internal.util.StateMachine$SmHandler }
+12-17 22:47:39.173 I/couchtv ( 2857): server on port 5400
+12-17 22:47:39.174 W/couchtv.selfrepair( 2857): could not schedule: couch-tv-fireos5: no service name for android.app.job.JobScheduler
+12-17 22:47:39.244 I/OpenGLRenderer( 2857): Initialized EGL, version 1.4
+12-17 22:47:39.245 D/        ( 2857): HostConnection::get() New Host Connection established 0x7f12ee983c10, tid 2916
+12-17 22:47:39.251 D/EGL_emulation( 2857): eglCreateContext: 0x7f12f14a8b00: maj 3 min 0 rcv 3
+12-17 22:47:39.266 D/EGL_emulation( 2857): eglMakeCurrent: 0x7f12f14a8b00: ver 3 0
+12-17 22:47:39.268 E/eglCodecCommon( 2857): glUtilsParamSize: unknow param 0x00008cdf
+12-17 22:47:39.269 E/eglCodecCommon( 2857): glUtilsParamSize: unknow param 0x00008824
+12-17 22:47:39.330 D/OpenGLRenderer( 2857): Enabling debug mode 0
+12-17 22:47:39.349 D/EGL_emulation( 2857): eglMakeCurrent: 0x7f12f14a8b00: ver 3 0
+12-17 22:47:39.573 I/ActivityManager( 1482): Displayed dev.couchtv.ontv/.HomeActivity: +1s131ms
+12-17 22:47:39.578 I/couchtv.firehome( 2857): watch connected, in front: dev.couchtv.ontv/dev.couchtv.ontv.HomeActivity
+12-17 22:47:39.657 W/chromium( 2857): [WARNING:simple_index_file.cc(337)] Could not map Simple Index file.
+12-17 22:47:39.689 D/EGL_emulation( 2857): eglMakeCurrent: 0x7f12f14a8b00: ver 3 0
+12-17 22:47:39.822 E/eglCodecCommon( 2857): glUtilsParamSize: unknow param 0x000085b5
+12-17 22:47:40.026 E/eglCodecCommon( 2857): glUtilsParamSize: unknow param 0x000085b5
+12-17 22:47:40.053 D/EGL_emulation( 2857): eglMakeCurrent: 0x7f12f14a8b00: ver 3 0
+12-17 22:47:40.136 E/eglCodecCommon( 2857): glUtilsParamSize: unknow param 0x000085b5
+12-17 22:47:40.288 I/art     ( 2857): Background partial concurrent mark sweep GC freed 7465(999KB) AllocSpace objects, 60(960KB) LOS objects, 39% free, 4MB/7MB, paused 2.205ms total 105.751ms
+12-17 22:47:40.387 D/EGL_emulation( 2857): eglMakeCurrent: 0x7f12f14a8b00: ver 3 0
+12-17 22:47:40.458 E/eglCodecCommon( 2857): glUtilsParamSize: unknow param 0x000085b5
+12-17 22:47:40.536 E/eglCodecCommon( 2857): glUtilsParamSize: unknow param 0x000085b5
+12-17 22:47:40.628 E/eglCodecCommon( 2857): glUtilsParamSize: unknow param 0x000085b5
+12-17 22:47:40.712 E/eglCodecCommon( 2857): glUtilsParamSize: unknow param 0x000085b5
+12-17 22:47:40.781 I/chromium( 2857): [INFO:CONSOLE(479)] "Uncaught SyntaxError: Duplicate data property in object literal not allowed in strict mode", source: http://127.0.0.1:5400/tv/app.js (479)
+12-17 22:47:40.844 E/eglCodecCommon( 2857): glUtilsParamSize: unknow param 0x000085b5
+12-17 22:47:41.376 E/eglCodecCommon( 2857): glUtilsParamSize: unknow param 0x000085b5
+12-17 22:47:41.382 D/EGL_emulation( 2857): eglMakeCurrent: 0x7f12f14a8b00: ver 3 0
+12-17 22:47:41.385 I/Choreographer( 2857): Skipped 35 frames!  The application may be doing too much work on its main thread.
+12-17 22:47:41.446 D/TaskPersister( 1482): removeObsoleteFile: deleting file=4_task.xml
+12-17 22:47:41.450 E/eglCodecCommon( 2857): glUtilsParamSize: unknow param 0x000085b5
+12-17 22:47:41.548 D/EGL_emulation( 2857): eglMakeCurrent: 0x7f12f14a8b00: ver 3 0
+12-17 22:47:41.636 E/eglCodecCommon( 2857): glUtilsParamSize: unknow param 0x000085b5
+12-17 22:47:41.642 D/EGL_emulation( 2857): eglMakeCurrent: 0x7f12f14a8b00: ver 3 0
+12-17 22:47:41.708 E/eglCodecCommon( 2857): glUtilsParamSize: unknow param 0x000085b5
+12-17 22:47:41.974 D/EGL_emulation( 2857): eglMakeCurrent: 0x7f12f14a8b00: ver 3 0
+12-17 22:47:42.036 E/eglCodecCommon( 2857): glUtilsParamSize: unknow param 0x000085b5
+12-17 22:47:42.041 D/EGL_emulation( 2857): eglMakeCurrent: 0x7f12f14a8b00: ver 3 0
+12-17 22:47:42.107 E/eglCodecCommon( 2857): glUtilsParamSize: unknow param 0x000085b5
+12-17 22:47:42.128 D/EGL_emulation( 2857): eglMakeCurrent: 0x7f12f14a8b00: ver 3 0
+12-17 22:47:42.212 E/eglCodecCommon( 2857): glUtilsParamSize: unknow param 0x000085b5
+12-17 22:47:42.218 D/EGL_emulation( 2857): eglMakeCurrent: 0x7f12f14a8b00: ver 3 0
+12-17 22:47:42.283 E/eglCodecCommon( 2857): glUtilsParamSize: unknow param 0x000085b5
+12-17 22:47:42.371 D/EGL_emulation( 2857): eglMakeCurrent: 0x7f12f14a8b00: ver 3 0
+12-17 22:47:42.442 E/eglCodecCommon( 2857): glUtilsParamSize: unknow param 0x000085b5
+12-17 22:47:42.448 D/EGL_emulation( 2857): eglMakeCurrent: 0x7f12f14a8b00: ver 3 0
+12-17 22:47:42.500 E/eglCodecCommon( 2857): glUtilsParamSize: unknow param 0x000085b5
+12-17 22:47:42.769 I/MediaFocusControl( 1482):  AudioFocus  abandonAudioFocus() from android.media.AudioManager@1db8c84acom.android.music.MediaPlaybackService$3@27f003bb
+12-17 22:47:47.185 E/DatabaseUtils( 1482): Writing exception to parcel
+12-17 22:47:47.185 E/DatabaseUtils( 1482): java.lang.SecurityException: Permission denial: writing to settings requires android.permission.WRITE_SETTINGS
+12-17 22:47:47.185 E/DatabaseUtils( 1482): 	at com.android.providers.settings.SettingsProvider.call(SettingsProvider.java:747)
+12-17 22:47:47.185 E/DatabaseUtils( 1482): 	at android.content.ContentProvider$Transport.call(ContentProvider.java:370)
+12-17 22:47:47.185 E/DatabaseUtils( 1482): 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:283)
+12-17 22:47:47.185 E/DatabaseUtils( 1482): 	at android.os.Binder.execTransact(Binder.java:446)
+12-17 22:48:05.709 D/gralloc_ranchu( 1127): gralloc_alloc: Creating ashmem region of size 8294400
+12-17 22:48:05.710 E/        ( 1127): goldfish_dma_create_region: failed to allocate DMA region. errno=25
+12-17 22:48:05.710 E/gralloc_ranchu( 1127): gralloc_alloc: Failed to create goldfish DMA region
+12-17 22:48:05.713 D/        ( 2957): HostConnection::get() New Host Connection established 0x7fb3e084c320, tid 2957
+12-17 22:48:06.031 D/AndroidRuntime( 2962): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-17 22:48:06.032 D/AndroidRuntime( 2962): CheckJNI is OFF
+12-17 22:48:06.048 E/memtrack( 2962): Couldn't load memtrack module (No such file or directory)
+12-17 22:48:06.048 E/android.os.Debug( 2962): failed to load memtrack module: -2
+12-17 22:48:06.054 D/AndroidRuntime( 2962): Calling main entry com.android.commands.uiautomator.Launcher
+12-17 22:48:06.063 W/WindowManager( 1482): Attempted to remove non-existing token: android.os.Binder@3fed2d65
+12-17 22:48:07.074 I/chromium( 2857): [INFO:renderer_accessibility_complete.cc(227)] Accessibility event: layoutComplete on node id 1
+12-17 22:48:07.074 I/chromium( 2857): id=1 rootWebArea FOCUSABLE READONLY (0, 0)-(960, 540) scroll_x=0 scroll_y=0 scroll_x_min=0 scroll_y_min=0 scroll_x_max=0 scroll_y_max=0 value= url=http://127.0.0.1:5400/tv/ html_tag=#document doc_title=Home doc_url=http://127.0.0.1:5400/tv/ doc_mimetype=text/html doc_doctype=html name=Home doc_progress=1 doc_loaded=true child_ids=11,12,13
+12-17 22:48:07.074 I/chromium( 2857):   id=11 banner READONLY VERTICAL (0, 0)-(6, 29) value= display=flex html_tag=header role=banner name= child_ids=26
+12-17 22:48:07.074 I/chromium( 2857):     id=26 div OFFSCREEN READONLY (0, 0)-(0, 0) value= display=block html_tag=div live=polite container_live=polite name= child_ids=34
+12-17 22:48:07.074 I/chromium( 2857):       id=34 heading OFFSCREEN READONLY (0, 0)-(0, 0) level=1 value= display=block html_tag=h1 container_live=polite name=
+12-17 22:48:07.074 I/chromium( 2857):   id=12 status READONLY (468, 8)-(24, 14) value= display=flex html_tag=div role=status live=polite container_live=polite name=
+12-17 22:48:07.074 I/chromium( 2857):   id=13 main READONLY (0, 0)-(960, 540) value= display=block html_tag=main role=main name= child_ids=36,37
+12-17 22:48:07.074 I/chromium( 2857):     id=36 region READONLY (862, 154)-(98, 34) value= description=Keep watching display=block html_tag=section role=region name= labelledby_ids=39 child_ids=39
+12-17 22:48:07.074 I/chromium( 2857):       id=39 heading READONLY (862, 157)-(98, 18) level=2 value= display=block html_tag=h2 name=Keep watching child_ids=44
+12-17 22:48:07.074 I/chromium( 2857):         id=44 staticText READONLY (862, 157)-(98, 18) value=Keep watching display=block name=
+12-17 22:48:07.074 I/chromium( 2857):     id=37 region OFFSCREEN READONLY (0, 0)-(0, 0) value= description=Apps display=block html_tag=section role=region name=
+12-17 22:48:07.074 I/chromium( 2857): 
+12-17 22:48:07.082 E/AccessibilityNodeInfoDumper( 2962): failed to dump window to file
+12-17 22:48:07.082 E/AccessibilityNodeInfoDumper( 2962): java.io.FileNotFoundException: /sdcard/ui.xml: open failed: EROFS (Read-only file system)
+12-17 22:48:07.082 E/AccessibilityNodeInfoDumper( 2962): 	at libcore.io.IoBridge.open(IoBridge.java:456)
+12-17 22:48:07.082 E/AccessibilityNodeInfoDumper( 2962): 	at java.io.FileOutputStream.<init>(FileOutputStream.java:87)
+12-17 22:48:07.082 E/AccessibilityNodeInfoDumper( 2962): 	at java.io.FileOutputStream.<init>(FileOutputStream.java:72)
+12-17 22:48:07.082 E/AccessibilityNodeInfoDumper( 2962): 	at java.io.FileWriter.<init>(FileWriter.java:42)
+12-17 22:48:07.082 E/AccessibilityNodeInfoDumper( 2962): 	at com.android.uiautomator.core.AccessibilityNodeInfoDumper.dumpWindowToFile(AccessibilityNodeInfoDumper.java:82)
+12-17 22:48:07.082 E/AccessibilityNodeInfoDumper( 2962): 	at com.android.commands.uiautomator.DumpCommand.run(DumpCommand.java:99)
+12-17 22:48:07.082 E/AccessibilityNodeInfoDumper( 2962): 	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+12-17 22:48:07.082 E/AccessibilityNodeInfoDumper( 2962): 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+12-17 22:48:07.082 E/AccessibilityNodeInfoDumper( 2962): 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:249)
+12-17 22:48:07.082 E/AccessibilityNodeInfoDumper( 2962): Caused by: android.system.ErrnoException: open failed: EROFS (Read-only file system)
+12-17 22:48:07.082 E/AccessibilityNodeInfoDumper( 2962): 	at libcore.io.Posix.open(Native Method)
+12-17 22:48:07.082 E/AccessibilityNodeInfoDumper( 2962): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:186)
+12-17 22:48:07.082 E/AccessibilityNodeInfoDumper( 2962): 	at libcore.io.IoBridge.open(IoBridge.java:442)
+12-17 22:48:07.082 E/AccessibilityNodeInfoDumper( 2962): 	... 8 more
+12-17 22:48:07.082 W/AccessibilityNodeInfoDumper( 2962): Fetch time: 1ms
+12-17 22:48:07.082 W/WindowManager( 1482): Attempted to remove non-existing token: android.os.Binder@24b046b5
+12-17 22:48:07.087 D/EGL_emulation( 2857): eglMakeCurrent: 0x7f12f14a8b00: ver 3 0
+12-17 22:48:07.130 D/AndroidRuntime( 2962): Shutting down VM
+12-17 22:48:07.176 E/eglCodecCommon( 2857): glUtilsParamSize: unknow param 0x000085b5
+12-17 22:48:07.188 D/EGL_emulation( 2857): eglMakeCurrent: 0x7f12f14a8b00: ver 3 0
+12-17 22:48:07.267 E/eglCodecCommon( 2857): glUtilsParamSize: unknow param 0x000085b5
+12-17 22:48:07.288 D/EGL_emulation( 2857): eglMakeCurrent: 0x7f12f14a8b00: ver 3 0
+12-17 22:48:07.358 E/eglCodecCommon( 2857): glUtilsParamSize: unknow param 0x000085b5
+12-17 22:48:07.364 D/EGL_emulation( 2857): eglMakeCurrent: 0x7f12f14a8b00: ver 3 0
+12-17 22:48:07.428 E/eglCodecCommon( 2857): glUtilsParamSize: unknow param 0x000085b5
+12-17 22:48:07.450 D/EGL_emulation( 2857): eglMakeCurrent: 0x7f12f14a8b00: ver 3 0
+12-17 22:48:07.533 E/eglCodecCommon( 2857): glUtilsParamSize: unknow param 0x000085b5
+12-17 22:48:07.538 D/EGL_emulation( 2857): eglMakeCurrent: 0x7f12f14a8b00: ver 3 0
+12-17 22:48:07.602 E/eglCodecCommon( 2857): glUtilsParamSize: unknow param 0x000085b5
+12-17 22:48:09.372 I/couchtv.firehome( 2857): watch connected, in front: dev.couchtv.ontv/dev.couchtv.ontv.HomeActivity
+12-17 22:48:12.347 D/AndroidRuntime( 2978): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-17 22:48:12.348 D/AndroidRuntime( 2978): CheckJNI is OFF
+12-17 22:48:12.365 E/memtrack( 2978): Couldn't load memtrack module (No such file or directory)
+12-17 22:48:12.365 E/android.os.Debug( 2978): failed to load memtrack module: -2
+12-17 22:48:12.372 D/AndroidRuntime( 2978): Calling main entry com.android.commands.input.Input
+12-17 22:48:12.374 I/Input   ( 2978): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_DPAD_DOWN, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=104621, downTime=104621, deviceId=-1, source=0x101 }
+12-17 22:48:12.380 I/Input   ( 2978): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_DOWN, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=104621, downTime=104621, deviceId=-1, source=0x101 }
+12-17 22:48:12.383 D/AndroidRuntime( 2978): Shutting down VM
+12-17 22:48:13.630 D/AndroidRuntime( 2989): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-17 22:48:13.632 D/AndroidRuntime( 2989): CheckJNI is OFF
+12-17 22:48:13.649 E/memtrack( 2989): Couldn't load memtrack module (No such file or directory)
+12-17 22:48:13.649 E/android.os.Debug( 2989): failed to load memtrack module: -2
+12-17 22:48:13.656 D/AndroidRuntime( 2989): Calling main entry com.android.commands.input.Input
+12-17 22:48:13.658 I/Input   ( 2989): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_DPAD_RIGHT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=105906, downTime=105906, deviceId=-1, source=0x101 }
+12-17 22:48:13.663 I/Input   ( 2989): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_RIGHT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=105906, downTime=105906, deviceId=-1, source=0x101 }
+12-17 22:48:13.667 D/AndroidRuntime( 2989): Shutting down VM
+12-17 22:48:14.914 D/AndroidRuntime( 3000): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-17 22:48:14.915 D/AndroidRuntime( 3000): CheckJNI is OFF
+12-17 22:48:14.933 E/memtrack( 3000): Couldn't load memtrack module (No such file or directory)
+12-17 22:48:14.933 E/android.os.Debug( 3000): failed to load memtrack module: -2
+12-17 22:48:14.940 D/AndroidRuntime( 3000): Calling main entry com.android.commands.input.Input
+12-17 22:48:14.943 I/Input   ( 3000): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_DPAD_RIGHT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=107189, downTime=107189, deviceId=-1, source=0x101 }
+12-17 22:48:14.946 I/Input   ( 3000): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_RIGHT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=107189, downTime=107189, deviceId=-1, source=0x101 }
+12-17 22:48:14.948 D/AndroidRuntime( 3000): Shutting down VM
+12-17 22:48:16.194 D/AndroidRuntime( 3011): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-17 22:48:16.195 D/AndroidRuntime( 3011): CheckJNI is OFF
+12-17 22:48:16.212 E/memtrack( 3011): Couldn't load memtrack module (No such file or directory)
+12-17 22:48:16.212 E/android.os.Debug( 3011): failed to load memtrack module: -2
+12-17 22:48:16.218 D/AndroidRuntime( 3011): Calling main entry com.android.commands.input.Input
+12-17 22:48:16.221 I/Input   ( 3011): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_DPAD_DOWN, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=108467, downTime=108467, deviceId=-1, source=0x101 }
+12-17 22:48:16.224 I/Input   ( 3011): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_DOWN, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=108467, downTime=108467, deviceId=-1, source=0x101 }
+12-17 22:48:16.226 D/AndroidRuntime( 3011): Shutting down VM
+12-17 22:48:19.452 D/gralloc_ranchu( 1127): gralloc_alloc: Creating ashmem region of size 8294400
+12-17 22:48:19.453 E/        ( 1127): goldfish_dma_create_region: failed to allocate DMA region. errno=25
+12-17 22:48:19.453 E/gralloc_ranchu( 1127): gralloc_alloc: Failed to create goldfish DMA region
+12-17 22:48:19.455 D/        ( 3025): HostConnection::get() New Host Connection established 0x7f947444c320, tid 3025

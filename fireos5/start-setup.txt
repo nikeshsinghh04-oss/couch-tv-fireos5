@@ -1,0 +1,7 @@
+Starting: Intent { cmp=dev.couchtv.ontv/.SetupActivity }
+Status: ok
+Activity: dev.couchtv.ontv/.SetupActivity
+ThisTime: 1530
+TotalTime: 1530
+WaitTime: 1541
+Complete

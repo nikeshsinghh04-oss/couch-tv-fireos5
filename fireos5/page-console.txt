@@ -1,0 +1,1 @@
+12-17 22:47:40.781 I/chromium( 2857): [INFO:CONSOLE(479)] "Uncaught SyntaxError: Duplicate data property in object literal not allowed in strict mode", source: http://127.0.0.1:5400/tv/app.js (479)

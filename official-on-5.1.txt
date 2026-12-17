@@ -1,0 +1,1 @@
+PASS  official APK refuses Android 5.1 (Failure [INSTALL_FAILED_OLDER_SDK])
