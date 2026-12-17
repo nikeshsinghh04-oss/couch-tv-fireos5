@@ -1,0 +1,1 @@
+ mCurrentFocus=Window{b89a3d u0 dev.couchtv.ontv/dev.couchtv.ontv.SetupActivity}  mFocusedApp=ActivityRecord{5dd883b u0 dev.couchtv.ontv/.SetupActivity t10} 

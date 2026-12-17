@@ -1,0 +1,858 @@
+--------- beginning of main
+12-17 22:48:38.685 I/Greco3DataManager( 1895): #handleLocale  en-US
+12-17 22:48:38.686 I/Greco3DataManager( 1895): available language pack of en-US is version 310
+12-17 22:48:38.690 V/DownloadManager( 1951): Deleting /storage/emulated/0/Android/data/com.google.android.googlequicksearchbox/files/download_cache/en-US-v310-f32.zip via provider delete
+12-17 22:48:38.698 I/MediaProvider( 1620): Scanned external_primary due to REASON_DEMAND, found 0 items in 2ms, 0 inserts 0 updates 0 deletes
+--------- beginning of kernel
+12-17 22:48:39.190 D/logd    (    0): logdr: UID=2000 GID=2000 PID=6074 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-17 22:48:39.063 I/servicemanager(  161): Since 'apexservice' could not be found, trying to start it as a lazy AIDL service
+12-17 22:48:39.303 I/init    (    0): starting service 'apexd'...
+12-17 22:48:39.305 I/init    (    0): Control message: Processed ctl.interface_start for 'aidl/apexservice' from pid: 161 (/system/bin/servicemanager)
+12-17 22:48:39.318 I/apexd   (    0): Scanning /system/apex for preinstalled data
+12-17 22:48:39.322 I/apexd   (    0): Scanning /system_ext/apex for preinstalled data
+12-17 22:48:39.324 I/apexd   (    0): ... does not exist. Skipping
+12-17 22:48:39.325 I/apexd   (    0): Scanning /product/apex for preinstalled data
+12-17 22:48:39.327 I/apexd   (    0): ... does not exist. Skipping
+12-17 22:48:39.329 I/apexd   (    0): Scanning /vendor/apex for preinstalled data
+12-17 22:48:39.331 I/apexd   (    0): ... does not exist. Skipping
+12-17 22:48:39.332 I/apexd   (    0): Populating APEX database from mounts...
+12-17 22:48:39.334 I/apexd   (    0): Found "/apex/com.android.sdkext@300900700" backed by file /system/apex/com.google.android.sdkext.apex
+12-17 22:48:39.337 I/apexd   (    0): Found "/apex/com.android.extservices@300900700" backed by file /system/apex/com.google.android.extservices.apex
+12-17 22:48:39.341 I/apexd   (    0): Found "/apex/com.android.ipsec@300900700" backed by file /system/apex/com.google.android.ipsec.apex
+12-17 22:48:39.344 I/apexd   (    0): Found "/apex/com.android.runtime@1" backed by file /system/apex/com.android.runtime.apex
+12-17 22:48:39.347 I/apexd   (    0): Found "/apex/com.android.vndk.v30@1" backed by file /system/apex/com.android.vndk.current.apex
+12-17 22:48:39.349 I/apexd   (    0): Found "/apex/com.android.telephony@1" backed by file /system/apex/com.google.android.telephony.apex
+12-17 22:48:39.353 I/apexd   (    0): Found "/apex/com.android.tzdata@300900700" backed by file /system/apex/com.google.android.tzdata2.apex
+12-17 22:48:39.356 I/apexd   (    0): Found "/apex/com.android.resolv@300900700" backed by file /system/apex/com.google.android.resolv.apex
+12-17 22:48:39.359 I/apexd   (    0): Found "/apex/com.android.media.swcodec@300900714" backed by file /system/apex/com.google.android.media.swcodec.apex
+12-17 22:48:39.363 I/apexd   (    0): Found "/apex/com.android.cellbroadcast@300900720" backed by file /system/apex/com.google.android.cellbroadcast.apex
+12-17 22:48:39.366 I/apexd   (    0): Found "/apex/com.android.os.statsd@300900700" backed by file /system/apex/com.google.android.os.statsd.apex
+12-17 22:48:39.370 I/apexd   (    0): Found "/apex/com.android.mediaprovider@300900719" backed by file /system/apex/com.google.android.mediaprovider.apex
+12-17 22:48:39.373 I/apexd   (    0): Found "/apex/com.android.i18n@1" backed by file /system/apex/com.android.i18n.apex
+12-17 22:48:39.376 I/apexd   (    0): Found "/apex/com.android.art@1" backed by file /system/apex/com.android.art.debug.apex
+12-17 22:48:39.379 I/apexd   (    0): Found "/apex/com.android.tethering@300900700" backed by file /system/apex/com.google.android.tethering.apex
+12-17 22:48:39.382 I/apexd   (    0): Found "/apex/com.android.adbd@300900700" backed by file /system/apex/com.google.android.adbd.apex
+12-17 22:48:39.385 I/apexd   (    0): Found "/apex/com.android.permission@300900706" backed by file /system/apex/com.google.android.permission.apex
+12-17 22:48:39.389 I/apexd   (    0): Found "/apex/com.android.apex.cts.shim@1" backed by file /system/apex/com.android.apex.cts.shim.apex
+12-17 22:48:39.392 I/apexd   (    0): Found "/apex/com.android.media@300900700" backed by file /system/apex/com.google.android.media.apex
+12-17 22:48:39.395 I/apexd   (    0): Found "/apex/com.android.neuralnetworks@300900700" backed by file /system/apex/com.google.android.neuralnetworks.apex
+12-17 22:48:39.399 I/apexd   (    0): Found "/apex/com.android.wifi@300900711" backed by file /system/apex/com.google.android.wifi.apex
+12-17 22:48:39.402 I/apexd   (    0): Found "/apex/com.android.conscrypt@300900703" backed by file /system/apex/com.google.android.conscrypt.apex
+12-17 22:48:39.169 I/BpBinder(  161): onLastStrongRef automatically unlinking death recipients: <uncached descriptor>
+12-17 22:48:39.405 I/apexd   (    0): 22 packages restored.
+12-17 22:48:39.406 I/AidlLazyServiceRegistrar(    0): Registering service apexservice
+12-17 22:48:39.409 I/AidlLazyServiceRegistrar(    0): Trying to shut down the service. No clients in use for any service in process.
+12-17 22:48:39.173 I/servicemanager(  161): Tried to unregister apexservice, but there is about to be a client.
+12-17 22:48:39.413 I/AidlLazyServiceRegistrar(    0): Failed to unregister service apexservice
+12-17 22:48:39.199 I/cmd     ( 6098): oneway function results will be dropped but finished with status OK and parcel size 4
+12-17 22:48:39.207 I/cmd     ( 6102): oneway function results will be dropped but finished with status OK and parcel size 4
+--------- beginning of system
+12-17 22:48:39.220 I/ActivityManager(  493): Force stopping dev.couchtv.ontv appid=10167 user=-1: deletePackageX
+12-17 22:48:39.221 I/ActivityManager(  493): Killing 5389:dev.couchtv.ontv/u0a167 (adj 0): stop dev.couchtv.ontv due to deletePackageX
+12-17 22:48:39.227 W/WindowManager(  493): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@61b04d9
+12-17 22:48:39.227 W/ActivityTaskManager(  493): Force removing ActivityRecord{fe29ad5 u0 dev.couchtv.ontv/.SetupActivity t9 f}}: app died, no saved state
+12-17 22:48:39.228 W/InputDispatcher(  493): channel '85edfd1 dev.couchtv.ontv/dev.couchtv.ontv.SetupActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-17 22:48:39.228 E/InputDispatcher(  493): channel '85edfd1 dev.couchtv.ontv/dev.couchtv.ontv.SetupActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-17 22:48:39.228 E/WifiMulticastLockManager(  493): Multicaster binderDied
+12-17 22:48:39.229 I/Zygote  (  284): Process 5389 exited due to signal 9 (Killed)
+12-17 22:48:39.236 W/InputDispatcher(  493): Attempted to unregister already unregistered input channel '85edfd1 dev.couchtv.ontv/dev.couchtv.ontv.SetupActivity (server)'
+12-17 22:48:39.244 W/WindowManager(  493): Failed looking up window session=Session{7ce6355 5389:u0a10167} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:5425 com.android.server.wm.WindowState$DeathRecipient.binderDied:2810 android.os.IBinder$DeathRecipient.binderDied:305 
+12-17 22:48:39.244 I/WindowManager(  493): WIN DEATH: null
+12-17 22:48:39.245 W/WindowManager(  493): Cannot find window which accessibility connection is added to
+12-17 22:48:39.248 W/EmuHWC2 (  305): No layers, exit, buffer 0x0
+12-17 22:48:39.260 W/ActivityManager(  493): setHasOverlayUi called on unknown pid: 5389
+12-17 22:48:39.267 W/ActivityManager(  493): Error canceling notification for service
+12-17 22:48:39.267 W/ActivityManager(  493): java.lang.SecurityException: Caller dev.couchtv.ontv:10167 cannot post for pkg dev.couchtv.ontv in user 0
+12-17 22:48:39.267 W/ActivityManager(  493): 	at com.android.server.notification.NotificationManagerService.resolveNotificationUid(NotificationManagerService.java:6024)
+12-17 22:48:39.267 W/ActivityManager(  493): 	at com.android.server.notification.NotificationManagerService.cancelNotificationInternal(NotificationManagerService.java:5651)
+12-17 22:48:39.267 W/ActivityManager(  493): 	at com.android.server.notification.NotificationManagerService$11.cancelNotification(NotificationManagerService.java:5596)
+12-17 22:48:39.267 W/ActivityManager(  493): 	at com.android.server.am.ServiceRecord$2.run(ServiceRecord.java:941)
+12-17 22:48:39.267 W/ActivityManager(  493): 	at android.os.Handler.handleCallback(Handler.java:938)
+12-17 22:48:39.267 W/ActivityManager(  493): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-17 22:48:39.267 W/ActivityManager(  493): 	at android.os.Looper.loop(Looper.java:223)
+12-17 22:48:39.267 W/ActivityManager(  493): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-17 22:48:39.267 W/ActivityManager(  493): 	at com.android.server.ServiceThread.run(ServiceThread.java:44)
+12-17 22:48:39.264 W/EmuHWC2 (  305): No layers, exit, buffer 0x0
+12-17 22:48:39.271 I/libprocessgroup(  493): Successfully killed process cgroup uid 10167 pid 5389 in 45ms
+12-17 22:48:39.281 W/EmuHWC2 (  305): No layers, exit, buffer 0x0
+12-17 22:48:39.299 W/EmuHWC2 (  305): No layers, exit, buffer 0x0
+12-17 22:48:39.314 I/keystore(  423): clear_uid 10167
+12-17 22:48:39.314 W/EmuHWC2 (  305): No layers, exit, buffer 0x0
+12-17 22:48:39.344 D/PackageManager(  493): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 22:48:39.344 D/PackageManager(  493): Clear ephemeral installer activity
+12-17 22:48:39.344 E/PermissionMonitor(  493): unknown permission type: -1for uid: 10167
+12-17 22:48:39.511 I/system_server(  493): Explicit concurrent copying GC freed 179814(10MB) AllocSpace objects, 14(408KB) LOS objects, 49% free, 13MB/27MB, paused 32us total 141.568ms
+12-17 22:48:39.599 W/ThreadPoolDumper( 1895): Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-17 22:48:39.616 W/JavaBinder(  493): BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.AlarmManagerService$2
+12-17 22:48:39.616 I/BpBinder(  493): onLastStrongRef automatically unlinking death recipients: <uncached descriptor>
+12-17 22:48:39.629 I/system_server(  493): WaitForGcToComplete blocked HeapTrim on HeapTrim for 85.111ms
+12-17 22:48:39.647 I/ActivityManager(  493): Force stopping dev.couchtv.ontv appid=10167 user=0: pkg removed
+12-17 22:48:39.648 I/cmd     ( 6107): oneway function results will be dropped but finished with status OK and parcel size 4
+12-17 22:48:39.665 I/abb     ( 4745): StartCommandInProcess(73657474696e67730067657400676c6f settings.get.glo [truncated])
+12-17 22:48:39.670 I/abb     ( 4745): oneway function results will be dropped but finished with status OK and parcel size 4
+12-17 22:48:39.671 I/abb     ( 4745): StartCommandInProcess(7061636b61676500696e7374616c6c00 package.install. [truncated])
+12-17 22:48:39.689 W/BroadcastQueue(  493): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:dev.couchtv.ontv flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-17 22:48:39.689 W/BroadcastQueue(  493): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:dev.couchtv.ontv flg=0x4000010 (has extras) } to com.google.android.apps.maps/com.google.android.libraries.social.peoplekit.thirdparty.viewcontrollers.ThirdPartyReceiver
+12-17 22:48:39.689 W/BroadcastQueue(  493): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:dev.couchtv.ontv flg=0x4000010 (has extras) } to com.google.android.apps.photos/com.google.android.libraries.social.peoplekit.thirdparty.viewcontrollers.ThirdPartyReceiver
+12-17 22:48:39.689 W/BroadcastQueue(  493): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:dev.couchtv.ontv flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-17 22:48:39.689 W/BroadcastQueue(  493): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:dev.couchtv.ontv flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-17 22:48:39.690 W/BroadcastQueue(  493): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:dev.couchtv.ontv flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-17 22:48:39.694 I/MediaProvider( 1620): Invalidating LocalCallingIdentity cache for package dev.couchtv.ontv. Reason: package android.intent.action.PACKAGE_REMOVED
+12-17 22:48:39.696 I/RollbackManager(  493): broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=dev.couchtv.ontv
+12-17 22:48:39.664 W/Binder:493_1F(  493): type=1400 audit(0.0:80): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-17 22:48:39.699 I/GsaVoiceInteractionSrv( 1611): O received Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:dev.couchtv.ontv flg=0x4000010 (has extras) }
+12-17 22:48:39.701 V/AvrcpMediaPlayerList(  693): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_REMOVED
+12-17 22:48:39.704 V/StorageManagerService(  493): Package dev.couchtv.ontv does not have legacy storage
+12-17 22:48:39.714 I/InputReader(  493): Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-17 22:48:39.719 I/RoleManagerService(  493): Granting default roles...
+12-17 22:48:39.724 D/CarrierSvcBindHelper( 1034): No carrier app for: 0
+12-17 22:48:39.732 D/CompatibilityChangeReporter(  493): Compat change id reported: 135634846; UID 10131; state: DISABLED
+12-17 22:48:39.732 D/CompatibilityChangeReporter(  493): Compat change id reported: 143937733; UID 10131; state: ENABLED
+12-17 22:48:39.733 D/CompatibilityChangeReporter(  493): Compat change id reported: 135634846; UID 1000; state: DISABLED
+12-17 22:48:39.740 D/Zygote  (  285): Forked child process 6117
+12-17 22:48:39.744 I/ActivityManager(  493): Start proc 6117:com.android.chrome/u0a131 for broadcast {com.android.chrome/org.chromium.chrome.browser.browserservices.ClientAppBroadcastReceiver}
+12-17 22:48:39.747 I/GeofencerStateMachine( 1136): removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_ALL packageName=dev.couchtv.ontv]
+12-17 22:48:39.760 D/Zygote  (  284): Forked child process 6123
+12-17 22:48:39.766 E/MDD     ( 1895): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/sharedminusonemodule/shared/SharedMinusOneData.pb.tmp
+12-17 22:48:39.768 I/ndroid.systemu(  702): Background concurrent copying GC freed 138167(6304KB) AllocSpace objects, 50(1264KB) LOS objects, 49% free, 7110KB/13MB, paused 21us total 112.137ms
+12-17 22:48:39.789 D/CompatibilityChangeReporter(  493): Compat change id reported: 135634846; UID 10122; state: DISABLED
+12-17 22:48:39.790 W/ActivityManager(  493): Slow operation: 56ms so far, now at startProcess: done updating battery stats
+12-17 22:48:39.790 W/ActivityManager(  493): Slow operation: 57ms so far, now at startProcess: building log message
+12-17 22:48:39.790 I/ActivityManager(  493): Start proc 6123:com.android.keychain/1000 for service {com.android.keychain/com.android.keychain.KeyChainService}
+12-17 22:48:39.790 W/ActivityManager(  493): Slow operation: 57ms so far, now at startProcess: starting to update pids map
+12-17 22:48:39.790 W/ActivityManager(  493): Slow operation: 57ms so far, now at startProcess: done updating pids map
+12-17 22:48:39.790 D/CompatibilityChangeReporter(  493): Compat change id reported: 143937733; UID 10122; state: ENABLED
+12-17 22:48:39.791 W/ndroid.keychai( 6123): Unexpected CPU variant for X86 using defaults: x86_64
+12-17 22:48:39.796 I/Fitness ( 1136): FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_REMOVED [CONTEXT service_id=17 ]
+12-17 22:48:39.828 W/WifiService(  493): Couldn't get PackageInfo for package:dev.couchtv.ontv
+12-17 22:48:39.828 D/WifiService(  493): Remove settings for package:dev.couchtv.ontv
+12-17 22:48:39.829 D/WifiConfigManager(  493): Remove all networks for app ApplicationInfo{c84e4e8 dev.couchtv.ontv}
+12-17 22:48:39.840 W/.android.chrom( 6117): Unexpected CPU variant for X86 using defaults: x86_64
+12-17 22:48:39.847 D/WifiConfigStore(  493): Writing to stores completed in 15 ms.
+12-17 22:48:39.847 I/PasspointManager(  493): No app ops listener found for dev.couchtv.ontv
+12-17 22:48:39.849 E/CarrierServices( 3037): [2] ecr.a: Invalid signature found for com.android.contacts: E39B7BFBE0A67D78292F6CC62E06CA27A2EBF255
+12-17 22:48:39.850 I/adbd    (  396): jdwp connection from 6123
+12-17 22:48:39.864 I/adbd    (  396): jdwp connection from 6117
+12-17 22:48:39.872 I/ndroid.keychai( 6123): The ClassLoaderContext is a special shared library.
+12-17 22:48:39.877 I/Icing   ( 1353): doRemovePackageData dev.couchtv.ontv [CONTEXT service_id=21 ]
+12-17 22:48:39.877 D/Zygote  (  284): Forked child process 6155
+12-17 22:48:39.878 W/ActivityManager(  493): Slow operation: 90ms so far, now at startProcess: returned from zygote!
+12-17 22:48:39.878 W/ActivityManager(  493): Slow operation: 90ms so far, now at startProcess: done updating battery stats
+12-17 22:48:39.878 W/ActivityManager(  493): Slow operation: 90ms so far, now at startProcess: building log message
+12-17 22:48:39.878 I/ActivityManager(  493): Start proc 6155:com.google.android.gms.ui/u0a122 for service {com.google.android.gms/com.google.android.gms.chimera.UiIntentOperationService}
+12-17 22:48:39.878 W/ActivityManager(  493): Slow operation: 90ms so far, now at startProcess: starting to update pids map
+12-17 22:48:39.879 W/ActivityManager(  493): Slow operation: 91ms so far, now at startProcess: done updating pids map
+12-17 22:48:39.884 I/.android.chrom( 6117): The ClassLoaderContext is a special shared library.
+12-17 22:48:39.885 D/nativeloader( 6117): classloader namespace configured for unbundled product apk. library_path=/product/app/Chrome/lib/x86:/product/app/Chrome/Chrome.apk!/lib/x86:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86:/product/lib:/system/product/lib
+12-17 22:48:39.888 E/CarrierServices( 3037): [2] ecr.a: Invalid signature found for com.android.contacts: E39B7BFBE0A67D78292F6CC62E06CA27A2EBF255
+12-17 22:48:39.891 I/.android.chrom( 6117): The ClassLoaderContext is a special shared library.
+12-17 22:48:39.664 W/Binder:493_1F(  493): type=1400 audit(0.0:81): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-17 22:48:39.893 W/Looper  (  493): Slow delivery took 205ms main h=android.app.ActivityThread$H c=android.app.-$$Lambda$LoadedApk$ReceiverDispatcher$Args$_BumDX2UKsnxLVrE6UJsJZkotuA@900c8f2 m=0
+12-17 22:48:39.897 I/DropBoxManagerService(  493): add tag=system_app_strictmode isTagEnabled=true flags=0x2
+12-17 22:48:39.664 W/Binder:493_1F(  493): type=1400 audit(0.0:82): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-17 22:48:39.899 W/WifiService(  493): Couldn't get PackageInfo for package:dev.couchtv.ontv
+12-17 22:48:39.899 D/WifiService(  493): Remove settings for package:dev.couchtv.ontv
+12-17 22:48:39.905 D/WifiConfigManager(  493): Remove all networks for app ApplicationInfo{64df2f9 dev.couchtv.ontv}
+12-17 22:48:39.905 D/ConnectivityService(  493): NetReassign [no changes]
+12-17 22:48:39.905 I/BgTaskExecutorImpl( 1895): Starting EXCLUSIVE background task TNG_MINUS_ONE_SYNC.
+12-17 22:48:39.910 I/TngMinusOneSync( 1895): Syncing TNG:-1
+12-17 22:48:39.922 D/nativeloader( 6117): classloader namespace configured for unbundled product apk. library_path=/product/app/Chrome/lib/x86:/product/app/Chrome/Chrome.apk!/lib/x86:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86:/product/lib:/system/product/lib
+12-17 22:48:39.922 W/.android.gms.u( 6155): Unexpected CPU variant for X86 using defaults: x86_64
+12-17 22:48:39.926 I/ConditionProviders(  493): Disallowing condition provider dev.couchtv.ontv
+12-17 22:48:39.943 D/NetworkSecurityConfig( 6123): No Network Security Config specified, using platform default
+12-17 22:48:39.944 D/NetworkSecurityConfig( 6123): No Network Security Config specified, using platform default
+12-17 22:48:39.944 I/adbd    (  396): jdwp connection from 6155
+12-17 22:48:39.950 W/DriveInitializer( 1353): Awaiting to be initialized
+12-17 22:48:39.955 D/WifiConfigStore(  493): Writing to stores completed in 46 ms.
+12-17 22:48:39.955 I/PasspointManager(  493): No app ops listener found for dev.couchtv.ontv
+12-17 22:48:39.961 I/LoadedApk( 6117): No resource references to update in package com.android.chrome.autofill_assistant
+12-17 22:48:39.961 I/LoadedApk( 6117): No resource references to update in package com.android.chrome.chime
+12-17 22:48:39.961 I/LoadedApk( 6117): No resource references to update in package com.android.chrome.test_dummy
+12-17 22:48:39.962 D/AF::TrackHandle(  376): OpPlayAudio: track:55 usage:13 not muted
+12-17 22:48:39.969 I/chatty  (  376): uid=1041(audioserver) Binder:376_3 identical 9 lines
+12-17 22:48:39.969 D/AF::TrackHandle(  376): OpPlayAudio: track:55 usage:13 not muted
+12-17 22:48:39.969 D/NetworkSecurityConfig( 6117): Using Network Security Config from resource network_security_config debugBuild: false
+12-17 22:48:39.970 I/.android.gms.u( 6155): The ClassLoaderContext is a special shared library.
+12-17 22:48:39.972 D/AF::TrackHandle(  376): OpPlayAudio: track:55 usage:13 not muted
+12-17 22:48:39.973 D/NetworkSecurityConfig( 6117): Using Network Security Config from resource network_security_config debugBuild: false
+12-17 22:48:39.973 D/AF::TrackHandle(  376): OpPlayAudio: track:55 usage:13 not muted
+12-17 22:48:39.974 I/chatty  (  376): uid=1041(audioserver) Binder:376_3 identical 2 lines
+12-17 22:48:39.974 D/AF::TrackHandle(  376): OpPlayAudio: track:55 usage:13 not muted
+12-17 22:48:39.982 I/.android.gms.u( 6155): The ClassLoaderContext is a special shared library.
+12-17 22:48:39.993 I/.android.gms.u( 6155): The ClassLoaderContext is a special shared library.
+12-17 22:48:39.993 D/nativeloader( 6155): classloader namespace configured for unbundled product apk. library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-17 22:48:40.007 W/KeyChain( 6123): Creating new DB.
+12-17 22:48:40.008 D/Launcher.Model(  973): package removed received dev.couchtv.ontv
+12-17 22:48:40.009 D/PackageUpdatedTask(  973): Removing app icondev.couchtv.ontv
+12-17 22:48:40.015 D/NetworkSecurityConfig( 6155): Using Network Security Config from resource network_security_config debugBuild: false
+12-17 22:48:40.017 D/ModelWriter(  973): removing items from db 
+12-17 22:48:40.017 D/ModelWriter(  973): java.lang.Exception
+12-17 22:48:40.017 D/ModelWriter(  973): 	at com.android.launcher3.model.ModelWriter.deleteItemsFromDatabase(SourceFile:4)
+12-17 22:48:40.017 D/ModelWriter(  973): 	at com.android.launcher3.model.BaseModelUpdateTask.deleteAndBindComponentsRemoved(SourceFile:2)
+12-17 22:48:40.017 D/ModelWriter(  973): 	at com.android.launcher3.model.PackageUpdatedTask.execute(SourceFile:158)
+12-17 22:48:40.017 D/ModelWriter(  973): 	at com.android.launcher3.model.BaseModelUpdateTask.run(SourceFile:2)
+12-17 22:48:40.017 D/ModelWriter(  973): 	at android.os.Handler.handleCallback(Handler.java:938)
+12-17 22:48:40.017 D/ModelWriter(  973): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-17 22:48:40.017 D/ModelWriter(  973): 	at android.os.Looper.loop(Looper.java:223)
+12-17 22:48:40.017 D/ModelWriter(  973): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-17 22:48:40.019 D/NetworkSecurityConfig( 6155): Using Network Security Config from resource network_security_config debugBuild: false
+12-17 22:48:40.044 W/SQLiteLog( 1353): (28) double-quoted string literal: "dev.couchtv.ontv"
+12-17 22:48:40.076 I/ActivityManager(  493): Killing 3420:com.google.android.calendar/u0a146 (adj 985): empty #17
+12-17 22:48:40.084 I/ContentMaintenance( 1353): Internal cache bytes used: 0; limit: 100000000; download size: 0
+12-17 22:48:40.105 I/RealtimeCacheCleanup( 1353): Beginning Realtime garbage collection.
+12-17 22:48:40.117 I/Zygote  (  284): Process 3420 exited due to signal 9 (Killed)
+12-17 22:48:40.125 W/Looper  (  493): Drained
+12-17 22:48:40.137 I/libprocessgroup(  493): Successfully killed process cgroup uid 10146 pid 3420 in 47ms
+12-17 22:48:40.142 I/PinnedContentDownloader( 1353): Finished downloading pinned content.
+12-17 22:48:40.145 W/DynamiteModule( 6155): Local module descriptor class for providerinstaller not found.
+12-17 22:48:40.146 I/RealtimeCacheCleanup( 1353): Finished Realtime garbage collection.
+12-17 22:48:40.149 W/ProviderHelper( 6155): Unknown dynamite feature providerinstaller
+12-17 22:48:40.161 I/DynamiteModule( 6155): Considering local module providerinstaller:0 and remote module providerinstaller:0
+12-17 22:48:40.161 W/ProviderInstaller( 6155): Failed to load providerinstaller module: No acceptable module found. Local version is 0 and remote version is 0.
+12-17 22:48:40.168 V/NativeCrypto( 6155): Registering com/google/android/gms/org/conscrypt/NativeCrypto's 286 native methods...
+12-17 22:48:40.184 I/ProviderInstaller( 6155): Installed default security provider GmsCore_OpenSSL
+12-17 22:48:40.197 I/Safeboot( 6155): Checking safeboot...
+12-17 22:48:40.198 I/Safeboot( 6155): Not entering safeboot; wrong process.
+12-17 22:48:40.239 W/bdhq    ( 6155): Primes not initialized, returning default (no-op) Primes instance which will ignore all calls. Please call Primes.initialize(...) before using any Primes API.
+12-17 22:48:40.288 W/Binder:493_4(  493): type=1400 audit(0.0:83): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-17 22:48:40.384 D/CompatibilityChangeReporter(  493): Compat change id reported: 135634846; UID 10092; state: DISABLED
+12-17 22:48:40.384 D/CompatibilityChangeReporter(  493): Compat change id reported: 143937733; UID 10092; state: ENABLED
+12-17 22:48:40.389 D/Zygote  (  284): Forked child process 6214
+12-17 22:48:40.390 I/ActivityManager(  493): Start proc 6214:com.google.android.documentsui/u0a92 for broadcast {com.google.android.documentsui/com.android.documentsui.PackageReceiver}
+12-17 22:48:40.394 W/oid.documentsu( 6214): Unexpected CPU variant for X86 using defaults: x86_64
+12-17 22:48:40.398 I/adbd    (  396): jdwp connection from 6214
+12-17 22:48:40.426 I/oid.documentsu( 6214): The ClassLoaderContext is a special shared library.
+12-17 22:48:40.438 D/NetworkSecurityConfig( 6214): No Network Security Config specified, using platform default
+12-17 22:48:40.438 D/NetworkSecurityConfig( 6214): No Network Security Config specified, using platform default
+12-17 22:48:40.444 I/servicemanager(  161): Notifying apexservice they have clients: 1
+12-17 22:48:40.444 I/servicemanager(  161): Notifying apexservice they have clients: 0
+12-17 22:48:40.683 I/AidlLazyServiceRegistrar(    0): Process has 1 (of 1 available) client(s) in use after notification android.apex.IApexService has clients: 1
+12-17 22:48:40.688 I/AidlLazyServiceRegistrar(    0): Process has 0 (of 1 available) client(s) in use after notification android.apex.IApexService has clients: 0
+12-17 22:48:40.458 I/BpBinder(  161): onLastStrongRef automatically unlinking death recipients: <uncached descriptor>
+12-17 22:48:40.694 I/AidlLazyServiceRegistrar(    0): Trying to shut down the service. No clients in use for any service in process.
+12-17 22:48:40.699 I/AidlLazyServiceRegistrar(    0): Unregistered all clients and exiting
+12-17 22:48:40.703 I/init    (    0): Service 'apexd' (pid 6088) exited with status 0 oneshot service took 1.397000 seconds in background
+12-17 22:48:40.706 I/init    (    0): Sending signal 9 to service 'apexd' (pid 6088) process group...
+12-17 22:48:40.708 I/libprocessgroup(    0): Successfully killed process cgroup uid 0 pid 6088 in 0ms
+12-17 22:48:40.490 D/DocumentsApplication( 6214): OverlayManager.setEnabled() result: true
+12-17 22:48:40.491 I/ActivityManager(  493): Killing 5169:com.google.android.apps.docs/u0a140 (adj 985): empty #17
+12-17 22:48:40.510 I/MediaProvider( 1620): Begin Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:dev.couchtv.ontv flg=0x5000010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-17 22:48:40.510 E/ActivityManager(  493): ProcessRecord{4445bd1 5169:com.google.android.apps.docs/u0a140} was killed by AM but isn't really dead
+12-17 22:48:40.511 E/ActivityManager(  493): ProcessRecord{4445bd1 5169:com.google.android.apps.docs/u0a140} is attached to a previous process
+12-17 22:48:40.512 E/ActivityManager(  493): Already have existing proc ProcessRecord{4445bd1 5169:com.google.android.apps.docs/u0a140} when adding ProcessRecord{4b68174 0:com.google.android.apps.docs/u0a140}
+12-17 22:48:40.512 D/CompatibilityChangeReporter(  493): Compat change id reported: 135634846; UID 10140; state: DISABLED
+12-17 22:48:40.512 E/ActivityManager(  493): ProcessRecord{4445bd1 5169:com.google.android.apps.docs/u0a140} refused to die, but we need to launch ProcessRecord{4b68174 0:com.google.android.apps.docs/u0a140}
+12-17 22:48:40.512 D/CompatibilityChangeReporter(  493): Compat change id reported: 143937733; UID 10140; state: DISABLED
+12-17 22:48:40.513 I/MediaProvider( 1620): End Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:dev.couchtv.ontv flg=0x5000010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-17 22:48:40.516 I/DropBoxManagerService(  493): add tag=system_server_wtf isTagEnabled=true flags=0x2
+12-17 22:48:40.526 D/Zygote  (  284): Forked child process 6238
+12-17 22:48:40.518 I/chatty  (  493): uid=1000(system) ActivityManager identical 2 lines
+12-17 22:48:40.519 I/DropBoxManagerService(  493): add tag=system_server_wtf isTagEnabled=true flags=0x2
+12-17 22:48:40.526 I/ActivityManager(  493): Start proc 6238:com.google.android.apps.docs/u0a140 for content provider {com.google.android.apps.docs/com.google.android.apps.docs.storagebackend.StorageBackendContentProvider}
+12-17 22:48:40.533 W/droid.apps.doc( 6238): Unexpected CPU variant for X86 using defaults: x86_64
+12-17 22:48:40.537 I/Zygote  (  284): Process 5169 exited due to signal 9 (Killed)
+12-17 22:48:40.538 W/PackageParsing(  493): Unknown element under service: property at /data/app/vmdl2050740077.tmp/base.apk Binary XML file line #196
+12-17 22:48:40.540 W/RuleEvaluation(  493): Integrity rule files are not available.
+12-17 22:48:40.540 I/PackageManager(  493): Integrity check passed for file:///data/app/vmdl2050740077.tmp
+12-17 22:48:40.542 W/PackageParsing(  493): Unknown element under service: property at /data/app/vmdl2050740077.tmp/base.apk Binary XML file line #196
+12-17 22:48:40.546 I/adbd    (  396): jdwp connection from 6238
+12-17 22:48:40.550 D/ApplicationLoaders( 6238): Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-17 22:48:40.551 I/droid.apps.doc( 6238): The ClassLoaderContext is a special shared library.
+12-17 22:48:40.553 I/droid.apps.doc( 6238): The ClassLoaderContext is a special shared library.
+12-17 22:48:40.555 D/nativeloader( 6238): classloader namespace configured for unbundled product apk. library_path=/product/app/Drive/lib/x86_64:/product/app/Drive/Drive.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-17 22:48:40.556 D/CompatibilityChangeReporter(  493): Compat change id reported: 135549675; UID 10168; state: ENABLED
+12-17 22:48:40.570 D/PackageManager(  493): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 22:48:40.570 D/PackageManager(  493): Clear ephemeral installer activity
+12-17 22:48:40.570 V/StorageManagerService(  493): Package null does not have legacy storage
+12-17 22:48:40.570 I/MediaProvider( 1620): Invalidating LocalCallingIdentity cache for package dev.couchtv.ontv. Reason: op android:read_external_storage
+12-17 22:48:40.571 I/chatty  ( 1620): uid=10161(com.google.android.providers.media.module) Binder:1620_5 identical 1 line
+12-17 22:48:40.571 I/MediaProvider( 1620): Invalidating LocalCallingIdentity cache for package dev.couchtv.ontv. Reason: op android:read_external_storage
+12-17 22:48:40.573 D/NetworkSecurityConfig( 6238): Using Network Security Config from resource network_security_config debugBuild: false
+12-17 22:48:40.574 D/NetworkSecurityConfig( 6238): Using Network Security Config from resource network_security_config debugBuild: false
+12-17 22:48:40.576 I/PackageDexOptimizer(  493): Running dexopt (dexoptNeeded=1) on: /data/app/~~nPBB6sykGUVX5Q0NzY_BDg==/dev.couchtv.ontv-vXB8373Blg1V3JfO2QlRcg==/base.apk pkg=dev.couchtv.ontv isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~nPBB6sykGUVX5Q0NzY_BDg==/dev.couchtv.ontv-vXB8373Blg1V3JfO2QlRcg==/oat classLoaderContext=PCL[]{}
+12-17 22:48:40.577 V/installd(  421): DexInv: --- BEGIN '/data/app/~~nPBB6sykGUVX5Q0NzY_BDg==/dev.couchtv.ontv-vXB8373Blg1V3JfO2QlRcg==/base.apk' ---
+12-17 22:48:40.579 I/libprocessgroup(  493): Successfully killed process cgroup uid 10140 pid 5169 in 86ms
+12-17 22:48:40.579 I/libprocessgroup(  493): Successfully killed process cgroup uid 10140 pid 5169 in 0ms
+12-17 22:48:40.593 W/droid.apps.doc( 6238): Accessing hidden field Ljava/util/Collections$SynchronizedCollection;->mutex:Ljava/lang/Object; (greylist-max-o, reflection, denied)
+12-17 22:48:40.593 W/droid.apps.doc( 6238): Accessing hidden method Ljava/util/Collections$SynchronizedSet;-><init>(Ljava/util/Set;Ljava/lang/Object;)V (greylist-max-o, reflection, denied)
+12-17 22:48:40.593 W/droid.apps.doc( 6238): Accessing hidden method Ljava/util/Collections$SynchronizedCollection;-><init>(Ljava/util/Collection;Ljava/lang/Object;)V (greylist-max-o, reflection, denied)
+12-17 22:48:40.598 W/dex2oat32( 6257): Unexpected CPU variant for X86 using defaults: x86_64
+12-17 22:48:40.598 I/dex2oat32( 6257): /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --classpath-dir=/data/app/~~nPBB6sykGUVX5Q0NzY_BDg==/dev.couchtv.ontv-vXB8373Blg1V3JfO2QlRcg== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=install
+12-17 22:48:40.600 I/dex2oat32( 6257): setting boot class path to /apex/com.android.art/javalib/core-oj.jar:/apex/com.android.art/javalib/core-libart.jar:/apex/com.android.art/javalib/core-icu4j.jar:/apex/com.android.art/javalib/okhttp.jar:/apex/com.android.art/javalib/bouncycastle.jar:/apex/com.android.art/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system/framework/framework-atb-backward-compatibility.jar
+12-17 22:48:40.626 I/GAv4    ( 6238): Google Analytics 202.3.00 is starting up. To enable debug logging on a device run:
+12-17 22:48:40.626 I/GAv4    ( 6238):   adb shell setprop log.tag.GAv4 DEBUG
+12-17 22:48:40.626 I/GAv4    ( 6238):   adb logcat -s GAv4
+12-17 22:48:40.637 W/FieldDefinition( 6238): [RxCachedThreadScheduler-8] Ignoring isIndexed constraint as field also has uniqueness constraint (on just this field, and therefore SQLite will have to create an index on that. For field: bok$a@be4d1a4
+12-17 22:48:40.646 I/TetheringManager( 6238): registerTetheringEventCallback:com.google.android.apps.docs
+12-17 22:48:40.647 W/GAv4    ( 6238): CampaignTrackingReceiver is not registered, not exported or is disabled. Installation campaign tracking is not possible. See http://goo.gl/8Rd3yj for instructions.
+12-17 22:48:40.670 I/ActivityManager(  493): Killing 4964:com.google.android.configupdater/u0a117 (adj 985): empty #17
+12-17 22:48:40.676 I/ProvidersCache( 6214): Provider returned no roots. Possibly naughty: com.google.android.apps.docs.storage
+12-17 22:48:40.683 I/Zygote  (  284): Process 4964 exited due to signal 9 (Killed)
+12-17 22:48:40.693 I/PeopleChimeraService( 1353): onService. callbacks = zup@342198f, request = com.google.android.gms.common.internal.GetServiceRequest@a88a41c
+12-17 22:48:40.718 I/libprocessgroup(  493): Successfully killed process cgroup uid 10117 pid 4964 in 44ms
+12-17 22:48:40.739 D/CompatibilityChangeReporter( 6238): Compat change id reported: 119147584; UID 10140; state: DISABLED
+12-17 22:48:40.988 I/Icing   ( 1353): Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms [CONTEXT service_id=21 ]
+12-17 22:48:40.997 I/Icing   ( 1353): Indexing com.google.android.gms-apps from com.google.android.gms [CONTEXT service_id=21 ]
+12-17 22:48:41.004 I/Icing   ( 1353): Indexing done com.google.android.gms-internal.3p:MobileApplication [CONTEXT service_id=21 ]
+12-17 22:48:41.004 I/Icing   ( 1353): Indexing done com.google.android.gms-apps [CONTEXT service_id=21 ]
+12-17 22:48:41.498 I/dex2oat32( 6257): dex2oat took 902.016ms (1.244s cpu) (threads: 2) arena alloc=26KB (26976B) java alloc=7786KB (7973024B) native alloc=14MB (15428800B) free=5425KB (5555312B)
+12-17 22:48:41.503 V/installd(  421): DexInv: --- END '/data/app/~~nPBB6sykGUVX5Q0NzY_BDg==/dev.couchtv.ontv-vXB8373Blg1V3JfO2QlRcg==/base.apk' (success) ---
+12-17 22:48:41.511 E/installd(  421): Couldn't opendir /data/app/vmdl2050740077.tmp: No such file or directory
+12-17 22:48:41.511 E/installd(  421): Failed to delete /data/app/vmdl2050740077.tmp: No such file or directory
+12-17 22:48:41.513 I/abb     ( 4745): oneway function results will be dropped but finished with status OK and parcel size 4
+12-17 22:48:41.508 W/Binder:493_4(  493): type=1400 audit(0.0:84): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-17 22:48:41.536 I/MediaProvider( 1620): Invalidating LocalCallingIdentity cache for package dev.couchtv.ontv. Reason: package android.intent.action.PACKAGE_ADDED
+12-17 22:48:41.537 I/InputReader(  493): Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-17 22:48:41.540 I/RoleManagerService(  493): Granting default roles...
+12-17 22:48:41.540 I/PermissionControllerServiceImpl(  729): Updating user sensitive for uid 10168
+12-17 22:48:41.542 V/AvrcpMediaPlayerList(  693): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_ADDED
+12-17 22:48:41.542 D/AvrcpMediaPlayerList(  693): Name of package changed: dev.couchtv.ontv
+12-17 22:48:41.544 W/BroadcastQueue(  493): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:dev.couchtv.ontv flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-17 22:48:41.544 W/BroadcastQueue(  493): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:dev.couchtv.ontv flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-17 22:48:41.544 W/BroadcastQueue(  493): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:dev.couchtv.ontv flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-17 22:48:41.544 W/BroadcastQueue(  493): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:dev.couchtv.ontv flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-17 22:48:41.544 W/BroadcastQueue(  493): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:dev.couchtv.ontv flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-17 22:48:41.544 W/BroadcastQueue(  493): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:dev.couchtv.ontv flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-17 22:48:41.545 I/GsaVoiceInteractionSrv( 1611): O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:dev.couchtv.ontv flg=0x4000010 (has extras) }
+12-17 22:48:41.566 W/GCM     ( 1136): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:dev.couchtv.ontv flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-17 22:48:41.567 I/Auth    ( 1353): [SupervisedAccountIntentOperation] onHandleIntent(): android.intent.action.PACKAGE_ADDED
+12-17 22:48:41.567 I/Auth    ( 1353): [SupervisedAccountIntentOperation] This operation is disabled
+12-17 22:48:41.595 W/ActivityManager(  493): Unable to start service Intent { act=com.google.android.gms.auth.key.retrieval.service.START pkg=com.google.android.gms } U=0: not found
+12-17 22:48:41.595 W/GCM     ( 1136): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:dev.couchtv.ontv flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-17 22:48:41.596 I/Telecom (  493): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: DDC.oR@AJk
+12-17 22:48:41.602 W/ActivityManager(  493): Unbind failed: could not find connection for android.os.BinderProxy@fd0ac0f
+12-17 22:48:41.608 I/ChromeSync( 1353): [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:dev.couchtv.ontv flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-17 22:48:41.612 I/FontsPackageChangeOp( 1353): Package dev.couchtv.ontv has no metadata
+12-17 22:48:41.618 D/CarrierSvcBindHelper( 1034): No carrier app for: 0
+12-17 22:48:41.619 E/GmsClient( 1353): unable to connect to service: com.google.android.gms.auth.key.retrieval.service.START on com.google.android.gms
+12-17 22:48:41.631 D/CarrierConfigLoader( 1034): mHandler: 9 phoneId: 0
+12-17 22:48:41.636 I/ProvidersCache( 6214): Provider returned no roots. Possibly naughty: com.google.android.apps.docs.storage
+12-17 22:48:41.643 I/ChromeSync( 1353): [Persistence,AffiliationManager] One of affiliation or grouping data for android://oB3huG9yCWB-DCj83ZO_oaRel597LbGjrUQa7-evrjItjhKHZSFIhNPTd-aSypr-OdYgYsO-ysEbztKIj88grA==@dev.couchtv.ontv/ was not found. Marking affiliation data as stale...
+12-17 22:48:41.671 I/cmd     ( 6315): oneway function results will be dropped but finished with status OK and parcel size 4
+12-17 22:48:41.676 I/system_server(  493): Background concurrent copying GC freed 139942(6912KB) AllocSpace objects, 49(2876KB) LOS objects, 50% free, 19MB/39MB, paused 23us total 168.949ms
+12-17 22:48:41.508 W/Binder:493_4(  493): type=1400 audit(0.0:85): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-17 22:48:41.729 I/cmd     ( 6326): oneway function results will be dropped but finished with status OK and parcel size 4
+12-17 22:48:41.508 W/Binder:493_4(  493): type=1400 audit(0.0:86): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-17 22:48:41.766 D/EventSequenceValidator(  493): inc AccIntentStartedEvents to 2
+12-17 22:48:41.767 I/ActivityTaskManager(  493): START u0 {flg=0x10000000 cmp=dev.couchtv.ontv/.SetupActivity} from uid 2000
+12-17 22:48:41.771 D/CompatibilityChangeReporter(  493): Compat change id reported: 135634846; UID 10168; state: DISABLED
+12-17 22:48:41.772 D/CompatibilityChangeReporter(  493): Compat change id reported: 143937733; UID 10168; state: ENABLED
+12-17 22:48:41.830 I/perfetto(  414): ing_service_impl.cc:758 Configured tracing session 3, #sources:1, duration:5000 ms, #buffers:1, total buffer size:4096 KB, total sessions:1, uid:1071 session name: ""
+12-17 22:48:41.830 I/perfetto(  413): probes_producer.cc:230  Ftrace setup (target_buf=3)
+12-17 22:48:41.843 I/perfetto(  413): ftrace_procfs.cc:176    enabled ftrace
+12-17 22:48:42.080 W/perfetto(    0): enabled ftrace
+12-17 22:48:41.855 D/Zygote  (  284): Forked child process 6339
+12-17 22:48:41.856 W/ActivityManager(  493): Slow operation: 86ms so far, now at startProcess: returned from zygote!
+12-17 22:48:41.856 W/ActivityManager(  493): Slow operation: 86ms so far, now at startProcess: done updating battery stats
+12-17 22:48:41.856 W/ActivityManager(  493): Slow operation: 86ms so far, now at startProcess: building log message
+12-17 22:48:41.856 I/ActivityManager(  493): Start proc 6339:dev.couchtv.ontv/u0a168 for pre-top-activity {dev.couchtv.ontv/dev.couchtv.ontv.SetupActivity}
+12-17 22:48:41.856 W/ActivityManager(  493): Slow operation: 86ms so far, now at startProcess: starting to update pids map
+12-17 22:48:41.856 W/ActivityManager(  493): Slow operation: 86ms so far, now at startProcess: done updating pids map
+12-17 22:48:41.876 W/ev.couchtv.ont( 6339): Unexpected CPU variant for X86 using defaults: x86_64
+12-17 22:48:41.879 I/adbd    (  396): jdwp connection from 6339
+12-17 22:48:41.945 D/NetworkSecurityConfig( 6339): Using Network Security Config from resource network_security_config debugBuild: false
+12-17 22:48:41.947 W/BroadcastQueue(  493): Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-17 22:48:41.947 W/BroadcastQueue(  493): Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-17 22:48:41.945 D/NetworkSecurityConfig( 6339): Using Network Security Config from resource network_security_config debugBuild: false
+12-17 22:48:41.948 D/EglHelper(  702): createEglContext start
+12-17 22:48:41.968 D/EGL_emulation(  702): eglCreateContext: 0x7544158f1190: maj 3 min 0 rcv 3
+12-17 22:48:41.968 D/EglHelper(  702): createEglContext done
+12-17 22:48:41.968 D/EglHelper(  702): createEglSurface start
+12-17 22:48:42.012 V/NativeCrypto( 6339): Registering org/conscrypt/NativeCrypto's 288 native methods...
+12-17 22:48:42.017 D/EglHelper(  702): createEglSurface done
+12-17 22:48:42.044 I/couchtv.wake( 6339): start noted: hand
+12-17 22:48:42.055 D/libEGL  ( 6339): loaded /vendor/lib64/egl/libEGL_emulation.so
+12-17 22:48:42.057 D/libEGL  ( 6339): loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-17 22:48:42.072 D/libEGL  ( 6339): loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-17 22:48:42.096 I/couchtv.wake( 6339): looked back: a wake 93 s ago, the rule did not want Couch TV open
+12-17 22:48:42.105 I/WifiService(  493): acquireWifiLock uid=10168 lockMode=3
+12-17 22:48:42.113 I/WifiService(  493): acquireMulticastLock uid=10168
+12-17 22:48:42.127 I/couchtv ( 6339): server on port 5400
+12-17 22:48:42.132 I/couchtv.selfrepair( 6339): scheduled the self check
+12-17 22:48:42.146 D/HostConnection( 6339): HostConnection::get() New Host Connection established 0x75442583ab10, tid 6363
+12-17 22:48:42.157 D/HostConnection( 6339): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-17 22:48:42.167 I/hwservicemanager(  162): getTransport: Cannot find entry android.hardware.configstore@1.0::ISurfaceFlingerConfigs/default in either framework or device manifest.
+12-17 22:48:42.169 D/EGL_emulation( 6339): eglCreateContext: 0x754415889e30: maj 3 min 0 rcv 3
+12-17 22:48:42.295 D/NotificationService(  493): 0|dev.couchtv.ontv|1|null|10168: granting content://settings/system/notification_sound
+12-17 22:48:42.295 I/chatty  (  493): uid=1000(system) Binder:493_3 identical 2 lines
+12-17 22:48:42.295 D/NotificationService(  493): 0|dev.couchtv.ontv|1|null|10168: granting content://settings/system/notification_sound
+12-17 22:48:42.295 W/NotificationHistory(  493): Attempted to add notif for locked/gone/disabled user 0
+12-17 22:48:42.305 D/InterruptionStateProvider(  702): No bubble up: not allowed to bubble: 0|dev.couchtv.ontv|1|null|10168
+12-17 22:48:42.305 D/InterruptionStateProvider(  702): No heads up: unimportant notification: 0|dev.couchtv.ontv|1|null|10168
+12-17 22:48:42.338 D/InterruptionStateProvider(  702): No bubble up: not allowed to bubble: 0|dev.couchtv.ontv|1|null|10168
+12-17 22:48:42.340 D/EGL_emulation( 6339): eglMakeCurrent: 0x754415889e30: ver 3 0 (tinfo 0x7543b588dcf0) (first time)
+12-17 22:48:42.345 D/InterruptionStateProvider(  702): No heads up: unimportant notification: 0|dev.couchtv.ontv|1|null|10168
+12-17 22:48:42.367 I/hwservicemanager(  162): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-17 22:48:42.367 I/Gralloc4( 6339): mapper 4.x is not supported
+12-17 22:48:42.368 D/HostConnection( 6339): createUnique: call
+12-17 22:48:42.368 D/HostConnection( 6339): HostConnection::get() New Host Connection established 0x754425839190, tid 6363
+12-17 22:48:42.377 D/HostConnection( 6339): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-17 22:48:42.519 W/BroadcastQueue(  493): Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-17 22:48:42.519 W/BroadcastQueue(  493): Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-17 22:48:42.601 W/YouTubeMusic( 5648): Could not register for notifications with InnerTube: 
+12-17 22:48:42.601 W/YouTubeMusic( 5648): rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+12-17 22:48:42.601 W/YouTubeMusic( 5648): 	at rex.b(PG:18)
+12-17 22:48:42.601 W/YouTubeMusic( 5648): 	at uqp.f(PG:65)
+12-17 22:48:42.601 W/YouTubeMusic( 5648): 	at uqp.g(PG:134)
+12-17 22:48:42.601 W/YouTubeMusic( 5648): 	at uqp.b(PG:99)
+12-17 22:48:42.601 W/YouTubeMusic( 5648): 	at uqn.run(Unknown Source:1)
+12-17 22:48:42.601 W/YouTubeMusic( 5648): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+12-17 22:48:42.601 W/YouTubeMusic( 5648): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-17 22:48:42.601 W/YouTubeMusic( 5648): 	at ywx.run(Unknown Source:1)
+12-17 22:48:42.601 W/YouTubeMusic( 5648): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-17 22:48:42.601 W/YouTubeMusic( 5648): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-17 22:48:42.601 W/YouTubeMusic( 5648): 	at pqt.run(PG:13)
+12-17 22:48:42.601 W/YouTubeMusic( 5648): 	at java.lang.Thread.run(Thread.java:923)
+12-17 22:48:42.601 W/YouTubeMusic( 5648): Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+12-17 22:48:42.601 W/YouTubeMusic( 5648): 	at zsp.a(PG:135)
+12-17 22:48:42.601 W/YouTubeMusic( 5648): 	at zsp.get(PG:91)
+12-17 22:48:42.601 W/YouTubeMusic( 5648): 	at rex.b(PG:17)
+12-17 22:48:42.601 W/YouTubeMusic( 5648): 	... 11 more
+12-17 22:48:42.601 W/YouTubeMusic( 5648): Caused by: qjl: Precondition check failed.
+12-17 22:48:42.601 W/YouTubeMusic( 5648): 	at rdu.b(PG:106)
+12-17 22:48:42.601 W/YouTubeMusic( 5648): 	at pyo.a(PG:61)
+12-17 22:48:42.601 W/YouTubeMusic( 5648): 	at pxo.run(Unknown Source:17)
+12-17 22:48:42.601 W/YouTubeMusic( 5648): 	... 4 more
+12-17 22:48:42.601 W/YouTubeMusic( 5648): Caused by: bjj
+12-17 22:48:42.601 W/YouTubeMusic( 5648): 	at pxo.run(Unknown Source:13)
+12-17 22:48:42.601 W/YouTubeMusic( 5648): 	... 4 more
+12-17 22:48:42.728 I/Icing   ( 1353): Indexing com.google.android.gms-apps from com.google.android.gms [CONTEXT service_id=21 ]
+12-17 22:48:42.746 I/Icing   ( 1353): Indexing done com.google.android.gms-apps [CONTEXT service_id=21 ]
+12-17 22:48:42.746 I/Icing   ( 1353): Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms [CONTEXT service_id=21 ]
+12-17 22:48:42.753 I/Icing   ( 1353): Indexing done com.google.android.gms-internal.3p:MobileApplication [CONTEXT service_id=21 ]
+12-17 22:48:42.772 I/cmd     ( 6331): oneway function results will be dropped but finished with status OK and parcel size 4
+12-17 22:48:42.773 D/EventSequenceValidator(  493): dec AccIntentStartedEvents to 1
+12-17 22:48:42.774 D/ArtManagerInternalImpl(  493): /data/misc/iorapd/dev.couchtv.ontv/510041/dev.couchtv.ontv.SetupActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-17 22:48:42.777 I/ActivityTaskManager(  493): Displayed dev.couchtv.ontv/.SetupActivity: +1s0ms
+12-17 22:48:42.794 I/PBSessionCacheImpl( 1895): Deleted sessionId[8336095686169948] from persistence.
+12-17 22:48:42.808 W/ServiceManager(  343): Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10168 pid=6339
+12-17 22:48:42.808 D/PermissionCache(  343): checking android.permission.ACCESS_SURFACE_FLINGER for uid=10168 => denied (177 us)
+12-17 22:48:42.818 W/SearchServiceCore( 1895): Abort, client detached.
+12-17 22:48:43.660 W/DynamiteModule( 6238): Local module descriptor class for providerinstaller not found.
+12-17 22:48:43.661 W/ProviderHelper( 1136): Unknown dynamite feature providerinstaller
+12-17 22:48:43.661 W/ProviderInstaller( 6238): Failed to load providerinstaller module: No acceptable module found. Local version is 0 and remote version is 0.
+12-17 22:48:43.665 I/droid.apps.doc( 6238): The ClassLoaderContext is a special shared library.
+12-17 22:48:43.668 I/droid.apps.doc( 6238): The ClassLoaderContext is a special shared library.
+12-17 22:48:43.669 D/nativeloader( 6238): classloader namespace configured for unbundled product apk. library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-17 22:48:43.672 V/NativeCrypto( 6238): Registering com/google/android/gms/org/conscrypt/NativeCrypto's 286 native methods...
+12-17 22:48:43.679 I/ProviderInstaller( 6238): Installed default security provider GmsCore_OpenSSL
+12-17 22:48:44.530 I/PeriodicStatsRunner( 1389): PeriodicStatsRunner.call():180 call()
+12-17 22:48:44.530 I/PeriodicStatsRunner( 1389): PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-17 22:48:45.521 W/ActivityManager(  493): Unable to start service Intent { act=com.google.android.gms.drive.ApiService.RESET_AFTER_BOOT flg=0x4 cmp=com.google.android.gms/.drive.api.ApiService (has extras) } U=0: not found
+12-17 22:48:45.527 I/Vision  ( 1353): Requesting optional module download of ocr.
+12-17 22:48:45.527 I/Vision  ( 1353): Checking for download completion for 141036 -- ocr
+12-17 22:48:46.832 I/perfetto(  413): probes_producer.cc:329  Producer stop (id=3)
+12-17 22:48:46.832 E/libc    (  414): The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-17 22:48:46.833 I/perfetto(  414): ng_service_impl.cc:1948 Tracing session 3 ended, total sessions:0
+12-17 22:48:46.834 I/iorapd  (  422): Perfetto TraceBuffer saved to file: /data/misc/iorapd/dev.couchtv.ontv/510041/dev.couchtv.ontv.SetupActivity/raw_traces/1797547726834107648.perfetto_trace.pb
+12-17 22:48:46.834 I/perfetto(  413): ftrace_procfs.cc:183    disabled ftrace
+12-17 22:48:47.072 W/perfetto(    0): disabled ftrace
+12-17 22:48:47.848 I/PeriodicStatsRunner( 1389): PeriodicStatsRunner.call():180 call()
+12-17 22:48:47.848 I/PeriodicStatsRunner( 1389): PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-17 22:48:48.503 W/healthd (    0): battery none chg=a
+12-17 22:48:49.683 I/DropBoxManagerService(  493): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-17 22:48:50.683 D/CompatibilityChangeReporter( 6214): Compat change id reported: 150939131; UID 10092; state: ENABLED
+12-17 22:48:50.683 I/ProvidersCache( 6214): Updating roots due to change on user 0at content://com.google.android.apps.docs.storage/root
+12-17 22:48:50.690 I/ProvidersCache( 6214): Provider returned no roots. Possibly naughty: com.google.android.apps.docs.storage
+12-17 22:48:49.699 I/chatty  (  493): uid=1000(system) android.io identical 5 lines
+12-17 22:48:49.704 I/DropBoxManagerService(  493): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-17 22:48:51.686 W/BroadcastQueue(  493): Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-17 22:48:51.686 W/BroadcastQueue(  493): Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-17 22:48:52.848 I/hwservicemanager(  162): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-17 22:48:52.848 I/Gralloc4( 6388): mapper 4.x is not supported
+12-17 22:48:52.852 D/HostConnection( 6388): createUnique: call
+12-17 22:48:52.853 D/HostConnection( 6388): HostConnection::get() New Host Connection established 0x7751df919cd0, tid 6388
+12-17 22:48:52.865 D/HostConnection( 6388): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-17 22:48:53.039 D/AndroidRuntime( 6392): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-17 22:48:53.041 E/libc    ( 6392): Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-17 22:48:53.041 E/libc    ( 6392): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-17 22:48:53.041 I/AndroidRuntime( 6392): Using default boot image
+12-17 22:48:53.041 E/libc    ( 6392): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-17 22:48:53.041 I/AndroidRuntime( 6392): Leaving lock profiling enabled
+12-17 22:48:53.041 E/libc    ( 6392): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-17 22:48:53.042 I/app_process( 6392): Core platform API reporting enabled, enforcing=false
+12-17 22:48:53.036 W/app_process( 6392): type=1400 audit(0.0:87): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8276 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-17 22:48:53.036 I/chatty  ( 6392): uid=2000(shell) app_process identical 2 lines
+12-17 22:48:53.036 W/app_process( 6392): type=1400 audit(0.0:90): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8276 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-17 22:48:53.093 D/app_process( 6392): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-17 22:48:53.093 D/app_process( 6392): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-17 22:48:53.097 W/app_process( 6392): Unexpected CPU variant for X86 using defaults: x86_64
+12-17 22:48:53.098 I/app_process( 6392): The ClassLoaderContext is a special shared library.
+12-17 22:48:53.098 I/app_process( 6392): The ClassLoaderContext is a special shared library.
+12-17 22:48:53.105 W/app_process( 6392): JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-17 22:48:53.108 D/AndroidRuntime( 6392): Calling main entry com.android.commands.uiautomator.Launcher
+12-17 22:48:53.114 V/UiAutomation( 6392): Init UiAutomation@aa5d074[id=7, flags=0]
+12-17 22:48:54.132 W/AccessibilityNodeInfoDumper( 6392): Fetch time: 3ms
+12-17 22:48:54.132 W/WindowManager(  493): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@c3df74a
+12-17 22:48:54.133 V/UiAutomation( 6392): Init UiAutomation@aa5d074[id=-1, flags=0]
+12-17 22:48:54.137 D/AndroidRuntime( 6392): Shutting down VM
+12-17 22:48:54.601 I/cmd     ( 6415): oneway function results will be dropped but finished with status OK and parcel size 4
+12-17 22:48:54.617 I/cmd     ( 6421): oneway function results will be dropped but finished with status OK and parcel size 4
+12-17 22:48:54.630 I/cmd     ( 6425): oneway function results will be dropped but finished with status OK and parcel size 4
+12-17 22:48:54.667 I/servicemanager(  161): Since 'apexservice' could not be found, trying to start it as a lazy AIDL service
+12-17 22:48:54.907 I/init    (    0): starting service 'apexd'...
+12-17 22:48:54.910 I/init    (    0): Control message: Processed ctl.interface_start for 'aidl/apexservice' from pid: 161 (/system/bin/servicemanager)
+12-17 22:48:54.918 I/apexd   (    0): Scanning /system/apex for preinstalled data
+12-17 22:48:54.922 I/apexd   (    0): Scanning /system_ext/apex for preinstalled data
+12-17 22:48:54.924 I/apexd   (    0): ... does not exist. Skipping
+12-17 22:48:54.925 I/apexd   (    0): Scanning /product/apex for preinstalled data
+12-17 22:48:54.927 I/apexd   (    0): ... does not exist. Skipping
+12-17 22:48:54.928 I/apexd   (    0): Scanning /vendor/apex for preinstalled data
+12-17 22:48:54.930 I/apexd   (    0): ... does not exist. Skipping
+12-17 22:48:54.932 I/apexd   (    0): Populating APEX database from mounts...
+12-17 22:48:54.934 I/apexd   (    0): Found "/apex/com.android.sdkext@300900700" backed by file /system/apex/com.google.android.sdkext.apex
+12-17 22:48:54.937 I/apexd   (    0): Found "/apex/com.android.extservices@300900700" backed by file /system/apex/com.google.android.extservices.apex
+12-17 22:48:54.941 I/apexd   (    0): Found "/apex/com.android.ipsec@300900700" backed by file /system/apex/com.google.android.ipsec.apex
+12-17 22:48:54.944 I/apexd   (    0): Found "/apex/com.android.runtime@1" backed by file /system/apex/com.android.runtime.apex
+12-17 22:48:54.947 I/apexd   (    0): Found "/apex/com.android.vndk.v30@1" backed by file /system/apex/com.android.vndk.current.apex
+12-17 22:48:54.950 I/apexd   (    0): Found "/apex/com.android.telephony@1" backed by file /system/apex/com.google.android.telephony.apex
+12-17 22:48:54.953 I/apexd   (    0): Found "/apex/com.android.tzdata@300900700" backed by file /system/apex/com.google.android.tzdata2.apex
+12-17 22:48:54.956 I/apexd   (    0): Found "/apex/com.android.resolv@300900700" backed by file /system/apex/com.google.android.resolv.apex
+12-17 22:48:54.960 I/apexd   (    0): Found "/apex/com.android.media.swcodec@300900714" backed by file /system/apex/com.google.android.media.swcodec.apex
+12-17 22:48:54.963 I/apexd   (    0): Found "/apex/com.android.cellbroadcast@300900720" backed by file /system/apex/com.google.android.cellbroadcast.apex
+12-17 22:48:54.967 I/apexd   (    0): Found "/apex/com.android.os.statsd@300900700" backed by file /system/apex/com.google.android.os.statsd.apex
+12-17 22:48:54.970 I/apexd   (    0): Found "/apex/com.android.mediaprovider@300900719" backed by file /system/apex/com.google.android.mediaprovider.apex
+12-17 22:48:54.974 I/apexd   (    0): Found "/apex/com.android.i18n@1" backed by file /system/apex/com.android.i18n.apex
+12-17 22:48:54.977 I/apexd   (    0): Found "/apex/com.android.art@1" backed by file /system/apex/com.android.art.debug.apex
+12-17 22:48:54.980 I/apexd   (    0): Found "/apex/com.android.tethering@300900700" backed by file /system/apex/com.google.android.tethering.apex
+12-17 22:48:54.983 I/apexd   (    0): Found "/apex/com.android.adbd@300900700" backed by file /system/apex/com.google.android.adbd.apex
+12-17 22:48:54.986 I/apexd   (    0): Found "/apex/com.android.permission@300900706" backed by file /system/apex/com.google.android.permission.apex
+12-17 22:48:54.990 I/apexd   (    0): Found "/apex/com.android.apex.cts.shim@1" backed by file /system/apex/com.android.apex.cts.shim.apex
+12-17 22:48:54.993 I/apexd   (    0): Found "/apex/com.android.media@300900700" backed by file /system/apex/com.google.android.media.apex
+12-17 22:48:54.996 I/apexd   (    0): Found "/apex/com.android.neuralnetworks@300900700" backed by file /system/apex/com.google.android.neuralnetworks.apex
+12-17 22:48:55.000 I/apexd   (    0): Found "/apex/com.android.wifi@300900711" backed by file /system/apex/com.google.android.wifi.apex
+12-17 22:48:55.003 I/apexd   (    0): Found "/apex/com.android.conscrypt@300900703" backed by file /system/apex/com.google.android.conscrypt.apex
+12-17 22:48:54.770 I/BpBinder(  161): onLastStrongRef automatically unlinking death recipients: <uncached descriptor>
+12-17 22:48:55.006 I/apexd   (    0): 22 packages restored.
+12-17 22:48:55.008 I/AidlLazyServiceRegistrar(    0): Registering service apexservice
+12-17 22:48:55.010 I/AidlLazyServiceRegistrar(    0): Trying to shut down the service. No clients in use for any service in process.
+12-17 22:48:54.775 I/servicemanager(  161): Tried to unregister apexservice, but there is about to be a client.
+12-17 22:48:55.014 I/AidlLazyServiceRegistrar(    0): Failed to unregister service apexservice
+12-17 22:48:54.829 D/AndroidRuntime( 6437): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-17 22:48:54.831 E/libc    ( 6437): Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-17 22:48:54.831 E/libc    ( 6437): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-17 22:48:54.831 I/AndroidRuntime( 6437): Using default boot image
+12-17 22:48:54.831 E/libc    ( 6437): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-17 22:48:54.831 I/AndroidRuntime( 6437): Leaving lock profiling enabled
+12-17 22:48:54.831 E/libc    ( 6437): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-17 22:48:54.833 I/app_process( 6437): Core platform API reporting enabled, enforcing=false
+12-17 22:48:54.828 W/app_process( 6437): type=1400 audit(0.0:91): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8276 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-17 22:48:54.828 I/chatty  ( 6437): uid=2000(shell) app_process identical 2 lines
+12-17 22:48:54.828 W/app_process( 6437): type=1400 audit(0.0:94): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8276 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-17 22:48:54.881 D/app_process( 6437): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-17 22:48:54.881 D/app_process( 6437): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-17 22:48:54.885 W/app_process( 6437): Unexpected CPU variant for X86 using defaults: x86_64
+12-17 22:48:54.885 I/app_process( 6437): The ClassLoaderContext is a special shared library.
+12-17 22:48:54.886 I/app_process( 6437): The ClassLoaderContext is a special shared library.
+12-17 22:48:54.893 W/app_process( 6437): JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-17 22:48:54.895 D/AndroidRuntime( 6437): Calling main entry com.android.commands.uiautomator.Launcher
+12-17 22:48:54.899 W/WindowManager(  493): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@c0d59e4
+12-17 22:48:54.902 V/UiAutomation( 6437): Init UiAutomation@d486add[id=9, flags=0]
+12-17 22:48:55.444 I/servicemanager(  161): Notifying apexservice they have clients: 1
+12-17 22:48:55.683 I/AidlLazyServiceRegistrar(    0): Process has 1 (of 1 available) client(s) in use after notification android.apex.IApexService has clients: 1
+12-17 22:48:55.532 I/Vision  ( 1353): Requesting optional module download of ocr.
+12-17 22:48:55.532 I/Vision  ( 1353): Checking for download completion for 151041 -- ocr
+12-17 22:48:56.627 I/couchtv.firehome( 6339): watch connected, in front: dev.couchtv.ontv/dev.couchtv.ontv.SetupActivity
+12-17 22:48:56.688 I/ActivityManager(  493): Killing 2837:com.google.android.gms.unstable/u0a122 (adj 975): empty #17
+12-17 22:48:56.697 I/Zygote  (  284): Process 2837 exited due to signal 9 (Killed)
+12-17 22:48:56.698 W/AccessibilityNodeInfoDumper( 6437): Fetch time: 3ms
+12-17 22:48:56.699 W/WindowManager(  493): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@181b968
+12-17 22:48:56.701 V/UiAutomation( 6437): Init UiAutomation@d486add[id=-1, flags=0]
+12-17 22:48:56.703 D/AndroidRuntime( 6437): Shutting down VM
+12-17 22:48:56.731 I/libprocessgroup(  493): Successfully killed process cgroup uid 10122 pid 2837 in 39ms
+12-17 22:48:58.716 I/couchtv.firehome( 6339): watch connected, in front: dev.couchtv.ontv/dev.couchtv.ontv.SetupActivity
+12-17 22:49:00.002 D/KeyguardClockSwitch(  702): Updating clock: 1049
+12-17 22:49:00.102 I/ActivityManager(  493): Killing 5587:com.google.android.setupwizard/u0a116 (adj 985): empty #17
+12-17 22:49:00.106 I/Zygote  (  284): Process 5587 exited due to signal 9 (Killed)
+12-17 22:49:00.148 I/libprocessgroup(  493): Successfully killed process cgroup uid 10116 pid 5587 in 42ms
+12-17 22:49:00.189 D/EventSequenceValidator(  493): inc AccIntentStartedEvents to 2
+12-17 22:49:00.190 I/ActivityTaskManager(  493): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=dev.couchtv.ontv/.HomeAlias} from uid 2000
+12-17 22:49:00.190 D/EventSequenceValidator(  493): dec AccIntentStartedEvents to 1
+12-17 22:49:00.190 I/cmd     ( 6462): oneway function results will be dropped but finished with status OK and parcel size 4
+12-17 22:49:00.274 I/ChmraDebugLogger( 1353): [52] null
+12-17 22:49:00.278 I/ChimeraConfigService( 1353): Scheduling checkin for one-off execution between [3300,43200] seconds from now (1797547740278)
+12-17 22:49:00.285 I/ChimeraConfigService( 1353): Scheduling checkin every 43200 seconds, with flex of 1800 seconds
+12-17 22:49:00.309 I/TelephonySpam( 1353): TelephonySpamChimeraService - Running Telephony Spam Chimera Service
+12-17 22:49:02.390 W/YouTubeMusic( 5648): Could not register for notifications with InnerTube: 
+12-17 22:49:02.390 W/YouTubeMusic( 5648): rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+12-17 22:49:02.390 W/YouTubeMusic( 5648): 	at rex.b(PG:18)
+12-17 22:49:02.390 W/YouTubeMusic( 5648): 	at uqp.f(PG:65)
+12-17 22:49:02.390 W/YouTubeMusic( 5648): 	at uqp.g(PG:134)
+12-17 22:49:02.390 W/YouTubeMusic( 5648): 	at uqp.b(PG:99)
+12-17 22:49:02.390 W/YouTubeMusic( 5648): 	at uqn.run(Unknown Source:1)
+12-17 22:49:02.390 W/YouTubeMusic( 5648): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+12-17 22:49:02.390 W/YouTubeMusic( 5648): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-17 22:49:02.390 W/YouTubeMusic( 5648): 	at ywx.run(Unknown Source:1)
+12-17 22:49:02.390 W/YouTubeMusic( 5648): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-17 22:49:02.390 W/YouTubeMusic( 5648): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-17 22:49:02.390 W/YouTubeMusic( 5648): 	at pqt.run(PG:13)
+12-17 22:49:02.390 W/YouTubeMusic( 5648): 	at java.lang.Thread.run(Thread.java:923)
+12-17 22:49:02.390 W/YouTubeMusic( 5648): Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+12-17 22:49:02.390 W/YouTubeMusic( 5648): 	at zsp.a(PG:135)
+12-17 22:49:02.390 W/YouTubeMusic( 5648): 	at zsp.get(PG:91)
+12-17 22:49:02.390 W/YouTubeMusic( 5648): 	at rex.b(PG:17)
+12-17 22:49:02.390 W/YouTubeMusic( 5648): 	... 11 more
+12-17 22:49:02.390 W/YouTubeMusic( 5648): Caused by: qjl: Precondition check failed.
+12-17 22:49:02.390 W/YouTubeMusic( 5648): 	at rdu.b(PG:106)
+12-17 22:49:02.390 W/YouTubeMusic( 5648): 	at pyo.a(PG:61)
+12-17 22:49:02.390 W/YouTubeMusic( 5648): 	at pxo.run(Unknown Source:17)
+12-17 22:49:02.390 W/YouTubeMusic( 5648): 	... 4 more
+12-17 22:49:02.390 W/YouTubeMusic( 5648): Caused by: bjj
+12-17 22:49:02.390 W/YouTubeMusic( 5648): 	at pxo.run(Unknown Source:13)
+12-17 22:49:02.390 W/YouTubeMusic( 5648): 	... 4 more
+12-17 22:49:02.863 I/ActivityManager(  493): Killing 5648:com.google.android.apps.youtube.music/u0a139 (adj 985): empty #17
+12-17 22:49:02.873 D/ConnectivityService(  493): ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=40, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10139 AdministratorUids: [] RequestorUid: 10139 RequestorPackageName: com.google.android.apps.youtube.music] ], android.os.BinderProxy@5e300d)
+12-17 22:49:02.873 D/ConnectivityService(  493): ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ LISTEN id=41, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND Uid: 10139 AdministratorUids: [] RequestorUid: 10139 RequestorPackageName: com.google.android.apps.youtube.music] ], android.os.BinderProxy@1cc9bc2)
+12-17 22:49:02.873 D/ConnectivityService(  493): releasing NetworkRequest [ TRACK_DEFAULT id=40, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10139 AdministratorUids: [] RequestorUid: 10139 RequestorPackageName: com.google.android.apps.youtube.music] ] (release request)
+12-17 22:49:02.875 I/Zygote  (  284): Process 5648 exited due to signal 9 (Killed)
+12-17 22:49:02.878 V/KeyguardUpdateMonitor(  702): onSubscriptionInfoChanged()
+12-17 22:49:02.878 D/Telephony( 1034): isEmergencyPreferredAccount: subId=1, activeData=1
+12-17 22:49:02.878 D/Telephony( 1034): isEmergencyPreferredAccount: Device does not require preference.
+12-17 22:49:02.878 V/KeyguardUpdateMonitor(  702): SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=T-Mobile nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@49e07e4 mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-17 22:49:02.907 I/libprocessgroup(  493): Successfully killed process cgroup uid 10139 pid 5648 in 42ms
+12-17 22:49:05.536 I/Vision  ( 1353): Requesting optional module download of ocr.
+12-17 22:49:05.537 I/Vision  ( 1353): Checking for download completion for 161046 -- ocr
+12-17 22:49:09.757 I/ActivityManager(  493): Killing 5818:com.google.android.syncadapters.contacts/u0a143 (adj 985): empty #17
+12-17 22:49:09.761 I/Zygote  (  284): Process 5818 exited due to signal 9 (Killed)
+12-17 22:49:09.798 I/libprocessgroup(  493): Successfully killed process cgroup uid 10143 pid 5818 in 39ms
+12-17 22:49:11.072 I/ContentMaintenance( 1353): Internal cache bytes used: 0; limit: 100000000; download size: 0
+12-17 22:49:11.076 I/RealtimeCacheCleanup( 1353): Beginning Realtime garbage collection.
+12-17 22:49:11.076 I/RealtimeCacheCleanup( 1353): Finished Realtime garbage collection.
+12-17 22:49:12.580 I/ActivityManager(  493): Killing 4167:com.google.android.gm/u0a132 (adj 975): empty #17
+12-17 22:49:12.586 I/Zygote  (  284): Process 4167 exited due to signal 9 (Killed)
+12-17 22:49:12.599 I/libprocessgroup(  493): Successfully killed process cgroup uid 10132 pid 4167 in 17ms
+12-17 22:49:15.231 I/ActivityManager(  493): Killing 5927:com.google.android.apps.wallpaper/u0a149 (adj 985): empty #17
+12-17 22:49:15.236 I/Zygote  (  284): Process 5927 exited due to signal 9 (Killed)
+12-17 22:49:15.263 I/libprocessgroup(  493): Successfully killed process cgroup uid 10149 pid 5927 in 28ms
+12-17 22:49:15.545 I/Vision  ( 1353): Requesting optional module download of ocr.
+12-17 22:49:15.545 I/Vision  ( 1353): Checking for download completion for 171054 -- ocr
+12-17 22:49:15.582 D/CompatibilityChangeReporter(  493): Compat change id reported: 135634846; UID 10122; state: DISABLED
+12-17 22:49:15.582 D/CompatibilityChangeReporter(  493): Compat change id reported: 143937733; UID 10122; state: ENABLED
+12-17 22:49:15.586 D/Zygote  (  284): Forked child process 6470
+12-17 22:49:15.588 I/ActivityManager(  493): Start proc 6470:com.google.android.gms.unstable/u0a122 for service {com.google.android.gms/com.google.android.gms.droidguard.DroidGuardService}
+12-17 22:49:15.591 W/id.gms.unstabl( 6470): Unexpected CPU variant for X86 using defaults: x86_64
+12-17 22:49:15.594 I/adbd    (  396): jdwp connection from 6470
+12-17 22:49:15.601 I/id.gms.unstabl( 6470): The ClassLoaderContext is a special shared library.
+12-17 22:49:15.602 I/chatty  ( 6470): uid=10122 com.google.android.gms.unstable identical 1 line
+12-17 22:49:15.604 I/id.gms.unstabl( 6470): The ClassLoaderContext is a special shared library.
+12-17 22:49:15.604 D/nativeloader( 6470): classloader namespace configured for unbundled product apk. library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-17 22:49:15.607 D/NetworkSecurityConfig( 6470): Using Network Security Config from resource network_security_config debugBuild: false
+12-17 22:49:15.608 D/NetworkSecurityConfig( 6470): Using Network Security Config from resource network_security_config debugBuild: false
+12-17 22:49:15.636 W/DynamiteModule( 6470): Local module descriptor class for providerinstaller not found.
+12-17 22:49:15.639 W/ProviderHelper( 6470): Unknown dynamite feature providerinstaller
+12-17 22:49:15.640 I/DynamiteModule( 6470): Considering local module providerinstaller:0 and remote module providerinstaller:0
+12-17 22:49:15.640 W/ProviderInstaller( 6470): Failed to load providerinstaller module: No acceptable module found. Local version is 0 and remote version is 0.
+12-17 22:49:15.642 V/NativeCrypto( 6470): Registering com/google/android/gms/org/conscrypt/NativeCrypto's 286 native methods...
+12-17 22:49:15.647 I/ProviderInstaller( 6470): Installed default security provider GmsCore_OpenSSL
+12-17 22:49:15.651 I/Safeboot( 6470): Checking safeboot...
+12-17 22:49:15.651 I/Safeboot( 6470): Not entering safeboot; wrong process.
+12-17 22:49:15.662 W/bdhq    ( 6470): Primes not initialized, returning default (no-op) Primes instance which will ignore all calls. Please call Primes.initialize(...) before using any Primes API.
+12-17 22:49:15.674 I/TetheringManager( 6470): registerTetheringEventCallback:com.google.android.gms
+12-17 22:49:15.734 E/libc    ( 6470): Access denied finding property "persist.adb.tls_server.enable"
+12-17 22:49:15.734 E/libc    ( 6470): Access denied finding property "service.adb.tls.port"
+12-17 22:49:15.728 W/Binder:6470_3( 6470): type=1400 audit(0.0:95): avc: denied { read } for name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=8367 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-17 22:49:15.728 W/Binder:6470_3( 6470): type=1400 audit(0.0:96): avc: denied { read } for name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=8227 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-17 22:49:15.813 W/GLSUser ( 1136): [AppCertManager] Failed to get security token.
+12-17 22:49:15.813 W/GLSUser ( 1136): java.io.IOException: Invalid scope
+12-17 22:49:15.813 W/GLSUser ( 1136): 	at adac.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):23)
+12-17 22:49:15.813 W/GLSUser ( 1136): 	at adac.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):18)
+12-17 22:49:15.813 W/GLSUser ( 1136): 	at adac.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):11)
+12-17 22:49:15.813 W/GLSUser ( 1136): 	at huk.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):16)
+12-17 22:49:15.813 W/GLSUser ( 1136): 	at hui.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):41)
+12-17 22:49:15.813 W/GLSUser ( 1136): 	at hud.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-17 22:49:15.813 W/GLSUser ( 1136): 	at hug.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):10)
+12-17 22:49:15.813 W/GLSUser ( 1136): 	at fzn.call(:com.google.android.gms@201817023@20.18.17 (040800-311416286):5)
+12-17 22:49:15.813 W/GLSUser ( 1136): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-17 22:49:15.813 W/GLSUser ( 1136): 	at sji.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):12)
+12-17 22:49:15.813 W/GLSUser ( 1136): 	at sji.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):7)
+12-17 22:49:15.813 W/GLSUser ( 1136): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-17 22:49:15.813 W/GLSUser ( 1136): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-17 22:49:15.813 W/GLSUser ( 1136): 	at spj.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-17 22:49:15.813 W/GLSUser ( 1136): 	at java.lang.Thread.run(Thread.java:923)
+12-17 22:49:15.842 W/GLSUser ( 1136): [AppCertManager] IOException while requesting key: 
+12-17 22:49:15.842 W/GLSUser ( 1136): java.io.IOException: Invalid device key response.
+12-17 22:49:15.842 W/GLSUser ( 1136): 	at huk.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):46)
+12-17 22:49:15.842 W/GLSUser ( 1136): 	at hui.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):41)
+12-17 22:49:15.842 W/GLSUser ( 1136): 	at hud.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-17 22:49:15.842 W/GLSUser ( 1136): 	at hug.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):10)
+12-17 22:49:15.842 W/GLSUser ( 1136): 	at fzn.call(:com.google.android.gms@201817023@20.18.17 (040800-311416286):5)
+12-17 22:49:15.842 W/GLSUser ( 1136): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-17 22:49:15.842 W/GLSUser ( 1136): 	at sji.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):12)
+12-17 22:49:15.842 W/GLSUser ( 1136): 	at sji.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):7)
+12-17 22:49:15.842 W/GLSUser ( 1136): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-17 22:49:15.842 W/GLSUser ( 1136): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-17 22:49:15.842 W/GLSUser ( 1136): 	at spj.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-17 22:49:15.842 W/GLSUser ( 1136): 	at java.lang.Thread.run(Thread.java:923)
+12-17 22:49:17.803 W/OpaSSRequestSender( 1895): Failed to get ZeroStateResponse from AssistantClientSyncWorker with error java.util.concurrent.TimeoutException
+12-17 22:49:22.349 I/Dialer  ( 1464): OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT
+12-17 22:49:22.349 I/Dialer  ( 1464): RetryPolicy - discarding deferred status: configuration_state=4
+12-17 22:49:22.350 I/Dialer  ( 1464): VvmTaskExecutor - no more tasks, stopping service if no task are added in 5000 millis
+12-17 22:49:22.350 I/Dialer  ( 1464): VvmTaskReceiver - task received
+12-17 22:49:22.350 I/Dialer  ( 1464): VvmTaskReceiver - TaskExecutor already running
+12-17 22:49:22.350 I/Dialer  ( 1464): Task.createTask - create task:com.android.voicemail.impl.ActivationTask
+12-17 22:49:22.350 I/Dialer  ( 1464): RetryPolicy - retry #2 for com.android.voicemail.impl.ActivationTask@d50b0b7 queued, executing in 5000
+12-17 22:49:22.350 I/Dialer  ( 1464): VvmTaskExecutor - com.android.voicemail.impl.ActivationTask@d50b0b7 added
+12-17 22:49:22.350 I/Dialer  ( 1464): VvmTaskExecutor - minimal wait time:5000
+12-17 22:49:22.350 I/Dialer  ( 1464): VvmTaskExecutor - sleep for 5000 millis
+12-17 22:49:22.590 I/ActivityManager(  493): Killing 5792:android.process.acore/u0a79 (adj 975): empty #17
+12-17 22:49:22.594 D/CountryDetector(  493): No listener is left
+12-17 22:49:22.594 I/Zygote  (  284): Process 5792 exited due to signal 9 (Killed)
+12-17 22:49:22.630 I/libprocessgroup(  493): Successfully killed process cgroup uid 10079 pid 5792 in 38ms
+12-17 22:49:25.248 I/hwservicemanager(  162): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-17 22:49:25.249 I/Gralloc4( 6509): mapper 4.x is not supported
+12-17 22:49:25.255 D/HostConnection( 6509): createUnique: call
+12-17 22:49:25.257 D/HostConnection( 6509): HostConnection::get() New Host Connection established 0x74aeb14b75d0, tid 6509
+12-17 22:49:25.269 D/HostConnection( 6509): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-17 22:49:25.439 D/AndroidRuntime( 6513): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-17 22:49:25.441 E/libc    ( 6513): Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-17 22:49:25.441 E/libc    ( 6513): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-17 22:49:25.441 I/AndroidRuntime( 6513): Using default boot image
+12-17 22:49:25.441 E/libc    ( 6513): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-17 22:49:25.441 I/AndroidRuntime( 6513): Leaving lock profiling enabled
+12-17 22:49:25.441 E/libc    ( 6513): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-17 22:49:25.442 I/app_process( 6513): Core platform API reporting enabled, enforcing=false
+12-17 22:49:25.436 W/app_process( 6513): type=1400 audit(0.0:97): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8276 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-17 22:49:25.436 I/chatty  ( 6513): uid=2000(shell) app_process identical 2 lines
+12-17 22:49:25.436 W/app_process( 6513): type=1400 audit(0.0:100): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8276 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-17 22:49:25.491 D/app_process( 6513): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-17 22:49:25.491 D/app_process( 6513): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-17 22:49:25.495 W/app_process( 6513): Unexpected CPU variant for X86 using defaults: x86_64
+12-17 22:49:25.496 I/app_process( 6513): The ClassLoaderContext is a special shared library.
+12-17 22:49:25.496 I/app_process( 6513): The ClassLoaderContext is a special shared library.
+12-17 22:49:25.503 W/app_process( 6513): JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-17 22:49:25.505 D/AndroidRuntime( 6513): Calling main entry com.android.commands.uiautomator.Launcher
+12-17 22:49:25.509 W/WindowManager(  493): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@5fcc1ac
+12-17 22:49:25.510 V/UiAutomation( 6513): Init UiAutomation@ef91d94[id=11, flags=0]
+12-17 22:49:25.551 I/Vision  ( 1353): Requesting optional module download of ocr.
+12-17 22:49:25.552 I/Vision  ( 1353): Checking for download completion for 181060 -- ocr
+12-17 22:49:26.810 W/AccessibilityNodeInfoDumper( 6513): Fetch time: 2ms
+12-17 22:49:26.811 W/WindowManager(  493): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@1796700
+12-17 22:49:26.811 V/UiAutomation( 6513): Init UiAutomation@ef91d94[id=-1, flags=0]
+12-17 22:49:26.826 D/AndroidRuntime( 6513): Shutting down VM
+12-17 22:49:27.329 D/AndroidRuntime( 6536): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-17 22:49:27.333 E/libc    ( 6536): Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-17 22:49:27.333 E/libc    ( 6536): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-17 22:49:27.333 I/AndroidRuntime( 6536): Using default boot image
+12-17 22:49:27.333 E/libc    ( 6536): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-17 22:49:27.333 I/AndroidRuntime( 6536): Leaving lock profiling enabled
+12-17 22:49:27.333 E/libc    ( 6536): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-17 22:49:27.335 I/app_process( 6536): Core platform API reporting enabled, enforcing=false
+12-17 22:49:27.328 W/app_process( 6536): type=1400 audit(0.0:101): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8276 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-17 22:49:27.328 I/chatty  ( 6536): uid=2000(shell) app_process identical 2 lines
+12-17 22:49:27.328 W/app_process( 6536): type=1400 audit(0.0:104): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8276 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-17 22:49:27.388 I/Dialer  ( 1464): VvmTaskExecutor - executing task com.android.voicemail.impl.ActivationTask@d50b0b7
+12-17 22:49:27.389 I/Dialer  ( 1464): PreOMigrationHandler - ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0} already migrated
+12-17 22:49:27.393 D/CompatibilityChangeReporter(  493): Compat change id reported: 135634846; UID 10079; state: DISABLED
+12-17 22:49:27.393 D/CompatibilityChangeReporter(  493): Compat change id reported: 143937733; UID 10079; state: ENABLED
+12-17 22:49:27.394 D/app_process( 6536): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-17 22:49:27.394 D/app_process( 6536): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-17 22:49:27.397 D/Zygote  (  284): Forked child process 6538
+12-17 22:49:27.398 W/app_process( 6536): Unexpected CPU variant for X86 using defaults: x86_64
+12-17 22:49:27.398 I/ActivityManager(  493): Start proc 6538:android.process.acore/u0a79 for content provider {com.android.providers.contacts/com.android.providers.contacts.VoicemailContentProvider}
+12-17 22:49:27.399 I/app_process( 6536): The ClassLoaderContext is a special shared library.
+12-17 22:49:27.402 W/d.process.acor( 6538): Unexpected CPU variant for X86 using defaults: x86_64
+12-17 22:49:27.404 I/adbd    (  396): jdwp connection from 6538
+12-17 22:49:27.408 W/app_process( 6536): JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-17 22:49:27.430 D/AndroidRuntime( 6536): Calling main entry com.android.commands.input.Input
+12-17 22:49:27.433 D/AndroidRuntime( 6536): Shutting down VM
+12-17 22:49:27.434 I/d.process.acor( 6538): The ClassLoaderContext is a special shared library.
+12-17 22:49:27.437 D/NetworkSecurityConfig( 6538): No Network Security Config specified, using platform default
+12-17 22:49:27.437 D/NetworkSecurityConfig( 6538): No Network Security Config specified, using platform default
+12-17 22:49:27.438 I/d.process.acor( 6538): The ClassLoaderContext is a special shared library.
+12-17 22:49:27.440 I/d.process.acor( 6538): The ClassLoaderContext is a special shared library.
+12-17 22:49:27.441 I/ContactsPerf( 6538): VoicemailContentProvider.onCreate start
+12-17 22:49:27.443 I/ContactsPerf( 6538): VoicemailContentProvider.onCreate finish
+12-17 22:49:27.448 D/CountryDetector(  493): The first listener is added
+12-17 22:49:27.448 I/ContactsDatabaseHelper( 6538): updateUseStrictPhoneNumberComparison: US
+12-17 22:49:27.450 D/ActivityThread( 6538): Loading provider contacts;com.android.contacts: com.android.providers.contacts.ContactsProvider2
+12-17 22:49:27.476 I/VoicemailNotifier( 6538): receivers for android.intent.action.PROVIDER_CHANGED :[]
+12-17 22:49:27.477 I/Dialer  ( 1464): VvmActivationTask - VVM content provider configured - vvm_type_cvvm
+12-17 22:49:27.477 I/Dialer  ( 1464): OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_ACTIVATING
+12-17 22:49:27.478 D/ContactsDatabaseHelper( 6538): WAL enabled for contacts2.db: true
+12-17 22:49:27.479 I/VoicemailNotifier( 6538): receivers for android.intent.action.PROVIDER_CHANGED :[]
+12-17 22:49:27.484 D/SmsNumberUtils( 1034): enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-17 22:49:27.484 D/SmsNumberUtils( 1034): destAddr is not formatted.
+12-17 22:49:27.484 D/SmsNumberUtils( 1034): leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-17 22:49:27.497 I/ContactLocale( 6538): AddressBook Labels [[en_US]]: […, A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z, Α, Β, Γ, Δ, Ε, Ζ, Η, Θ, Ι, Κ, Λ, Μ, Ν, Ξ, Ο, Π, Ρ, Σ, Τ, Υ, Φ, Χ, Ψ, Ω, …, А, Б, В, Г, Д, Ђ, Е, Є, Ж, З, И, І, Й, Ј, К, Л, Љ, М, Н, Њ, О, П, Р, С, Т, Ћ, У, Ф, Х, Ц, Ч, Џ, Ш, Щ, Ю, Я, …, א, ב, ג, ד, ה, ו, ז, ח, ט, י, כ, ל, מ, נ, ס, ע, פ, צ, ק, ר, ש, ת, …, ا, ب, ت, ث, ج, ح, خ, د, ذ, ر, ز, س, ش, ص, ض, ط, ظ, ع, غ, ف, ق, ك, ل, م, ن, ه, و, ي, …, ก, ข, ฃ, ค, ฅ, ฆ, ง, จ, ฉ, ช, ซ, ฌ, ญ, ฎ, ฏ, ฐ, ฑ, ฒ, ณ, ด, ต, ถ, ท, ธ, น, บ, ป, ผ, ฝ, พ, ฟ, ภ, ม, ย, ร, ฤ, ล, ฦ, ว, ศ, ษ, ส, ห, ฬ, อ, ฮ, …, ㄱ, ㄴ, ㄷ, ㄹ, ㅁ, ㅂ, ㅅ, ㅇ, ㅈ, ㅊ, ㅋ, ㅌ, ㅍ, ㅎ, …, あ, か, さ, た, な, は, ま, や, ら, わ, #, …]
+12-17 22:49:27.501 D/ContactsDatabaseHelper( 6538): WAL enabled for profile.db: false
+12-17 22:49:28.821 I/couchtv.firehome( 6339): watch connected, in front: dev.couchtv.ontv/dev.couchtv.ontv.SetupActivity
+12-17 22:49:28.911 D/AndroidRuntime( 6575): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-17 22:49:28.913 E/libc    ( 6575): Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-17 22:49:28.913 E/libc    ( 6575): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-17 22:49:28.913 I/AndroidRuntime( 6575): Using default boot image
+12-17 22:49:28.913 E/libc    ( 6575): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-17 22:49:28.913 I/AndroidRuntime( 6575): Leaving lock profiling enabled
+12-17 22:49:28.913 E/libc    ( 6575): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-17 22:49:28.914 I/app_process( 6575): Core platform API reporting enabled, enforcing=false
+12-17 22:49:28.908 W/app_process( 6575): type=1400 audit(0.0:105): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8276 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-17 22:49:28.908 I/chatty  ( 6575): uid=2000(shell) app_process identical 2 lines
+12-17 22:49:28.908 W/app_process( 6575): type=1400 audit(0.0:108): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8276 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-17 22:49:28.964 D/app_process( 6575): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-17 22:49:28.965 D/app_process( 6575): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-17 22:49:28.968 W/app_process( 6575): Unexpected CPU variant for X86 using defaults: x86_64
+12-17 22:49:28.969 I/app_process( 6575): The ClassLoaderContext is a special shared library.
+12-17 22:49:28.976 W/app_process( 6575): JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-17 22:49:28.978 D/AndroidRuntime( 6575): Calling main entry com.android.commands.input.Input
+12-17 22:49:28.983 I/system_server(  493): oneway function results will be dropped but finished with status OK and parcel size 4
+12-17 22:49:28.983 I/system_server(  493): oneway function results will be dropped but finished with status OK and parcel size 4
+12-17 22:49:28.984 I/system_server(  493): oneway function results will be dropped but finished with status OK and parcel size 4
+12-17 22:49:28.984 D/AndroidRuntime( 6575): Shutting down VM
+12-17 22:49:28.985 D/AudioFlinger(  376): mixer(0x7061e816a040) throttle end: throttle time(36)
+12-17 22:49:29.152 I/system_server(  493): oneway function results will be dropped but finished with status OK and parcel size 4
+12-17 22:49:30.454 D/AndroidRuntime( 6590): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-17 22:49:30.456 E/libc    ( 6590): Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-17 22:49:30.456 E/libc    ( 6590): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-17 22:49:30.456 I/AndroidRuntime( 6590): Using default boot image
+12-17 22:49:30.456 E/libc    ( 6590): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-17 22:49:30.456 I/AndroidRuntime( 6590): Leaving lock profiling enabled
+12-17 22:49:30.456 E/libc    ( 6590): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-17 22:49:30.457 I/app_process( 6590): Core platform API reporting enabled, enforcing=false
+12-17 22:49:30.452 W/app_process( 6590): type=1400 audit(0.0:109): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8276 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-17 22:49:30.452 I/chatty  ( 6590): uid=2000(shell) app_process identical 2 lines
+12-17 22:49:30.452 W/app_process( 6590): type=1400 audit(0.0:112): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8276 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-17 22:49:30.507 D/app_process( 6590): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-17 22:49:30.507 D/app_process( 6590): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-17 22:49:30.510 W/app_process( 6590): Unexpected CPU variant for X86 using defaults: x86_64
+12-17 22:49:30.511 I/app_process( 6590): The ClassLoaderContext is a special shared library.
+12-17 22:49:30.518 W/app_process( 6590): JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-17 22:49:30.520 D/AndroidRuntime( 6590): Calling main entry com.android.commands.input.Input
+12-17 22:49:30.525 D/AndroidRuntime( 6590): Shutting down VM
+12-17 22:49:30.535 I/system_server(  493): oneway function results will be dropped but finished with status OK and parcel size 4
+12-17 22:49:30.558 D/AudioFlinger(  376): mixer(0x7061e816a040) throttle end: throttle time(34)
+12-17 22:49:30.768 I/system_server(  493): oneway function results will be dropped but finished with status OK and parcel size 4
+12-17 22:49:31.995 D/AndroidRuntime( 6603): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-17 22:49:31.997 E/libc    ( 6603): Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-17 22:49:31.997 E/libc    ( 6603): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-17 22:49:31.997 I/AndroidRuntime( 6603): Using default boot image
+12-17 22:49:31.997 E/libc    ( 6603): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-17 22:49:31.997 I/AndroidRuntime( 6603): Leaving lock profiling enabled
+12-17 22:49:31.997 E/libc    ( 6603): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-17 22:49:31.998 I/app_process( 6603): Core platform API reporting enabled, enforcing=false
+12-17 22:49:31.992 W/app_process( 6603): type=1400 audit(0.0:113): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8276 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-17 22:49:31.992 I/chatty  ( 6603): uid=2000(shell) app_process identical 2 lines
+12-17 22:49:31.992 W/app_process( 6603): type=1400 audit(0.0:116): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8276 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-17 22:49:32.049 D/app_process( 6603): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-17 22:49:32.049 D/app_process( 6603): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-17 22:49:32.052 W/app_process( 6603): Unexpected CPU variant for X86 using defaults: x86_64
+12-17 22:49:32.053 I/app_process( 6603): The ClassLoaderContext is a special shared library.
+12-17 22:49:32.060 W/app_process( 6603): JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-17 22:49:32.064 D/AndroidRuntime( 6603): Calling main entry com.android.commands.input.Input
+12-17 22:49:32.070 I/system_server(  493): oneway function results will be dropped but finished with status OK and parcel size 4
+12-17 22:49:32.071 D/AndroidRuntime( 6603): Shutting down VM
+12-17 22:49:32.295 I/system_server(  493): oneway function results will be dropped but finished with status OK and parcel size 4
+12-17 22:49:32.438 I/d.process.acor( 6538): Waiting for a blocking GC ProfileSaver
+12-17 22:49:34.020 I/PeriodicStatsRunner( 1389): PeriodicStatsRunner.call():180 call()
+12-17 22:49:34.021 I/PeriodicStatsRunner( 1389): PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-17 22:49:35.160 I/system_server(  493): oneway function results will be dropped but finished with status OK and parcel size 4
+12-17 22:49:35.540 I/hwservicemanager(  162): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-17 22:49:35.540 I/Gralloc4( 6618): mapper 4.x is not supported
+12-17 22:49:35.546 D/HostConnection( 6618): createUnique: call
+12-17 22:49:35.547 D/HostConnection( 6618): HostConnection::get() New Host Connection established 0x7ef9013ef510, tid 6618
+12-17 22:49:35.558 D/HostConnection( 6618): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-17 22:49:35.561 I/Vision  ( 1353): Requesting optional module download of ocr.
+12-17 22:49:35.561 I/Vision  ( 1353): Checking for download completion for 191070 -- ocr
+12-17 22:49:35.563 I/PeriodicStatsRunner( 1389): PeriodicStatsRunner.call():180 call()
+12-17 22:49:35.563 I/PeriodicStatsRunner( 1389): PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-17 22:49:37.078 I/PeriodicStatsRunner( 1389): PeriodicStatsRunner.call():180 call()
+12-17 22:49:37.078 I/PeriodicStatsRunner( 1389): PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-17 22:49:38.981 D/logd    (    0): logdr: UID=2000 GID=2000 PID=6626 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns

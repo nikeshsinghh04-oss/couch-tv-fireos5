@@ -1,0 +1,17 @@
+INFO  label=official api=30 webview=
+PASS  install
+INFO  front after setup:  mCurrentFocus=Window{85edfd1 u0 dev.couchtv.ontv/dev.couchtv.ontv.SetupActivity}  mFocusedApp=ActivityRecord{fe29ad5 u0 dev.couchtv.ontv/.SetupActivity t9} 
+PASS  setup screen in front
+INFO  home alias not reported enabled by dumpsys
+INFO  no "Open the home" on screen
+INFO  opened home by intent (no on-screen button found)
+INFO  front after home:  mCurrentFocus=Window{85edfd1 u0 dev.couchtv.ontv/dev.couchtv.ontv.SetupActivity}  mFocusedApp=ActivityRecord{fe29ad5 u0 dev.couchtv.ontv/.SetupActivity t9} 
+FAIL  home screen not in front
+PASS  GET / -> 200
+PASS  GET /tv/ -> 200
+PASS  GET /tv/app.js -> 200
+PASS  GET /tv/config.js -> 200
+INFO  no Fire OS 5 trust layer (expected for the official APK; Android 7.1.1+ also skips it)
+PASS  no crashes, ANRs or missing-API errors
+PASS  no page JS errors
+PASS  app process alive at end
